@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Portfolio</title>
+<meta name="description" content="Six applis de Maxú à essayer dans le navigateur, avec des données inventées : budget, journal de vie, tableau de bord et rugby.">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#e3d9f8">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#26102c">
+<link rel="icon" href="icone.svg">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="field" aria-hidden="true"></canvas>
+<div class="wrap">
+  <header>
+    <h1 aria-label="Portfolio"></h1>
+    <p>Je suis Maxú, et voici les applis que j’ai faites. Ouvre un dossier pour essayer l’appli&nbsp;: elle marche vraiment, seules les données sont inventées.</p>
+  </header>
+  <main>
+    <ul class="grid">
+      <li class="app" data-id="mymoney" data-c="menthe"><div class="tilt"><a class="open" href="demos/mymoney/index.html">
+        <span class="back"><span>Budget</span></span>
+        <img class="sheet" src="images/mymoney.jpg" width="1280" height="800" alt="">
+        <span class="face"><span class="name">MyMoney</span><span class="desc">Un tableur de comptes devenu une appli : patrimoine, mois en cours, voyages, et des questions en français.</span></span>
+      </a></div></li>
+      <li class="app" data-id="myyear" data-c="orange"><div class="tilt"><a class="open" href="demos/myyear/index.html">
+        <span class="back"><span>Journal</span></span>
+        <img class="sheet" src="images/myyear.jpg" width="1280" height="800" alt="">
+        <span class="face"><span class="name">MyYear</span><span class="desc">Une vie notée heure par heure, puis racontée en années, en tendances et en comparaisons.</span></span>
+      </a></div></li>
+      <li class="app" data-id="delegation" data-c="ciel"><div class="tilt"><a class="open" href="demos/delegation/index.html">
+        <span class="back"><span>Tableau de bord</span></span>
+        <img class="sheet" src="images/delegation.jpg" width="1280" height="800" alt="">
+        <span class="face"><span class="name">Delegation</span><span class="desc">En direct : quelle IA travaille, sur quoi, depuis combien de temps, et ce que cela économise.</span></span>
+      </a></div></li>
+      <li class="app" data-id="rucklab" data-c="rose"><div class="tilt"><a class="open" href="demos/ovalyse/rucklab/index.html">
+        <span class="back"><span>Rugby</span></span>
+        <img class="sheet" src="images/rucklab.jpg" width="1280" height="800" alt="">
+        <span class="face"><span class="name">RuckLab</span><span class="desc">Un match à marquer au clavier, action par action, avec les statistiques des deux équipes.</span></span>
+      </a></div></li>
+      <li class="app" data-id="xv-vision" data-c="jonquille"><div class="tilt"><a class="open" href="demos/ovalyse/xv-vision/index.html#demofinale1">
+        <span class="back"><span>Rugby</span></span>
+        <img class="sheet" src="images/xv-vision.jpg" width="1280" height="800" alt="">
+        <span class="face"><span class="name">XV Vision</span><span class="desc">La vidéo d’un match devient un récit, une courbe de domination et des moments à revoir en un clic.</span></span>
+      </a></div></li>
+      <li class="app" data-id="third-half" data-c="ivoire"><div class="tilt"><a class="open" href="demos/ovalyse/third-half/index.html">
+        <span class="back"><span>Rugby</span></span>
+        <img class="sheet" src="images/third-half.jpg" width="1280" height="800" alt="">
+        <span class="face"><span class="name">Third-Half</span><span class="desc">Toute l’actualité du rugby, réunie par sujet et résumée avec ses sources.</span></span>
+      </a></div></li>
+    </ul>
+  </main>
+  <footer>
+    <p>RuckLab, XV Vision et Third-Half forment une seule appli, <a href="demos/ovalyse/index.html">Ovalyse</a>.</p>
+    <a class="plain" href="https://github.com/maxb612/portfolio">Code sur GitHub</a>
+    <button type="button" class="plain" id="motion"></button>
+  </footer>
+</div>
+<script src="motion.js"></script>
+<script>
+  document.querySelector('h1').append(...[...'Portfolio'].map(c => Object.assign(document.createElement('span'), {textContent: c, ariaHidden: 'true'})));
+  const button = document.getElementById('motion');
+  const label = () => { button.textContent = Motion.on ? 'Couper les animations' : 'Activer les animations'; };
+  button.onclick = () => { Motion.set(!Motion.on); label(); };
+  label();
+  Motion.start();
+  Motion.after(new Map(), true);
+</script>
+</body>
+</html>

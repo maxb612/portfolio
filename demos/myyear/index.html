@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#f5f1e8" />
+  <title>My year in review — Journal de vie</title>
+  <meta name="robots" content="noindex" /><link rel="icon" href="../../icone.svg">
+  <script src="demo.js"></script>
+  <link rel="stylesheet" href="css/tokens.css" />
+  <link rel="stylesheet" href="css/base.css" />
+  <link rel="stylesheet" href="css/layout.css" />
+  <link rel="stylesheet" href="css/journal.css" />
+  <link rel="stylesheet" href="css/panel.css" />
+  <link rel="stylesheet" href="css/editor.css" />
+  <link rel="stylesheet" href="css/trends.css" />
+  <link rel="stylesheet" href="css/compare.css" />
+  <link rel="stylesheet" href="css/all-years.css" />
+  <link rel="stylesheet" href="css/links.css" />
+  <link rel="stylesheet" href="css/about.css" />
+  <link rel="stylesheet" href="css/give.css" />
+  <link rel="stylesheet" href="css/sync.css" />
+  <link rel="stylesheet" href="css/recap.css" />
+  <link rel="stylesheet" href="css/tooltip.css" />
+  <link rel="stylesheet" href="css/switcher.css" />
+  <link rel="stylesheet" href="css/disc.css" />
+  <link rel="stylesheet" href="css/nebula.css" />
+  <link rel="stylesheet" href="css/theme-observatoire.css" />
+<script defer src="../barre.js"></script>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="My year in review, accueil" data-i18n-aria="documentTitle">
+        <span class="brand-mark">YR</span>
+        <span class="brand-name">MY YEAR <i>IN</i> REVIEW</span>
+      </a>
+      <nav class="topnav" aria-label="Navigation principale" data-i18n-aria="mainNavigation">
+        <button class="nav-tab active" type="button" data-view="journal" aria-pressed="true" data-i18n="journal">Journal</button>
+        <button class="nav-tab" type="button" data-view="trends" aria-pressed="false" data-i18n="trends">Tendances</button>
+        <button class="nav-tab" type="button" data-view="compare" aria-pressed="false" data-i18n="comparison">Comparaison</button>
+        <button class="nav-tab" type="button" data-view="give" aria-pressed="false" data-i18n="give">À partager</button>
+        <button class="nav-tab" type="button" data-view="about" aria-pressed="false" data-i18n="about">À propos</button>
+      </nav>
+      <div class="top-actions">
+        <button id="fill-day" class="import-button" type="button" data-i18n="fillDay">Remplir ma journée</button>
+        <div class="style-switch" id="style-switch"><button id="version-toggle" class="version-toggle" type="button" aria-haspopup="menu" aria-expanded="false" aria-controls="style-menu"></button><div id="style-menu" class="style-menu" role="menu" hidden></div></div>
+        <button id="language-toggle" class="language-toggle" type="button">EN</button>
+        <label class="language-toggle import-csv" for="csv-file" data-i18n="importCsv">Importer le CSV</label>
+        <input id="csv-file" type="file" accept=".csv,text/csv" hidden />
+      </div>
+    </header>
+
+    <div class="info-strip">
+      <span class="info-icon">i</span>
+      <span id="load-message">Chargement du journal annuel…</span>
+      <span class="info-spacer"></span>
+      <span class="data-count" id="row-count">—</span>
+      <button id="sync-button" class="strip-button" type="button" data-i18n="syncButton">Synchroniser</button>
+    </div>
+
+    <main class="workspace">
+      <aside class="year-nav" aria-label="Accès rapide aux années" data-i18n-aria="quickYears">
+        <div class="rail-heading" data-i18n="yourStory">VOTRE HISTOIRE</div>
+        <div class="rail-caption" data-i18n="years">ANNÉES</div>
+        <nav id="year-list" class="year-list"></nav>
+      </aside>
+
+      <aside class="year-map-rail" aria-label="Carte des années sélectionnées" data-i18n-aria="yearOverview">
+        <section class="year-map-section" aria-label="Vue générale de l’année" data-i18n-aria="yearOverview">
+          <div class="year-map-heading">
+            <span data-i18n="yearMap">CARTE DE L’ANNÉE</span>
+            <small data-i18n="mapScale">24 h · 1 ligne / jour</small>
+          </div>
+          <div id="year-overview" class="year-overview" aria-label="Mosaïque des activités des années sélectionnées" data-i18n-aria="activityMosaic"></div>
+          <div class="year-map-foot"><span class="mini-swatch"></span><span data-i18n="loggedActivity">Activité renseignée</span><span class="mini-empty"></span><span data-i18n="empty">Vide</span></div>
+        </section>
+      </aside>
+
+      <section class="main-panel">
+        <div id="journal-view">
+          <div class="page-heading">
+            <div>
+              <div class="eyebrow" id="page-eyebrow">VOTRE ANNÉE, HEURE PAR HEURE</div>
+              <h1 id="page-title">2026 <span>en revue</span></h1>
+              <p id="year-subtitle">Un aperçu du temps vécu, une journée à la fois.</p>
+            </div>
+            <div class="heading-controls">
+              <label class="select-label" for="month-filter" data-i18n="period">PÉRIODE</label>
+              <select id="month-filter" aria-label="Filtrer par mois" data-i18n-aria="filterMonth">
+                <option value="all">Toute l’année</option>
+              </select>
+              <button id="recap-button" class="recap-open" type="button" data-i18n="recapButton">Bilan à partager</button>
+            </div>
+          </div>
+
+          <!-- Affiché uniquement par le style Observatoire -->
+        <section id="year-disc" class="year-disc" hidden></section>
+
+        <div class="stat-row" id="year-stats" aria-live="polite"></div>
+
+          <section class="matrix-card" aria-label="Journal horaire de l’année" data-i18n-aria="hourlyJournal">
+            <div class="matrix-toolbar">
+              <div>
+                <span class="matrix-title" data-i18n="dailyJournal">Journal quotidien</span>
+                <span class="matrix-subtitle" data-i18n="hourCells">Chaque case représente un créneau d’une heure</span>
+              </div>
+              <div class="matrix-key"><span class="key-dot"></span><span data-i18n="activityLogged">Activité saisie</span><span class="key-empty"></span><span data-i18n="notRecorded">Non renseigné</span></div>
+            </div>
+            <div class="table-scroll" id="table-scroll">
+              <table class="activity-table">
+                <thead id="table-head"></thead>
+                <tbody id="table-body"></tbody>
+              </table>
+            </div>
+            <div class="matrix-footer">
+              <span id="visible-days">—</span>
+              <span data-i18n="tableHelp">Survolez une case pour voir son activité · Cliquez sur une journée pour son détail</span>
+            </div>
+          </section>
+        </div>
+
+        <section id="trends-view" class="trends-view" aria-labelledby="trends-title" hidden>
+          <header class="trends-heading">
+            <div class="eyebrow" data-i18n="trendsEyebrow">VOTRE TEMPS, VU AUTREMENT</div>
+            <h1 id="trends-title" data-i18n="trendsTitle">Les rythmes qui se dessinent</h1>
+            <p id="trends-intro">Une lecture des heures enregistrées dans les années sélectionnées.</p>
+            <div id="trend-modes" class="compare-modes trend-modes" role="group" aria-label="Vue des tendances" data-i18n-aria="trendModes">
+              <button type="button" data-trend-mode="years" aria-pressed="true" data-i18n="trendModeYears">Année par année</button>
+              <button type="button" data-trend-mode="all" aria-pressed="false" data-i18n="trendModeAll">Toutes les années</button>
+              <button type="button" data-trend-mode="links" aria-pressed="false" data-i18n="trendModeLinks">Liens entre activités</button>
+            </div>
+            <div id="trend-years" class="trend-years" aria-label="Années sélectionnées" data-i18n-aria="selectedYears"></div>
+          </header>
+
+          <div id="trend-year-panels" class="trend-year-panels"></div>
+          <div id="trend-all" hidden></div>
+          <div id="trend-links" hidden></div>
+        </section>
+
+        <section id="compare-view" class="compare-view" aria-labelledby="compare-title" hidden>
+          <header class="trends-heading">
+            <h1 id="compare-title" data-i18n="compareTitle">Deux périodes, face à face</h1>
+            <p data-i18n="compareIntro">Choisissez deux jours, deux mois ou deux années pour voir ce qui a changé.</p>
+          </header>
+          <div id="compare-root"></div>
+        </section>
+
+        <section id="give-view" class="about-view" aria-labelledby="give-title" hidden>
+          <div class="trends-heading">
+            <h1 id="give-title" data-i18n="giveTitle">Un journal à offrir</h1>
+            <p data-i18n="giveIntro"></p>
+          </div>
+          <div class="about-section give-section">
+            <h2 data-i18n="giveWhatTitle"></h2>
+            <p data-i18n="giveWhat"></p>
+            <p class="give-actions">
+              <a class="give-main" href="partage/mes-24-heures.html" download="mes-24-heures.html" data-i18n="giveDownload"></a>
+              <a href="partage/mes-24-heures.html" target="_blank" rel="noopener" data-i18n="giveTry"></a>
+            </p>
+            <h2 data-i18n="giveHowTitle"></h2>
+            <ol>
+              <li data-i18n="giveHow1"></li>
+              <li data-i18n="giveHow2"></li>
+              <li data-i18n="giveHow3"></li>
+            </ol>
+            <h2 data-i18n="giveLimitsTitle"></h2>
+            <p data-i18n="giveLimits"></p>
+            <p data-i18n="givePrivacy"></p>
+          </div>
+        </section>
+        <section id="about-view" class="about-view" aria-labelledby="about-title" hidden>
+          <header class="trends-heading">
+            <h1 id="about-title" data-i18n="aboutTitle">À propos</h1>
+            <p data-i18n="aboutIntro"></p>
+          </header>
+          <div id="about-root"></div>
+        </section>
+      </section>
+
+      <aside class="right-rail" aria-label="Détails et bilan" data-i18n-aria="detailsAndSummary">
+        <section class="detail-panel" aria-labelledby="personal-space-title">
+          <div class="detail-topline">
+            <span id="personal-space-title" data-i18n="personalSpace">ESPACE PERSONNEL</span>
+            <details class="year-filter" id="year-filter">
+              <summary><span data-i18n="years">ANNÉES</span><span id="selected-years-label"></span></summary>
+              <div class="year-filter-options" id="year-filter-options" role="group" aria-label="Années à afficher" data-i18n-aria="filterYears"></div>
+            </details>
+          </div>
+          <div class="detail-tabs" role="tablist" aria-label="Panneau latéral" data-i18n-aria="sidePanel">
+            <button type="button" class="detail-tab active" data-panel="year" role="tab" aria-selected="true" data-i18n="summary">Bilan</button>
+            <button type="button" class="detail-tab" data-panel="legend" role="tab" aria-selected="false" data-i18n="legend">Légende</button>
+          </div>
+          <div id="detail-content" class="detail-content"></div>
+        </section>
+        <section class="selected-day-panel" aria-label="Détail du jour sélectionné" data-i18n-aria="selectedDayDetails">
+          <div id="day-detail-content" class="day-detail-content"></div>
+        </section>
+      </aside>
+    </main>
+    <footer class="app-footer"><span>MY YEAR IN REVIEW</span><span data-i18n="footerLine">Un journal visuel, à votre rythme.</span></footer>
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  </div>
+  <script defer src="js/config.js"></script>
+  <script defer src="js/i18n.js"></script>
+  <script defer src="js/format.js"></script>
+  <script defer src="js/csv.js"></script>
+  <script defer src="js/notes.js"></script>
+  <script defer src="js/stats.js"></script>
+  <script defer src="js/dom.js"></script>
+  <script defer src="js/views/tooltip.js"></script>
+  <script defer src="js/views/hours.js"></script>
+  <script defer src="js/views/mosaic.js"></script>
+  <script defer src="js/views/years.js"></script>
+  <script defer src="js/views/journal.js"></script>
+  <script defer src="js/views/overview.js"></script>
+  <script defer src="js/views/panel.js"></script>
+  <script defer src="js/views/editor.js"></script>
+  <script defer src="js/views/trends.js"></script>
+  <script defer src="js/disc-geometry.js"></script>
+  <script defer src="js/periods.js"></script>
+  <script defer src="js/views/disc.js"></script>
+  <script defer src="js/views/nebula.js"></script>
+  <script defer src="js/views/compare.js"></script>
+  <script defer src="js/all-years.js"></script>
+  <script defer src="js/views/all-years.js"></script>
+  <script defer src="js/links.js"></script>
+  <script defer src="js/views/links.js"></script>
+  <script defer src="js/views/about.js"></script>
+  <script defer src="js/sync-changes.js"></script>
+  <script defer src="js/views/sync.js"></script>
+  <script defer src="js/recap.js"></script>
+  <script defer src="js/views/recap.js"></script>
+  <script defer src="js/app.js"></script>
+</body>
+</html>

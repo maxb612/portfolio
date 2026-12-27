@@ -1,0 +1,114 @@
+/* Disque céleste de l'année (thème Observatoire) : uniquement .year-disc* */
+
+.year-disc {
+  display: grid;
+  gap: 10px;
+  min-width: 0;
+  margin: 0 0 18px;
+}
+
+/* La règle display ci-dessus ne doit pas annuler l'attribut hidden */
+.year-disc[hidden],
+.year-disc-years[hidden] {
+  display: none;
+}
+
+/* Choix de l'année quand plusieurs sont sélectionnées */
+.year-disc-years {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px;
+}
+
+.year-disc-years button {
+  padding: 4px 10px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--muted);
+  font: 12px var(--font-ui);
+  cursor: pointer;
+}
+
+.year-disc-years button[aria-pressed="true"] {
+  border-color: var(--yellow);
+  color: var(--ink);
+  font-weight: 600;
+}
+
+@media (hover: hover) {
+  .year-disc-years button:hover {
+    color: var(--ink);
+  }
+}
+
+/* Carré centré ; sert de référence aux tailles de texte du centre */
+.year-disc-stage {
+  position: relative;
+  width: min(100%, 720px);
+  aspect-ratio: 1;
+  margin: 0 auto;
+  container-type: inline-size;
+}
+
+.year-disc-wrap {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  cursor: crosshair;
+  touch-action: manipulation;
+}
+
+.year-disc-wrap canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.year-disc-years button:focus-visible,
+.year-disc-wrap:focus-visible {
+  outline: 2px solid var(--coral);
+  outline-offset: 2px;
+}
+
+/* Trou central : texte HTML posé sur le canvas, sans capter la souris */
+.year-disc-centre {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transform: translate(-50%, -50%);
+  color: var(--ink);
+  font-family: var(--font-ui);
+  line-height: 1.15;
+  text-align: center;
+  pointer-events: none;
+}
+
+.year-disc-number {
+  font-size: clamp(20px, 7cqi, 52px);
+  font-weight: 300;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+
+.year-disc-date {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  column-gap: .35em;
+  font-size: clamp(11px, 2.1cqi, 15px);
+}
+
+.year-disc-info {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  margin-top: 2px;
+  color: var(--muted);
+  font-size: clamp(11px, 1.7cqi, 13px);
+}

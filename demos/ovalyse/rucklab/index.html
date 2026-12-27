@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RuckLab</title>
+<link rel="icon" href="../icone.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../base.css">
+<link rel="stylesheet" href="style.css">
+<meta name="robots" content="noindex">
+<script src="../demo.js"></script>
+<script defer src="../../barre.js"></script>
+<script type="module" src="app.js"></script>
+</head>
+<body>
+
+<main id="accueil" class="accueil" hidden>
+  <header class="accueil-tete">
+    <div><a class="retour" href="../index.html">Ovalyse</a><h1>RuckLab</h1></div>
+    <button type="button" class="btn btn-fort" id="nouveau">Nouveau match</button>
+  </header>
+  <ul id="liste-matchs" class="matchs"></ul>
+  <p id="aucun-match" class="vide" hidden>Aucun match pour l'instant. Crée le premier, choisis sa source vidéo, puis marque les actions au clavier.</p>
+</main>
+
+<div id="analyse" hidden>
+  <header class="tableau">
+    <button type="button" class="btn btn-sombre" id="retour">Tous les matchs</button>
+    <div class="affiche">
+      <span class="equipe equipe-a"><span data-nom="A"></span><i class="maillot" data-maillot="A"></i></span>
+      <output class="score" id="score" aria-live="off"></output>
+      <span class="equipe"><i class="maillot" data-maillot="B"></i><span data-nom="B"></span></span>
+    </div>
+    <div class="tableau-fin">
+      <span id="sauvegarde" role="status"></span>
+      <button type="button" class="btn btn-sombre" id="modifier">Modifier</button>
+    </div>
+  </header>
+
+  <main class="poste">
+    <div class="colonne">
+    <section class="video" aria-label="Lecture du match">
+      <div id="ecran" class="ecran"></div>
+      <div id="frise" class="frise" title="Clique pour aller à ce moment"><div id="marques"></div><i id="tete"></i></div>
+      <div class="commandes">
+        <button type="button" class="btn btn-fort" id="lecture">Lecture</button>
+        <button type="button" class="btn" data-saut="-5" title="Flèche gauche">−5 s</button>
+        <button type="button" class="btn" data-saut="5" title="Flèche droite">+5 s</button>
+        <span class="temps"><b id="temps">0:00</b> <span id="minute"></span></span>
+        <label class="vitesse" id="bloc-vitesse">Vitesse
+          <select id="vitesse"><option value="0.5">×0,5</option><option value="1" selected>×1</option><option value="1.5">×1,5</option><option value="2">×2</option></select>
+        </label>
+        <form id="caler" class="caler" hidden>
+          <label>Chrono à <input id="caler-temps" size="7" placeholder="12:30" autocomplete="off"></label>
+          <button class="btn">Régler</button>
+        </form>
+        <span class="reperes">
+          <button type="button" class="btn" data-repere="debut1">Coup d'envoi</button>
+          <button type="button" class="btn" data-repere="debut2">Reprise</button>
+        </span>
+      </div>
+    </section>
+
+    <section class="terrain-bloc" aria-label="Terrain">
+      <div class="terrain-tete">
+        <p id="consigne-terrain"></p>
+        <button type="button" class="btn" id="inverser">Inverser les côtés</button>
+      </div>
+      <svg id="terrain" viewBox="-12 -2 124 74" role="img" aria-label="Terrain : position des actions">
+        <rect class="herbe" x="-10" y="0" width="120" height="70"/>
+        <g class="bandes"><rect x="0" y="0" width="10" height="70"/><rect x="20" y="0" width="10" height="70"/><rect x="40" y="0" width="10" height="70"/><rect x="60" y="0" width="10" height="70"/><rect x="80" y="0" width="10" height="70"/></g>
+        <g class="lignes">
+          <rect x="-10" y="0" width="120" height="70"/>
+          <path d="M0 0V70M100 0V70M22 0V70M78 0V70M50 0V70"/>
+          <path class="tirets" d="M40 0V70M60 0V70M0 5H100M0 65H100M0 15H100M0 55H100M5 0V70M95 0V70"/>
+          <path class="poteaux" d="M0 32.2V37.8M100 32.2V37.8"/>
+        </g>
+        <text id="camp-gauche" transform="translate(-5 35) rotate(-90)"></text>
+        <text id="camp-droit" transform="translate(105 35) rotate(90)"></text>
+        <g id="points"></g>
+      </svg>
+    </section>
+    </div>
+
+    <div class="colonne">
+    <section class="saisie" aria-label="Marquer une action">
+      <div class="ballon" role="group" aria-label="Qui a le ballon ?">
+        <button type="button" class="btn" data-ballon="A"><i class="maillot" data-maillot="A"></i><span data-nom="A"></span><kbd>1</kbd></button>
+        <button type="button" class="btn" data-ballon="">Ballon mort<kbd>0</kbd></button>
+        <button type="button" class="btn" data-ballon="B"><i class="maillot" data-maillot="B"></i><span data-nom="B"></span><kbd>2</kbd></button>
+      </div>
+      <div class="saisie-tete"><span data-nom="A"></span><span>Action</span><span data-nom="B"></span></div>
+      <div id="actions" class="actions"></div>
+      <p class="aide">Lettre seule pour <b data-nom="A"></b>, Maj + lettre pour <b data-nom="B"></b>.<br>Espace : lecture ou pause. Flèches : 5 s, avec Maj : 1 s. Ctrl + Z : annuler.</p>
+    </section>
+
+    <section class="resultats" aria-label="Résultats">
+      <div class="resultats-tete">
+        <div class="segments" role="group" aria-label="Affichage">
+          <i class="glisse"></i>
+          <button type="button" data-vue="stats" aria-pressed="true">Stats</button>
+          <button type="button" data-vue="journal" aria-pressed="false">Actions</button>
+        </div>
+        <label id="bloc-periode">Période
+          <select id="periode"><option value="0">Match entier</option><option value="1">1re mi-temps</option><option value="2">2e mi-temps</option></select>
+        </label>
+        <label id="bloc-filtre" hidden>Montrer
+          <select id="filtre"><option value="">Toutes les actions</option></select>
+        </label>
+        <button type="button" class="btn" id="exporter">Exporter en CSV</button>
+      </div>
+      <div id="stats"></div>
+      <ol id="journal" class="journal" hidden></ol>
+    </section>
+    </div>
+  </main>
+</div>
+
+<dialog id="fiche">
+  <form id="fiche-form" method="dialog">
+    <h2 id="fiche-titre"></h2>
+    <div class="duo">
+      <label>Équipe 1 <input name="nomA" required maxlength="30" placeholder="France"></label>
+      <label>Maillot <input name="couleurA" type="color"></label>
+      <label>Équipe 2 <input name="nomB" required maxlength="30" placeholder="Irlande"></label>
+      <label>Maillot <input name="couleurB" type="color"></label>
+    </div>
+    <div class="duo duo-egal">
+      <label>Compétition <input name="competition" maxlength="60" placeholder="Six Nations"></label>
+      <label>Date <input name="date" type="date"></label>
+    </div>
+    <fieldset>
+      <legend>Source</legend>
+      <label class="choix"><input type="radio" name="source" value="fichier"> <span><b>Fichier vidéo</b> enregistré sur ce PC</span></label>
+      <label class="choix"><input type="radio" name="source" value="youtube"> <span><b>Lien YouTube</b> lu dans RuckLab</span></label>
+      <label class="choix"><input type="radio" name="source" value="chrono"> <span><b>Chrono</b> si le match passe ailleurs (télé, replay)</span></label>
+      <label id="bloc-lien" hidden>Lien de la vidéo <input name="lien" placeholder="https://www.youtube.com/watch?v=…" autocomplete="off"></label>
+    </fieldset>
+    <p id="fiche-erreur" class="erreur" role="alert"></p>
+    <div class="fiche-fin">
+      <button type="button" class="btn" id="fiche-fermer">Fermer</button>
+      <button class="btn btn-fort" id="fiche-valider"></button>
+    </div>
+  </form>
+</dialog>
+
+<div id="toasts" class="toasts" role="status"></div>
+<input type="file" id="fichier" accept="video/*,.mkv,.ts" hidden>
+</body>
+</html>

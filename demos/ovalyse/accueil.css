@@ -1,0 +1,10 @@
+main { max-width: 860px; margin: 0 auto; padding: 56px 20px; }
+h1 { font-size: 44px; line-height: 1; margin-bottom: 32px; }
+.outils { background: var(--pelouse); color: var(--blanc); border-radius: 8px; overflow: hidden; }
+.outils li + li { border-top: 2px solid #fff; }
+.outils li > * { display: grid; grid-template-columns: 220px 1fr; gap: 6px 24px; align-items: center; padding: 26px 24px; color: inherit; text-decoration: none; }
+.outils b { font-size: 30px; line-height: 1.1; }
+.outils span { font-size: 17px; max-width: 48ch; }
+.outils a:hover { background: var(--tribune); }
+.outils a:focus-visible { outline-offset: -4px; }
+@media (max-width: 640px) { .outils li > * { grid-template-columns: 1fr; } }

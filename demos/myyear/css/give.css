@@ -1,0 +1,28 @@
+/* Onglet « À partager ». Le reste vient de about.css. */
+.give-section {
+  max-width: 78ch;
+  padding: 18px 2px 40px;
+  color: var(--ink);
+  font: 16px/1.6 var(--font-ui);
+}
+
+.give-section h2:not(:first-child) {
+  margin-top: 26px;
+}
+
+.give-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 20px;
+  margin-top: 16px;
+}
+
+.about-section .give-main {
+  padding: 11px 18px;
+  border-radius: 8px;
+  background: var(--forest);
+  color: var(--paper);
+  font-weight: 700;
+  text-decoration: none;
+}

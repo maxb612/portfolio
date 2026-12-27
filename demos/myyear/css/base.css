@@ -1,0 +1,114 @@
+:root {
+  font-family: var(--font-ui);
+  color: var(--ink);
+  background: var(--paper);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-width: 760px;
+  background: var(--paper);
+}
+
+body::before,
+body::after {
+  content: '';
+  position: fixed;
+  z-index: 0;
+  top: 64px;
+  bottom: 0;
+  width: clamp(72px, 12vw, 190px);
+  pointer-events: none;
+  opacity: .55;
+  background-repeat: no-repeat;
+}
+
+body::before {
+  left: 0;
+  background-image:
+    radial-gradient(circle at 0% 15%, transparent 0 42px, rgba(174, 158, 124, .65) 43px 44px, transparent 45px 54px, rgba(174, 158, 124, .48) 55px 56px, transparent 57px 68px, rgba(174, 158, 124, .4) 69px 70px, transparent 71px),
+    radial-gradient(circle at 12% 48%, transparent 0 70px, rgba(174, 158, 124, .58) 71px 72px, transparent 73px 84px, rgba(174, 158, 124, .42) 85px 86px, transparent 87px 103px, rgba(174, 158, 124, .38) 104px 105px, transparent 106px),
+    radial-gradient(circle at 3% 82%, transparent 0 44px, rgba(174, 158, 124, .55) 45px 46px, transparent 47px 57px, rgba(174, 158, 124, .42) 58px 59px, transparent 60px),
+    radial-gradient(circle at 20% 27%, #b4a584 0 1px, transparent 2px),
+    radial-gradient(circle at 74% 61%, #b4a584 0 1px, transparent 2px),
+    radial-gradient(circle at 38% 91%, #b4a584 0 1px, transparent 2px);
+}
+
+body::after {
+  right: 0;
+  transform: scaleX(-1);
+  background-image:
+    radial-gradient(circle at 0% 20%, transparent 0 52px, rgba(174, 158, 124, .6) 53px 54px, transparent 55px 66px, rgba(174, 158, 124, .42) 67px 68px, transparent 69px),
+    radial-gradient(circle at 10% 53%, transparent 0 78px, rgba(174, 158, 124, .55) 79px 80px, transparent 81px 94px, rgba(174, 158, 124, .4) 95px 96px, transparent 97px),
+    radial-gradient(circle at 0% 85%, transparent 0 46px, rgba(174, 158, 124, .55) 47px 48px, transparent 49px 60px, rgba(174, 158, 124, .42) 61px 62px, transparent 63px),
+    radial-gradient(circle at 28% 35%, #b4a584 0 1px, transparent 2px),
+    radial-gradient(circle at 68% 72%, #b4a584 0 1px, transparent 2px);
+}
+
+button,
+select {
+  font: inherit;
+}
+
+button {
+  color: inherit;
+}
+
+#month-filter:focus-visible,
+button:focus-visible,
+label:focus-visible {
+  outline: 2px solid #e5a18e;
+  outline-offset: 2px;
+}
+
+.toast {
+  position: fixed;
+  bottom: 22px;
+  left: 50%;
+  transform: translate(-50%, 20px);
+  opacity: 0;
+  pointer-events: none;
+  background: var(--forest-dark);
+  color: white;
+  border-radius: 9px;
+  padding: 10px 14px;
+  font-size: 13px;
+  box-shadow: var(--shadow);
+  transition: .22s;
+  z-index: 50;
+}
+
+.toast.show {
+  transform: translate(-50%, 0);
+  opacity: 1;
+}
+
+.load-error {
+  padding: 24px;
+  border: 1px dashed #dbb2a5;
+  border-radius: 12px;
+  color: #865e52;
+  background: #fff9f6;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+@media (max-width: 700px) {
+  body {
+    min-width: 360px;
+  }
+
+  body::before,
+  body::after {
+    display: none;
+  }
+}
+
+/* Un display posé par une classe ne doit pas réafficher un élément masqué. */
+[hidden] {
+  display: none !important;
+}

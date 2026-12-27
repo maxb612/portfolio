@@ -1,0 +1,462 @@
+/* Vue « Toutes les années », dans l’onglet Tendances. */
+.all-view {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 16px;
+  min-width: 0;
+}
+
+.all-card {
+  min-width: 0;
+  padding: 18px 20px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--surface);
+  color: var(--ink);
+  font-size: 13px;
+}
+
+.all-card h2 {
+  margin: 0;
+  font: 700 18px/1.3 var(--font-ui);
+  color: var(--ink);
+}
+
+.all-card h3 {
+  margin: 14px 0 0;
+  font: 700 14px/1.3 var(--font-ui);
+  color: var(--ink);
+}
+
+.all-help {
+  margin: 4px 0 0;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.45;
+}
+
+.all-swatch {
+  flex: none;
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  margin-right: 7px;
+  border-radius: 3px;
+}
+
+.all-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.all-view :is(button, select, .all-plot, .all-scroll):focus-visible {
+  outline: 2px solid var(--coral);
+  outline-offset: 2px;
+}
+
+/* ---------- Rivière ---------- */
+
+.all-chart {
+  display: grid;
+  grid-template-columns: 34px minmax(0, 1fr);
+  grid-template-rows: 300px 20px;
+  gap: 4px 6px;
+  margin-top: 16px;
+  color: var(--muted);
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+}
+
+.all-yaxis {
+  position: relative;
+}
+
+.all-yaxis span {
+  position: absolute;
+  right: 0;
+  transform: translateY(50%);
+  white-space: nowrap;
+}
+
+.all-plot {
+  position: relative;
+  min-width: 0;
+  touch-action: pan-y;
+}
+
+.all-river-svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.all-river-svg line {
+  stroke: var(--line);
+  stroke-width: 1px;
+  vector-effect: non-scaling-stroke;
+}
+
+.all-river-svg .all-yearline {
+  stroke: color-mix(in srgb, var(--ink) 30%, transparent);
+}
+
+.all-river-svg rect {
+  transition: opacity 160ms ease-out;
+}
+
+.all-river-svg rect.is-faded {
+  opacity: .15;
+}
+
+.all-break {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  border-inline: 1px dashed color-mix(in srgb, var(--ink) 35%, transparent);
+  background: var(--surface);
+}
+
+.all-break span {
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+  color: var(--muted);
+  font-size: 11px;
+  white-space: nowrap;
+}
+
+.all-xaxis {
+  grid-column: 2;
+  position: relative;
+}
+
+.all-xaxis span {
+  position: absolute;
+  top: 0;
+}
+
+.all-marker {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  margin-left: -1px;
+  background: var(--ink);
+  pointer-events: none;
+}
+
+.all-tip {
+  position: absolute;
+  top: 8px;
+  z-index: 2;
+  width: max-content;
+  max-width: 230px;
+  padding: 9px 11px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--surface);
+  color: var(--ink);
+  font-size: 12px;
+  box-shadow: var(--shadow);
+  pointer-events: none;
+}
+
+.all-tip ul {
+  margin: 6px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.all-tip li {
+  display: flex;
+  align-items: center;
+  line-height: 1.7;
+}
+
+.all-tip li b {
+  margin-left: auto;
+  padding-left: 12px;
+}
+
+.all-tip li.is-hovered {
+  font-weight: 700;
+  text-decoration: underline;
+}
+
+.all-tip p {
+  margin: 6px 0 0;
+}
+
+.all-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 12px;
+}
+
+.all-legend button {
+  display: inline-flex;
+  align-items: center;
+  padding: 5px 10px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--ink);
+  font: 600 12px var(--font-ui);
+  cursor: pointer;
+}
+
+.all-legend button[aria-pressed="true"] {
+  border-color: var(--ink);
+  background: color-mix(in srgb, var(--ink) 10%, transparent);
+}
+
+@media (hover: hover) {
+  .all-legend button:hover {
+    background: color-mix(in srgb, var(--ink) 6%, transparent);
+  }
+}
+
+/* ---------- Années côte à côte ---------- */
+
+.all-tiles {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin: 10px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.all-tiles li {
+  display: grid;
+  gap: 3px;
+  padding: 10px 14px;
+  border-left: 5px solid var(--activity-tone);
+  border-radius: 7px;
+  background: color-mix(in srgb, var(--ink) 4%, transparent);
+}
+
+.all-tiles strong {
+  font-size: 18px;
+}
+
+.all-tile-values {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.all-scroll {
+  overflow-x: auto;
+  margin-top: 16px;
+}
+
+.all-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  font-variant-numeric: tabular-nums;
+}
+
+.all-table :is(th, td) {
+  padding: 6px 8px;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+  vertical-align: top;
+  white-space: nowrap;
+}
+
+.all-table thead th {
+  font-weight: 700;
+}
+
+.all-table th:first-child {
+  position: sticky;
+  left: 0;
+  z-index: 1;
+  background: var(--surface);
+}
+
+.all-table tbody th {
+  font-weight: 600;
+}
+
+.all-table td {
+  min-width: 70px;
+}
+
+.all-flag {
+  display: block;
+  color: var(--muted);
+  font-size: 11px;
+  font-weight: 400;
+}
+
+.all-table .is-partial {
+  background: color-mix(in srgb, var(--ink) 5%, transparent);
+}
+
+.all-bar {
+  display: block;
+  height: 4px;
+  margin-top: 3px;
+  border-radius: 2px;
+}
+
+.all-table .all-change {
+  font-weight: 700;
+  text-align: right;
+}
+
+/* ---------- Une activité, tous les mois ---------- */
+
+.all-months select {
+  height: 36px;
+  margin: 12px 0;
+  padding: 0 8px;
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  background: var(--paper);
+  color: var(--ink);
+  font: 600 14px var(--font-ui);
+}
+
+.all-months select option {
+  background: var(--surface);
+  color: var(--ink);
+}
+
+.all-grid-wrap {
+  container-type: inline-size;
+}
+
+.all-grid {
+  width: 100%;
+  table-layout: fixed;
+  border-collapse: separate;
+  border-spacing: 2px;
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+}
+
+.all-grid thead td {
+  width: 38px;
+}
+
+.all-grid th {
+  padding: 0;
+  color: var(--muted);
+  font-weight: 600;
+  overflow: hidden;
+}
+
+.all-grid tbody th {
+  text-align: left;
+}
+
+.all-grid tbody td {
+  height: 30px;
+  padding: 0;
+  border-radius: 3px;
+  text-align: center;
+  white-space: nowrap;
+  overflow: hidden;
+}
+
+.all-cell {
+  box-shadow: inset 0 0 0 1px var(--line);
+  color: #000;
+}
+
+.all-cell.on-dark {
+  color: #fff;
+}
+
+.all-view .is-missing:is(td, i) {
+  background: repeating-linear-gradient(135deg, transparent 0 3px, color-mix(in srgb, var(--ink) 16%, transparent) 3px 5px);
+}
+
+.all-grid td.is-missing span {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+@container (max-width: 600px) {
+  .all-grid td span {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+}
+
+.all-scale {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 3px;
+  margin-top: 8px;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.all-scale i {
+  display: inline-block;
+  width: 22px;
+  height: 14px;
+  border-radius: 3px;
+}
+
+.all-scale i.is-missing {
+  margin: 0 4px 0 14px;
+}
+
+@media (max-width: 800px) {
+  .all-card {
+    padding: 14px 11px;
+  }
+
+  .all-tiles {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .all-chart {
+    grid-template-rows: 260px 20px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .all-river-svg rect {
+    transition: none;
+  }
+}
+
+/* ---------- Observatoire ---------- */
+
+body[data-theme="observatoire"] .all-card {
+  background: rgba(22, 36, 77, .74);
+}
+
+body[data-theme="observatoire"] :is(.all-card h2, .all-card h3) {
+  color: #e9eefc;
+}
+
+/* Ces fonds doivent rester opaques : le contenu défile ou s’arrête dessous. */
+body[data-theme="observatoire"] :is(.all-table th:first-child, .all-break, .all-tip) {
+  background: #16244d;
+}
+
+body[data-theme="observatoire"] .all-table th:first-child.is-partial {
+  background: #16244d;
+}

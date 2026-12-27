@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Article inventé</title>
+<link rel="icon" href="icone.svg">
+<link rel="stylesheet" href="base.css">
+<style>main { max-width: 40rem; margin: 12vh auto; padding: 0 20px; } p { margin-top: 1rem; }</style>
+</head>
+<body>
+<main>
+  <h1>Article inventé</h1>
+  <p>Dans l’appli complète, ce lien ouvre l’article sur le site qui l’a publié. Celui-ci n’existe pas : il a été écrit pour la démo.</p>
+  <p><a href="third-half/index.html">Revenir à Third-Half</a></p>
+</main>
+<script>
+  const titre = decodeURIComponent(location.hash.slice(1));
+  if (titre) document.querySelector('h1').textContent = titre;
+</script>
+</body>
+</html>

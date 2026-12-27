@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>XV Vision</title>
+<link rel="icon" href="../icone.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../base.css">
+<link rel="stylesheet" href="style.css">
+<meta name="robots" content="noindex">
+<script src="../demo.js"></script>
+<script defer src="../../barre.js"></script>
+<script type="module" src="app.js"></script>
+</head>
+<body>
+<header class="tete">
+  <div><a class="retour" id="retour" href="../index.html">Ovalyse</a><h1>XV Vision</h1></div>
+</header>
+
+<main>
+  <section id="accueil">
+    <p class="intro">Colle le lien YouTube d'un match complet. XV Vision télécharge la vidéo et son commentaire, lit le score à l'image, puis Claude écrit le récit et l'analyse.</p>
+    <form id="ajouter" class="ajout">
+      <label for="lien">Lien du match</label>
+      <div><input id="lien" autocomplete="off" placeholder="https://www.youtube.com/watch?v=…"><button class="btn btn-fort" id="ajouter-bouton">Ajouter</button></div>
+      <label class="case"><input type="checkbox" id="analyser-ensuite" checked> Lancer l'analyse dès que la vidéo est là</label>
+      <p id="ajout-erreur" class="erreur" role="alert"></p>
+    </form>
+    <ul id="matchs"></ul>
+    <p id="vide" class="vide" hidden>Aucun match pour l'instant. Colle un lien YouTube ci-dessus.</p>
+  </section>
+
+  <article id="match" hidden>
+    <div class="colonne">
+    <div class="scene">
+      <div class="marque" id="marque"></div>
+      <video id="video" controls preload="metadata"></video>
+      <div class="fil" id="fil"></div>
+      <div class="momentum" id="momentum" role="group" aria-label="Momentum" hidden></div>
+      <div class="actions" id="actions" role="group" aria-label="Touches, mêlées et essais" hidden></div>
+      <p class="dynamique" id="dynamique" hidden></p>
+      <p class="en-cours" id="en-cours"></p>
+      <div class="reglage" id="reglage" hidden>
+        <p><b id="reglage-titre"></b><br><span id="reglage-bornes"></span> <button type="button" class="lien" id="retablir">Rétablir</button></p>
+        <div class="gestes">
+          <button type="button" class="btn" id="debut-ici">Commencer ici</button>
+          <button type="button" class="btn" id="fin-ici">Finir ici</button>
+          <button type="button" class="btn" id="revoir">Revoir le clip</button>
+          <button type="button" class="btn" id="moins" aria-label="Reculer d'une seconde">− 1 s</button>
+          <button type="button" class="btn" id="plus" aria-label="Avancer d'une seconde">+ 1 s</button>
+        </div>
+      </div>
+      <button type="button" class="btn" id="revenir" hidden>Revenir au match entier</button>
+    </div>
+    <section class="atelier verticale" id="verticale" aria-labelledby="verticale-titre">
+      <h2 id="verticale-titre">Expliquer une action en vidéo verticale</h2>
+      <p class="legende" id="legende"></p>
+      <div class="choix" id="choix" hidden>
+        <button type="button" class="btn" id="action-avant" aria-label="Action précédente">←</button>
+        <p aria-live="polite"><b id="action-titre"></b><br><span class="type" id="action-detail"></span></p>
+        <button type="button" class="btn" id="action-apres" aria-label="Action suivante">→</button>
+      </div>
+      <div class="gestes" id="action-gestes">
+        <button type="button" class="btn btn-fort" id="action-regarder" hidden>Regarder la vidéo</button>
+        <button type="button" class="btn btn-fort" id="action-creer" hidden>Créer la vidéo verticale</button>
+        <button type="button" class="btn" id="chercher-phases" hidden>Trouver les touches et les mêlées</button>
+      </div>
+      <p class="type" id="action-note"></p>
+      <p id="action-erreur" class="erreur" role="alert"></p>
+    </section>
+    </div>
+    <div class="lecture">
+      <p class="lieu" id="lieu"></p>
+      <div class="segments" role="group" aria-label="Contenu">
+        <i class="glisse"></i>
+        <button type="button" data-vue="recit">Récit</button>
+        <button type="button" data-vue="analyse" hidden>Analyse</button>
+        <button type="button" data-vue="moments">Moments</button>
+        <button type="button" data-vue="fabrication">Fabrication<b id="compte" hidden></b></button>
+      </div>
+      <div id="vue-recit" class="ecrit"></div>
+      <div id="vue-analyse" class="ecrit" hidden></div>
+      <div id="vue-moments" hidden>
+        <div class="atelier fabrique">
+          <h2>Fabriquer les vidéos</h2>
+          <p class="type">Claude cherche d'abord les actions qui manquent dans la liste (contacts, franchissements, lancements, arbitrage vidéo…), puis regarde les images pour bien couper. Tu peux en demander plusieurs : elles se font une par une.</p>
+          <ul>
+            <li><button type="button" class="btn btn-fort" data-fabrique="long">Faire le highlight long</button><span>Horizontal, les meilleures actions bien coupées, 12 min au plus</span></li>
+            <li><button type="button" class="btn btn-fort" data-fabrique="court">Faire le highlight court</button><span>Vertical, seulement les gestes forts, moins de 2 min</span></li>
+            <li><button type="button" class="btn btn-fort" data-fabrique="occupation">Faire la bataille du terrain</button><span>Vertical, où est le ballon, qui gagne du terrain et pourquoi le match bascule, 3 min au plus</span>
+              <label class="lien-highlights">Lien YouTube des highlights, facultatif : il montre un essai que la vidéo du match saute <input type="url" id="highlights" placeholder="https://www.youtube.com/watch?v=…" autocomplete="off"></label></li>
+          </ul>
+        </div>
+        <div class="etat">
+          <p id="travail-erreur" class="erreur" role="alert"></p>
+          <p id="montages" hidden></p>
+        </div>
+        <div class="atelier">
+          <h2>Ou choisir soi-même</h2>
+          <div class="filtres">
+            <label>Joueur <select id="joueur"><option value="">Tous</option></select></label>
+            <label class="case"><input type="checkbox" id="forts"> Temps forts seulement</label>
+          </div>
+          <p><b id="selection"></b> <button type="button" class="lien" id="cocher"></button></p>
+          <div class="gestes">
+            <button type="button" class="btn" id="enchainer">Enchaîner</button>
+            <button type="button" class="btn" id="faire-clips">Clips des moments cochés</button>
+            <button type="button" class="btn" id="faire-montage">Assembler les moments cochés</button>
+          </div>
+        </div>
+        <ol id="moments"></ol>
+      </div>
+      <div id="vue-fabrication" hidden></div>
+      <div id="travail" hidden><progress id="avance" aria-label="Travail en cours"></progress> <span role="status"></span> <button type="button" class="btn" id="voir-etapes">Voir les étapes</button> <button type="button" class="btn" id="annuler">Annuler</button></div>
+    </div>
+  </article>
+</main>
+<div id="toasts" class="toasts" role="status"></div>
+</body>
+</html>

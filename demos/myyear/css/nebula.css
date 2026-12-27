@@ -1,0 +1,13 @@
+/* Fond animé du style Observatoire (js/views/nebula.js). Toujours derrière le contenu. */
+.nebula {
+  position: fixed;
+  z-index: 0;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  pointer-events: none;
+}
+
+.nebula[hidden] {
+  display: none;
+}

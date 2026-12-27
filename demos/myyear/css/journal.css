@@ -1,0 +1,386 @@
+.page-heading {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 5px 2px 16px;
+}
+
+.eyebrow {
+  font-family: var(--font-ui);
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 1.15px;
+  color: #756259;
+  margin-bottom: 7px;
+}
+
+h1 {
+  margin: 0;
+  font: 800 clamp(28px, 3vw, 38px)/1.08 var(--font-ui);
+  letter-spacing: -1.7px;
+  color: var(--forest-dark);
+}
+
+h1 span {
+  color: #616862;
+  font-weight: 500;
+}
+
+#year-subtitle {
+  margin: 7px 0 0;
+  color: #626864;
+  font-size: 14px;
+}
+
+.heading-controls {
+  padding-bottom: 2px;
+  min-width: 125px;
+}
+
+.select-label {
+  display: block;
+  margin: 0 0 6px 2px;
+  font-family: var(--font-ui);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 1.15px;
+  color: #616863;
+}
+
+#month-filter {
+  width: 100%;
+  border: 1px solid #e1e5de;
+  border-radius: 8px;
+  background: #fcfaf5;
+  color: #4a5850;
+  padding: 9px 27px 9px 10px;
+  font-size: 13px;
+  outline: none;
+  padding-right: 6px;
+}
+
+.stat-row {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+  margin-bottom: 13px;
+}
+
+.stat-card {
+  min-width: 0;
+  background: transparent;
+  border: 0;
+  border-right: 1px solid var(--line);
+  border-radius: 0;
+  padding: 8px 13px 9px 0;
+}
+
+.stat-card:last-child {
+  border-right: 0;
+}
+
+.stat-label {
+  color: #626863;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: .6px;
+  text-transform: uppercase;
+}
+
+.stat-value {
+  display: block;
+  margin-top: 6px;
+  font: 700 20px/1 var(--font-ui);
+  letter-spacing: -.6px;
+  color: var(--forest);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.stat-detail {
+  display: block;
+  margin-top: 5px;
+  font-size: 12px;
+  color: #626762;
+  white-space: normal;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  line-height: 1.35;
+}
+
+.stat-check-card .stat-detail {
+  white-space: normal;
+  overflow: visible;
+  font-size: 11px;
+  line-height: 1.35;
+}
+
+.matrix-card {
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+.matrix-toolbar {
+  min-height: 57px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 11px 15px;
+  border-bottom: 1px solid #ecece6;
+}
+
+.matrix-title {
+  display: block;
+  font: 700 14px var(--font-ui);
+  color: var(--forest-dark);
+}
+
+.matrix-subtitle {
+  display: block;
+  margin-top: 3px;
+  color: #656a65;
+  font-size: 12px;
+}
+
+.matrix-key {
+  color: #626863;
+  font-size: 12px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+}
+
+.key-dot,
+.key-empty {
+  width: 9px;
+  height: 9px;
+  display: inline-block;
+  border-radius: 3px;
+  background: #8bad8b;
+}
+
+.key-empty {
+  margin-left: 5px;
+  border: 1px solid #e3e5de;
+  background: #f7f7f2;
+}
+
+.table-scroll {
+  /* Pas de défilement ici sur grand écran : l’en-tête des heures peut ainsi rester
+     collé sous la barre du haut (72 px) sans masquer les bandeaux année et mois. */
+  overflow: visible;
+}
+
+.activity-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  table-layout: fixed;
+  font-size: 12px;
+}
+
+.activity-table th,
+.activity-table td {
+  border: 0;
+  border-right: 1px solid var(--table-grid);
+  border-bottom: 1px solid var(--table-grid);
+}
+
+.activity-table thead th {
+  height: 34px;
+  position: sticky;
+  top: 72px;
+  z-index: 5;
+  background: #f8f8f3;
+  color: #626964;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .25px;
+  border-top: 1px solid var(--table-grid);
+}
+
+.activity-table th:first-child,
+.activity-table td:first-child {
+  border-left: 1px solid var(--table-grid);
+}
+
+.activity-table thead th:first-child {
+  left: 0;
+  z-index: 7;
+}
+
+.activity-table thead th:nth-child(2) {
+  left: 58px;
+  z-index: 7;
+}
+
+.activity-table th.day-col {
+  width: 58px;
+  text-align: left;
+  padding-left: 12px;
+}
+
+.activity-table th.weekday-col {
+  width: 50px;
+}
+
+.activity-table th.hour-col {
+  min-width: 31px;
+}
+
+.activity-table td.day-cell {
+  width: 58px;
+  position: sticky;
+  left: 0;
+  z-index: 3;
+  background: #fcfaf5;
+  padding: 0 10px 0 12px;
+  color: #48584e;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.activity-table td.weekday-cell {
+  width: 50px;
+  position: sticky;
+  left: 58px;
+  z-index: 3;
+  background: #fcfaf5;
+  color: #626763;
+  font-size: 12px;
+  text-align: center;
+  cursor: pointer;
+}
+
+.activity-table tr.day-row {
+  height: 24px;
+  cursor: pointer;
+}
+
+.activity-table tr.day-row:hover td.day-cell,
+.activity-table tr.day-row:hover td.weekday-cell {
+  background: #f2f6f0;
+}
+
+.activity-table tr.day-row.selected td.day-cell,
+.activity-table tr.day-row.selected td.weekday-cell {
+  background: #e9f0e9;
+  color: var(--forest-dark);
+}
+
+/* Les 24 heures d'un jour : lignes de grille, activités (--hours, posé par js/views/hours.js), puis fond. */
+.activity-table td.hours-cell {
+  --hour-line: var(--table-grid);
+  --blank: #f0f0eb;
+  height: 24px;
+  padding: 0;
+  border-right: 0;
+  background:
+    repeating-linear-gradient(90deg, transparent 0 calc(100% / 24 - 1px), var(--hour-line) calc(100% / 24 - 1px) calc(100% / 24)),
+    var(--hours, none),
+    var(--blank);
+}
+
+.activity-table td.hours-cell.is-future {
+  --blank: repeating-linear-gradient(135deg, #f6f6f1, #f6f6f1 4px, #efefe9 4px, #efefe9 8px);
+}
+
+.day-row:hover .hours-cell {
+  filter: brightness(.96);
+}
+
+.month-row td {
+  position: relative;
+  height: 28px;
+  padding: 0 12px;
+  background: #edf2eb;
+  color: #596b5f;
+  font: 800 12px var(--font-ui);
+  letter-spacing: .8px;
+  text-transform: uppercase;
+}
+
+.month-row td span {
+  color: #636864;
+  margin-left: 7px;
+  font: 500 12px var(--font-ui);
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+.year-row td {
+  height: 30px;
+  padding: 0 12px;
+  background: #e6ede7;
+  color: var(--forest);
+  font: 800 12px var(--font-ui);
+  letter-spacing: .8px;
+}
+
+.matrix-footer {
+  height: 35px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 0 14px;
+  color: #626762;
+  font-size: 12px;
+}
+
+.matrix-footer #visible-days {
+  color: #5a695f;
+  font-weight: 700;
+}
+
+@media (max-width: 1250px) {
+  .stat-card {
+    padding: 10px;
+  }
+
+  .stat-row {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* Écran étroit : le tableau garde une largeur lisible et défile horizontalement. */
+@media (max-width: 1120px) {
+  .table-scroll {
+    overflow-x: auto;
+    scrollbar-color: #cbd2c8 transparent;
+    scrollbar-width: thin;
+  }
+
+  .activity-table {
+    width: max(100%, 700px);
+  }
+
+  .activity-table thead th {
+    top: 0;
+  }
+}
+
+@media (max-width: 700px) {
+  .page-heading {
+    padding-top: 8px;
+  }
+
+  .stat-row {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .matrix-toolbar {
+    align-items: flex-start;
+  }
+
+  .matrix-key {
+    display: none;
+  }
+}

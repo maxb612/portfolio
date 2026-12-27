@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Third-Half</title>
+<link rel="icon" href="../icone.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../base.css">
+<link rel="stylesheet" href="style.css">
+<meta name="robots" content="noindex">
+<script src="../demo.js"></script>
+<script defer src="../../barre.js"></script>
+<script type="module" src="app.js"></script>
+</head>
+<body>
+<header class="tete">
+  <div><a class="retour" href="../index.html">Ovalyse</a><h1>Third-Half</h1></div>
+  <div class="tete-fin">
+    <span id="releve" role="status"></span>
+    <button type="button" class="btn" id="ouvrir-videos">Résumer une vidéo</button>
+    <button type="button" class="btn" id="ouvrir-sources">Sources</button>
+    <button type="button" class="btn btn-fort" id="actualiser">Actualiser</button>
+  </div>
+</header>
+
+<main>
+  <ul id="videos-cours" class="videos-cours" aria-label="Vidéos en cours" hidden></ul>
+
+  <article id="fiche" hidden></article>
+
+  <section id="tri" aria-label="Trier par pastille">
+    <div class="tri-tete">
+      <input type="search" id="recherche" placeholder="Joueur, club, sujet" aria-label="Chercher dans les sujets et le fil">
+      <div id="familles"></div>
+    </div>
+    <div id="choix-famille" class="puces" hidden></div>
+    <div id="choisies" class="puces" hidden></div>
+  </section>
+
+  <section id="bloc-sujets" aria-labelledby="titre-sujets" hidden>
+    <h2 id="titre-sujets">Sujets</h2>
+    <ul id="sujets"></ul>
+    <p id="sujets-vide" hidden>Aucun sujet avec ces pastilles. Le fil, plus bas, peut contenir des publications isolées.</p>
+    <button type="button" class="btn btn-sombre" id="plus-sujets" hidden></button>
+  </section>
+
+  <section aria-labelledby="titre-fil">
+    <div class="filtres">
+      <h2 id="titre-fil">Fil</h2>
+      <div class="segments" role="group" aria-label="Contenu">
+        <i class="glisse"></i>
+        <button type="button" data-vue="tout">Tout</button>
+        <button type="button" data-vue="avis">Analyses et avis</button>
+        <button type="button" data-vue="video">Vidéos</button>
+        <button type="button" data-vue="garde">Gardés</button>
+      </div>
+      <label>Source <select id="source"><option value="">Toutes</option></select></label>
+      <label class="case"><input type="checkbox" id="non-lus"> Non lus</label>
+      <label class="case"><input type="checkbox" id="courts"> Vidéos courtes</label>
+    </div>
+    <ol id="fil"></ol>
+    <p id="vide" class="vide" hidden></p>
+    <button type="button" class="btn" id="plus" hidden>Afficher la suite</button>
+  </section>
+</main>
+
+<dialog id="videos">
+  <h2>Résumer une vidéo YouTube</h2>
+  <form id="ajouter-video" class="ajout">
+    <label for="lien-video">Lien de la vidéo</label>
+    <div><input id="lien-video" autocomplete="off" placeholder="https://www.youtube.com/watch?v=…"><button class="btn btn-fort" id="video-bouton">Résumer</button></div>
+    <label class="case"><input type="checkbox" id="garder-video" checked> Télécharger aussi la vidéo dans Vidéos\YouTube</label>
+    <p class="aide-video">Chaque sujet abordé arrive dans le fil comme un article, avec un lien vers le bon moment. Compte quelques minutes.</p>
+    <p id="video-erreur" class="erreur" role="alert"></p>
+  </form>
+  <ul id="liste-videos" class="lignes"></ul>
+  <div class="fin"><button type="button" class="btn" id="fermer-videos">Fermer</button></div>
+</dialog>
+
+<dialog id="sources">
+  <h2>Sources</h2>
+  <form id="ajouter" class="ajout">
+    <label for="adresse">Adresse d'un site ou d'une chaîne YouTube</label>
+    <div><input id="adresse" autocomplete="off" placeholder="https://www.youtube.com/@…"><button class="btn btn-fort" id="ajouter-bouton">Ajouter</button></div>
+    <p id="ajouter-erreur" class="erreur" role="alert"></p>
+  </form>
+  <ul id="liste-sources" class="lignes"></ul>
+  <div class="fin"><button type="button" class="btn" id="fermer-sources">Fermer</button></div>
+</dialog>
+<div id="toasts" class="toasts" role="status"></div>
+</body>
+</html>

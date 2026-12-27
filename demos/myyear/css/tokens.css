@@ -1,0 +1,29 @@
+:root {
+  --paper: #f5f1e8;
+  --surface: #fcfaf5;
+  --ink: #202b2a;
+  --muted: #5d6762;
+  --line: #e9e3d8;
+  --table-grid: #e5e6e3;
+  --forest: #26443c;
+  --forest-dark: #19332c;
+  --sage: #e7eee8;
+  --coral: #e58168;
+  --yellow: #f1d27b;
+  --activity-SL: #b8bab6;
+  --activity-G: #e8df63;
+  --activity-D: #e99d32;
+  --activity-SC: #2f6f86;
+  --activity-F: #d675c3;
+  --activity-S: #8ecb4d;
+  --activity-E: #ad4b4d;
+  --activity-W: #e9e2d2;
+  --activity-P: #648fd5;
+  --activity-DP: #5fc5ca;
+  --activity-A: #df625e;
+  --activity-TK: #625bd0;
+  --activity-WT: #4a3a33;
+  --activity-T: #7daa4b;
+  --shadow: 0 16px 50px rgba(30, 48, 41, .06);
+  --font-ui: 'Segoe UI', system-ui, sans-serif;
+}

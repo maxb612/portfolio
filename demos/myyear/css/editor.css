@@ -1,0 +1,228 @@
+/* Saisie d’une journée, dans le panneau « Jour sélectionné ». Reprend les blocs de css/panel.css. */
+.day-title-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.edit-day-button,
+.edit-action {
+  flex: none;
+  padding: 7px 12px;
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  background: transparent;
+  color: var(--ink);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.edit-action.is-primary {
+  border-color: var(--forest);
+  background: var(--forest);
+  color: var(--surface);
+}
+
+.edit-action.is-link {
+  margin-right: auto;
+  padding: 7px 2px;
+  border-color: transparent;
+  color: var(--muted);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.edit-action:disabled {
+  opacity: .45;
+  cursor: not-allowed;
+}
+
+.edit-help {
+  margin: 6px 0 8px;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.4;
+}
+
+.edit-message {
+  margin: 8px 0;
+  padding: 9px 11px;
+  border-radius: 7px;
+  background: color-mix(in srgb, var(--forest) 12%, transparent);
+  color: var(--ink);
+  font-size: 13px;
+  line-height: 1.45;
+}
+
+.edit-message p {
+  margin: 0;
+}
+
+.edit-message.is-problem {
+  background: color-mix(in srgb, var(--coral) 20%, transparent);
+}
+
+.edit-message-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-top: 9px;
+}
+
+.edit-palette {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 3px 6px;
+}
+
+.edit-tool {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 26px;
+  padding: 2px 6px;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--ink);
+  font-size: 12px;
+  line-height: 1.1;
+  text-align: left;
+  cursor: pointer;
+}
+
+.edit-tool i {
+  flex: none;
+  width: 14px;
+  height: 14px;
+  border-radius: 4px;
+  background: var(--activity-tone);
+}
+
+.edit-tool.is-eraser i {
+  border: 1px dashed var(--muted);
+}
+
+.edit-tool[aria-pressed="true"] {
+  border-color: var(--ink);
+  background: color-mix(in srgb, var(--activity-tone, transparent) 26%, var(--surface));
+  font-weight: 700;
+}
+
+.day-editor .day-parts {
+  margin: 10px 0;
+}
+
+/* La souris ou le doigt glisse sur les heures : pas de sélection de texte ni de défilement. */
+.edit-hour {
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  text-align: left;
+  cursor: pointer;
+  touch-action: none;
+  user-select: none;
+}
+
+/* Une rangée = une ligne : le nom complet reste au survol. */
+.edit-hour .day-run-name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.edit-hour.is-changed .day-run-block {
+  box-shadow: inset 0 0 0 1px var(--ink);
+}
+
+.day-editor.is-waiting .day-parts {
+  opacity: .55;
+}
+
+.edit-hour:disabled {
+  cursor: progress;
+}
+
+.edit-flag {
+  width: 100%;
+  background: transparent;
+  text-align: left;
+  cursor: pointer;
+}
+
+.edit-flag[aria-pressed="true"] {
+  border-color: var(--forest);
+  background: color-mix(in srgb, var(--forest) 14%, transparent);
+}
+
+.edit-flag:disabled {
+  cursor: not-allowed;
+}
+
+/* Enregistrer reste visible même si le panneau dépasse la hauteur de l’écran. */
+.edit-footer {
+  position: sticky;
+  bottom: 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 6px 8px;
+  margin-top: 8px;
+  padding: 8px 0 4px;
+  background: var(--paper);
+}
+
+.edit-count {
+  flex: 1 0 100%;
+  color: var(--muted);
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+
+.day-editor button:focus-visible,
+.edit-day-button:focus-visible {
+  outline: 2px solid var(--coral);
+  outline-offset: 1px;
+}
+
+@media (hover: hover) {
+  .edit-day-button:hover,
+  .edit-tool:hover {
+    background: color-mix(in srgb, var(--ink) 7%, transparent);
+  }
+
+  .edit-hour:not(:disabled):hover .day-run-block {
+    outline: 2px solid color-mix(in srgb, var(--ink) 45%, transparent);
+    outline-offset: -1px;
+  }
+}
+
+.import-csv {
+  white-space: nowrap;
+}
+
+.selected-day-panel {
+  scroll-margin-top: 82px;
+}
+
+@media (min-width: 1001px) {
+  .day-editor .day-runs {
+    grid-template-rows: repeat(12, clamp(22px, calc((100vh - 618px) / 12), 34px));
+  }
+}
+
+/* La ligne du jour rempli s’arrête un peu au-dessus du bas de l’écran. */
+.day-row {
+  scroll-margin-bottom: 40px;
+}
+
+/* Fenêtre étroite : le bandeau du haut passe sur deux lignes. */
+@media (max-width: 1000px) {
+  .selected-day-panel {
+    scroll-margin-top: 150px;
+  }
+}

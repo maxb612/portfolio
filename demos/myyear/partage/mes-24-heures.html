@@ -1,0 +1,792 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src blob: data:">
+<title>Mes 24 heures</title>
+<style id="css">
+:root {
+  color-scheme: light;
+  --page: #e9edf6; --card: #fff; --ink: #1b2140; --soft: #59607c; --line: #d3d9e8; --empty: #f2f4fa;
+  --font: "Segoe UI Variable Display", ui-rounded, "SF Pro Rounded", "Segoe UI", system-ui, sans-serif;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; background: var(--page); color: var(--ink); font: 400 15px/1.45 var(--font); }
+#app { max-width: 1080px; margin: 0 auto; padding: 0 16px 56px; }
+h1, h2, h3, p { margin: 0; }
+h1 { font-size: 22px; letter-spacing: -.01em; }
+h2 { font-size: 24px; letter-spacing: -.02em; line-height: 1.2; }
+h3 { font-size: 16px; }
+.soft { color: var(--soft); font-size: 14px; }
+.row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.between { justify-content: space-between; }
+.card { margin-top: 14px; padding: 22px; border-radius: 18px; background: var(--card); }
+.block { margin-top: 26px; }
+
+button, select, input { font: inherit; color: inherit; }
+.btn { min-height: 38px; padding: 6px 14px; border: 1px solid var(--line); border-radius: 10px; background: var(--card); font-weight: 600; cursor: pointer; transition: transform .1s ease-out; }
+.btn:active { transform: scale(.97); }
+.btn.main { border-color: var(--ink); background: var(--ink); color: #fff; }
+.btn[aria-pressed=true] { border-color: var(--ink); background: var(--ink); color: #fff; }
+.btn:disabled { opacity: .4; cursor: default; }
+.btn.icon { min-width: 38px; padding: 6px; }
+.link { padding: 4px; border: 0; background: none; color: var(--soft); text-decoration: underline; cursor: pointer; }
+:focus-visible { outline: 3px solid #6a4ce2; outline-offset: 2px; }
+
+.top { position: sticky; top: 0; z-index: 5; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; padding: 12px 0; background: var(--page); }
+.top h1 { margin-right: auto; }
+.state { color: var(--soft); font-size: 14px; }
+.state.warn { color: #9a3b00; font-weight: 600; }
+
+.brushes { display: flex; flex-wrap: wrap; gap: 8px; margin: 18px 0 14px; }
+.brush { display: flex; align-items: center; gap: 8px; min-height: 40px; padding: 6px 14px 6px 8px; border: 2px solid var(--line); border-radius: 999px; background: var(--card); font-weight: 600; cursor: pointer; }
+.brush[aria-pressed=true] { border-color: var(--ink); box-shadow: inset 0 0 0 1px var(--ink); }
+.dot { flex: none; width: 22px; height: 22px; border-radius: 50%; }
+.dot.none { border: 2px dashed var(--soft); }
+.half { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); margin-top: 10px; user-select: none; touch-action: none; }
+.hour { position: relative; height: 74px; padding: 0; border: 0; border-left: 0; background: var(--empty); cursor: pointer; }
+.hour.start { border-left: 3px solid var(--card); }
+.hour.blank { border-left: 1px solid var(--line); }
+.half .hour:first-child { border-left: 0; border-radius: 12px 0 0 12px; }
+.half .hour:last-child { border-radius: 0 12px 12px 0; }
+.hour:focus-visible { z-index: 3; outline-offset: -3px; }
+.hour b { position: absolute; z-index: 2; left: 8px; bottom: 7px; overflow: hidden; text-align: left; text-overflow: ellipsis; white-space: nowrap; font-size: 13px; font-weight: 700; pointer-events: none; }
+.hour i { position: absolute; left: 8px; top: 6px; font-style: normal; font-size: 12px; pointer-events: none; }
+.faces { display: flex; gap: 4px; }
+.face { width: 42px; height: 42px; border: 2px solid transparent; border-radius: 50%; background: var(--empty); font-size: 22px; line-height: 1; cursor: pointer; }
+.face[aria-pressed=true] { border-color: var(--ink); background: #ffe7a8; }
+.note { flex: 1 1 260px; min-height: 42px; padding: 6px 12px; border: 1px solid var(--line); border-radius: 10px; background: var(--card); }
+
+.month { display: grid; grid-template-columns: 44px repeat(31, minmax(0, 1fr)); gap: 2px; margin-top: 3px; align-items: center; }
+.month span { color: var(--soft); font-size: 13px; }
+.day { height: 36px; padding: 0; border: 0; border-radius: 3px; background: var(--empty); cursor: pointer; }
+.day:disabled { opacity: .45; cursor: default; }
+.day.on { outline: 3px solid var(--ink); outline-offset: 1px; }
+
+.cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 26px 32px; }
+.facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 10px; margin-top: 16px; }
+.fact { padding: 14px 16px; border-radius: 12px; background: var(--empty); }
+.fact strong { display: block; margin: 2px 0; font-size: 20px; line-height: 1.25; }
+.bar { display: flex; gap: 2px; height: 30px; margin-top: 6px; border-radius: 8px; overflow: hidden; }
+.scroll { overflow-x: auto; }
+table { width: 100%; margin-top: 10px; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+th, td { padding: 8px 6px; border-bottom: 1px solid var(--line); text-align: left; white-space: nowrap; }
+thead th { color: var(--soft); font-size: 13px; font-weight: 600; }
+td.meter { width: 34%; }
+td.meter i { display: block; height: 12px; border-radius: 0 4px 4px 0; }
+th .dot { display: inline-block; width: 12px; height: 12px; margin-right: 8px; }
+.clock { display: grid; grid-template-columns: repeat(24, minmax(0, 1fr)); gap: 2px; margin-top: 10px; }
+.clock i { display: block; height: 130px; border-radius: 3px; background: var(--empty); }
+.clock small { color: var(--soft); font-size: 12px; text-align: center; }
+
+dialog { width: min(520px, calc(100vw - 32px)); padding: 24px; border: 0; border-radius: 18px; color: var(--ink); }
+dialog::backdrop { background: rgb(27 33 64 / .5); }
+dialog p { margin-top: 10px; }
+.edit { display: grid; grid-template-columns: 44px minmax(0, 1fr) auto; gap: 8px; margin-top: 8px; }
+.edit input[type=color] { width: 44px; height: 38px; padding: 3px; border: 1px solid var(--line); border-radius: 10px; background: var(--card); }
+.edit input[type=text] { min-width: 0; padding: 6px 12px; border: 1px solid var(--line); border-radius: 10px; }
+footer { margin-top: 18px; }
+
+@media (max-width: 720px) {
+  .card { padding: 16px 12px; }
+  .cols { grid-template-columns: minmax(0, 1fr); }
+  .half { grid-template-columns: repeat(6, minmax(0, 1fr)); row-gap: 4px; }
+  .hour { height: 58px; }
+  .month { grid-template-columns: 34px repeat(31, minmax(0, 1fr)); gap: 1px; }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+</head>
+<body>
+<noscript>Ouvre ce fichier dans un navigateur (Chrome, Edge ou Opera) sur un ordinateur. / Open this file in a web browser on a computer.</noscript>
+<div id="app"></div>
+<script type="application/json" id="data">null</script>
+<script id="calc">
+// Calculs, sans affichage. Une journée : { h: 24 lettres ("." = vide), m: humeur 0 à 5, n: note, t: date de modification }.
+(function (root) {
+  "use strict";
+  const EMPTY = ".".repeat(24);
+  const COLORS = ["#257de0", "#f47230", "#00b894", "#f2a600", "#ee7fac", "#008a17", "#6a4ce2", "#ec4647", "#7d8496", "#7a4b2a", "#0e3d7e", "#a9bd00"];
+  const LETTERS = "abcdefghijkl";
+
+  function blank() {
+    return { v: 1, id: "", lang: "", actsT: 0, acts: COLORS.slice(0, 8).map((c, i) => ({ k: LETTERS[i], n: "", c })), days: {} };
+  }
+
+  // Données lues dans un fichier : tout ce qui n'a pas la bonne forme est écarté.
+  function clean(raw) {
+    const data = blank();
+    if (!raw || typeof raw !== "object") return data;
+    data.id = String(raw.id || "");
+    data.lang = raw.lang === "fr" || raw.lang === "en" ? raw.lang : "";
+    data.actsT = Number(raw.actsT) || 0;
+    const acts = (Array.isArray(raw.acts) ? raw.acts : [])
+      .filter(a => a && LETTERS.includes(a.k) && a.k.length === 1 && /^#[0-9a-f]{6}$/i.test(a.c))
+      .map(a => ({ k: a.k, n: String(a.n || "").slice(0, 40), c: a.c }));
+    if (acts.length) data.acts = acts;
+    for (const [date, day] of Object.entries(raw.days || {})) {
+      if (!/^\d{4}-\d\d-\d\d$/.test(date) || !day || !/^[a-l.]{24}$/.test(day.h)) continue;
+      data.days[date] = { h: day.h, m: Math.min(5, Math.max(0, Math.round(Number(day.m) || 0))), n: String(day.n || "").slice(0, 300), t: Number(day.t) || 0 };
+    }
+    return data;
+  }
+
+  // Deux versions du même journal : pour chaque jour, la modification la plus récente gagne.
+  function merge(a, b) {
+    const last = b.actsT > a.actsT ? b : a;
+    const days = { ...a.days };
+    for (const [date, day] of Object.entries(b.days)) if (!days[date] || day.t > days[date].t) days[date] = day;
+    const acts = last.acts.slice();
+    // Une activité utilisée dans l'autre version n'est jamais perdue.
+    for (const act of (last === a ? b : a).acts) {
+      if (!acts.some(x => x.k === act.k) && Object.values(days).some(d => d.h.includes(act.k))) acts.push(act);
+    }
+    return { v: 1, id: a.id || b.id, lang: last.lang || a.lang || b.lang, actsT: last.actsT, acts, days };
+  }
+
+  const stamp = date => Date.parse(date + "T00:00:00Z");
+  const shift = (date, n) => new Date(stamp(date) + n * 864e5).toISOString().slice(0, 10);
+  const weekday = date => new Date(stamp(date)).getUTCDay();
+  const count = day => (day ? 24 - day.h.split(".").length + 1 : 0);
+  const dates = data => Object.keys(data.days).filter(d => count(data.days[d])).sort();
+
+  // Heures par jour de chaque activité, ramenées à 24 h : une journée à moitié remplie ne fausse pas la moyenne.
+  function average(days) {
+    const sum = {};
+    let total = 0;
+    for (const day of days) for (const k of day.h) if (k !== ".") { sum[k] = (sum[k] || 0) + 1; total++; }
+    for (const k in sum) sum[k] = sum[k] / total * 24;
+    return sum;
+  }
+
+  // Écarts entre deux moyennes, du plus grand au plus petit.
+  function gaps(a, b) {
+    return [...new Set([...Object.keys(a), ...Object.keys(b)])]
+      .map(k => ({ k, diff: (a[k] || 0) - (b[k] || 0) }))
+      .sort((x, y) => Math.abs(y.diff) - Math.abs(x.diff));
+  }
+
+  // Part de chaque activité, heure par heure.
+  function clock(days) {
+    return Array.from({ length: 24 }, (_, h) => {
+      const sum = {};
+      let total = 0;
+      for (const day of days) if (day.h[h] !== ".") { sum[day.h[h]] = (sum[day.h[h]] || 0) + 1; total++; }
+      return Object.entries(sum).map(([k, n]) => ({ k, share: n / total }));
+    });
+  }
+
+  function analyse(data, length, today) {
+    const all = dates(data).filter(d => d <= today);
+    const pick = list => list.map(d => data.days[d]);
+    const end = all[all.length - 1];
+    const from = length && end ? shift(end, 1 - length) : "";
+    const now = all.filter(d => d >= from);
+    const before = length && end ? all.filter(d => d < from && d >= shift(from, -length)) : [];
+    const result = { days: now.length, from: now[0], to: end, average: average(pick(now)), clock: clock(pick(now)), before: null, week: null, mood: null };
+    // Comparer seulement si la période d'avant est assez remplie.
+    if (before.length >= Math.ceil(length / 2) && now.length >= Math.ceil(length / 2)) result.before = average(pick(before));
+    const off = now.filter(d => weekday(d) % 6 === 0);
+    const on = now.filter(d => weekday(d) % 6 !== 0);
+    if (off.length >= 2 && on.length >= 3) result.week = { on: average(pick(on)), off: average(pick(off)) };
+    // L'humeur demande du recul : toujours calculée sur tout le journal.
+    const good = pick(all).filter(d => d.m >= 4);
+    const low = pick(all).filter(d => d.m && d.m <= 3);
+    if (good.length >= 5 && low.length >= 5) result.mood = { good: average(good), low: average(low), daysGood: good.length, daysLow: low.length };
+    return result;
+  }
+
+  // Le fichier complet, avec les données dedans. Même texte que le fichier d'origine.
+  function build(parts, data) {
+    const json = data ? JSON.stringify(data).replace(/</g, "\\u003c") : "null";
+    const open = "<" + "script", close = "</" + "script>";
+    return `<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src blob: data:">
+<title>Mes 24 heures</title>
+<style id="css">${parts.css}</style>
+</head>
+<body>
+<noscript>Ouvre ce fichier dans un navigateur (Chrome, Edge ou Opera) sur un ordinateur. / Open this file in a web browser on a computer.</noscript>
+<div id="app"></div>
+${open} type="application/json" id="data">${json}${close}
+${open} id="calc">${parts.calc}${close}
+${open} id="ui">${parts.ui}${close}
+</body>
+</html>
+`;
+  }
+
+  // Journée après journée, un exemple inventé mais toujours identique.
+  function example(today) {
+    const data = blank();
+    let seed = 7;
+    const rnd = () => (seed = seed * 16807 % 2147483647) / 2147483647;
+    for (let i = 150; i >= 1; i--) {
+      const date = shift(today, -i), off = weekday(date) % 6 === 0, h = Array(24).fill("h");
+      const fill = (a, b, k) => { for (let x = a; x < b; x++) h[x] = k; };
+      const wake = off ? 8 + Math.floor(rnd() * 2) : 7;
+      fill(0, wake, "a");
+      if (off && rnd() < .4) fill(0, 1, "e");
+      if (!off) { fill(8, 9, "c"); fill(9, 12, "b"); fill(13, 17, "b"); fill(17, 18, "c"); } else fill(10, 12, "d");
+      const sport = rnd() < .35, friends = rnd() < (off ? .7 : .2);
+      if (sport) fill(18, 19, "f");
+      if (friends) fill(off ? 14 : 19, off ? 20 : 22, "e"); else fill(20, 23, "g");
+      if (rnd() < .5) fill(19, 20, "d");
+      fill(23, 24, "a");
+      const m = Math.max(1, Math.min(5, Math.round(2.6 + rnd() * 1.4 + (sport ? .6 : 0) + (friends ? .8 : 0))));
+      data.days[date] = { h: h.join(""), m, n: "", t: 1 };
+    }
+    return data;
+  }
+
+  root.Calc = { EMPTY, COLORS, LETTERS, blank, clean, merge, shift, weekday, count, dates, average, gaps, analyse, build, example };
+})(globalThis);
+</script>
+<script id="ui">
+(function () {
+  "use strict";
+  const C = globalThis.Calc;
+  const TEXT = {
+    fr: {
+      title: "Mes 24 heures", acts: ["Sommeil", "Travail, études", "Trajets", "Maison", "Amis, famille", "Sport", "Écrans", "Temps libre"],
+      saveFile: "Enregistrer dans le fichier", saved: "Enregistré dans le fichier", saving: "Enregistrement…",
+      draft: "Gardé dans ce navigateur, pas encore dans le fichier", noDraft: "Pas encore enregistré : ne ferme pas la page", failed: "Le fichier n’a pas pu être modifié. Réessaie.",
+      downloaded: "Copie à jour téléchargée", today: "Aujourd’hui", yesterday: "Hier", prev: "Jour précédent", next: "Jour suivant", date: "Choisir une date",
+      help: "Choisis une activité, puis glisse sur les heures.", erase: "Effacer", edit: "Modifier les activités", hours: "{n} h sur 24", full: "Journée complète",
+      likeYesterday: "Copier la veille", likeWeek: "Copier {day} dernier", undo: "Annuler", mood: "Comment était cette journée ?", moods: ["Très mauvaise", "Mauvaise", "Moyenne", "Bonne", "Très bonne"],
+      note: "Une note sur cette journée (facultatif)", hour: "{a} h à {b} h : {name}", none: "vide",
+      year: "Mon année", yearHelp: "Chaque trait est un jour, de minuit en haut à minuit en bas. Clique pour l’ouvrir.", image: "Télécharger l’image", imageNote: "L’image ne contient ni tes notes ni ton humeur.", prevYear: "Année précédente", nextYear: "Année suivante",
+      story: "Ce que ça raconte", start: "Remplis au moins 3 jours et tes premières analyses apparaîtront ici.", seeDemo: "Voir un exemple", demo: "Exemple inventé. Rien n’est enregistré ici.", leaveDemo: "Revenir à mon journal",
+      p7: "7 jours", p30: "30 jours", p0: "Tout", basis: "{n} jours remplis, du {a} au {b}. Moyennes ramenées à 24 h.",
+      factTop: "À ce rythme, en un an", factTopText: "{n} jours entiers : {name}", factTopWhy: "Ta première activité après le sommeil",
+      factChange: "Par rapport à la période d’avant", factWeek: "Le week-end", factMood: "Quand la journée est bonne", factMoodWhy: "{a} bonnes journées face à {b} autres. Un lien, pas forcément une cause.", factWeekWhy: "Par rapport aux jours de semaine",
+      moodLater: "Note ton humeur : il faut 5 bonnes journées et 5 autres pour voir ce qui change.", moodSame: "Pas de différence nette",
+      mean: "Ma journée moyenne", activity: "Activité", perDay: "Par jour", change: "Écart", perYear: "En un an", daysUnit: "{n} j",
+      clock: "À quelle heure ?", weekTitle: "Semaine et week-end", week: "Semaine", weekend: "Week-end",
+      give: "Donner à quelqu’un", giveText: "Télécharge une copie vide, à envoyer à qui tu veux. N’envoie pas ton propre fichier : il contient tes journées.", giveBtn: "Télécharger une copie vide",
+      csv: "Exporter pour un tableur", privacy: "Tout reste dans ce fichier et ce navigateur. Rien n’est envoyé sur Internet.",
+      linkTitle: "Relier ce fichier", linkText: "Une seule fois : choisis le fichier que tu viens d’ouvrir, puis accepte les modifications.", linkName: "Il s’appelle :", linkBtn: "Choisir le fichier", cancel: "Annuler", close: "Fermer",
+      wrongFile: "Ce n’est pas un fichier « Mes 24 heures ».", otherFile: "Ce fichier contient un autre journal. Rien n’a été modifié.",
+      downTitle: "Enregistrer une copie", downText: "Ce navigateur ne sait pas modifier un fichier déjà ouvert. Télécharge la copie à jour et utilise-la à la place de l’ancienne. Avec Chrome, Edge ou Opera, le fichier se modifie tout seul.", downBtn: "Télécharger la copie",
+      editTitle: "Mes activités", editText: "Une activité déjà utilisée ne peut pas être supprimée, seulement renommée.", add: "Ajouter une activité", remove: "Supprimer", newAct: "Nouvelle activité", name: "Nom", color: "Couleur"
+    },
+    en: {
+      title: "My 24 hours", acts: ["Sleep", "Work, study", "Commute", "Home", "Friends, family", "Sport", "Screens", "Free time"],
+      saveFile: "Save into the file", saved: "Saved in the file", saving: "Saving…",
+      draft: "Kept in this browser, not in the file yet", noDraft: "Not saved yet: don’t close the page", failed: "The file could not be changed. Try again.",
+      downloaded: "Up-to-date copy downloaded", today: "Today", yesterday: "Yesterday", prev: "Previous day", next: "Next day", date: "Pick a date",
+      help: "Pick an activity, then drag across the hours.", erase: "Erase", edit: "Edit activities", hours: "{n} of 24 h", full: "Full day",
+      likeYesterday: "Copy the day before", likeWeek: "Copy last {day}", undo: "Undo", mood: "How was this day?", moods: ["Very bad", "Bad", "Average", "Good", "Very good"],
+      note: "A note about this day (optional)", hour: "{a}:00 to {b}:00: {name}", none: "empty",
+      year: "My year", yearHelp: "Each bar is a day, from midnight at the top to midnight at the bottom. Click to open it.", image: "Download the image", imageNote: "The image leaves out your notes and mood.", prevYear: "Previous year", nextYear: "Next year",
+      story: "What it tells you", start: "Fill in at least 3 days and your first insights will appear here.", seeDemo: "See an example", demo: "Made-up example. Nothing is saved here.", leaveDemo: "Back to my journal",
+      p7: "7 days", p30: "30 days", p0: "All", basis: "{n} days filled in, from {a} to {b}. Averages scaled to 24 h.",
+      factTop: "At this pace, in one year", factTopText: "{n} full days: {name}", factTopWhy: "Your top activity after sleep",
+      factChange: "Compared with the period before", factWeek: "At the weekend", factMood: "When the day is good", factMoodWhy: "{a} good days against {b} others. A link, not necessarily a cause.", factWeekWhy: "Compared with weekdays",
+      moodLater: "Rate your mood: 5 good days and 5 others are needed to see what changes.", moodSame: "No clear difference",
+      mean: "My average day", activity: "Activity", perDay: "Per day", change: "Change", perYear: "In a year", daysUnit: "{n} d",
+      clock: "At what time?", weekTitle: "Weekdays and weekend", week: "Weekdays", weekend: "Weekend",
+      give: "Give it to someone", giveText: "Download an empty copy to send to anyone. Don’t send your own file: it contains your days.", giveBtn: "Download an empty copy",
+      csv: "Export for a spreadsheet", privacy: "Everything stays in this file and this browser. Nothing is sent over the Internet.",
+      linkTitle: "Link this file", linkText: "Only once: choose the file you just opened, then accept the changes.", linkName: "It is called:", linkBtn: "Choose the file", cancel: "Cancel", close: "Close",
+      wrongFile: "This is not a “My 24 hours” file.", otherFile: "This file contains another journal. Nothing was changed.",
+      downTitle: "Save a copy", downText: "This browser cannot change a file that is already open. Download the up-to-date copy and use it instead of the old one. With Chrome, Edge or Opera, the file updates itself.", downBtn: "Download the copy",
+      editTitle: "My activities", editText: "An activity already in use cannot be deleted, only renamed.", add: "Add an activity", remove: "Delete", newAct: "New activity", name: "Name", color: "Colour"
+    }
+  };
+  const FACES = ["😣", "🙁", "😐", "🙂", "😄"];
+
+  /* ---------- État ---------- */
+  const parts = { css: document.getElementById("css").textContent, calc: document.getElementById("calc").textContent, ui: document.getElementById("ui").textContent };
+  const fileName = (() => { try { return decodeURIComponent(location.pathname.split("/").pop()); } catch { return ""; } })() || "mes-24-heures.html";
+  const inFile = C.clean(JSON.parse(document.getElementById("data").textContent));
+  let draftKey = "mes24h:" + (inFile.id || location.pathname);
+  const local = {
+    get(key) { try { return JSON.parse(localStorage.getItem(key)); } catch { return null; } },
+    set(key, value) { try { localStorage.setItem(key, JSON.stringify(value)); return true; } catch { return false; } }
+  };
+  const draft = local.get(draftKey);
+  let data = draft ? C.merge(inFile, C.clean(draft)) : inFile;
+  let mine = null;            // le vrai journal, mis de côté pendant l'exemple
+  let dirty = JSON.stringify([data.days, data.acts]) !== JSON.stringify([inFile.days, inFile.acts]);
+  let kept = true;            // copie de secours réussie dans le navigateur
+  let status = "";
+  let handle = null;          // fichier relié
+  let asked = false;
+  let timer = 0;
+  let writing = Promise.resolve();
+  let brush = data.acts[0].k;
+  let period = 7;
+  let undo = [];
+  const pad = n => String(n).padStart(2, "0");
+  const localToday = () => { const d = new Date(); return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`; };
+  let date = localToday();
+  let year = +date.slice(0, 4);
+
+  const lang = () => (mine || data).lang || (/^fr/i.test(navigator.language) ? "fr" : "en");
+  const t = (key, values = {}) => TEXT[lang()][key].replace(/\{(\w+)\}/g, (_, k) => values[k]);
+  const act = k => data.acts.find(a => a.k === k) || { k, n: "?", c: "#7d8496" };
+  const nameOf = a => a.n || TEXT[lang()].acts[C.LETTERS.indexOf(a.k)] || t("newAct");
+  const fmt = (d, options) => new Intl.DateTimeFormat(lang(), { timeZone: "UTC", ...options }).format(new Date(d + "T00:00:00Z"));
+  const dayOf = d => data.days[d] || { h: C.EMPTY, m: 0, n: "", t: 0 };
+  const inkOn = color => {
+    const [r, g, b] = [1, 3, 5].map(i => parseInt(color.slice(i, i + 2), 16) / 255).map(v => (v <= .04 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4));
+    return .2126 * r + .7152 * g + .0722 * b > .19 ? "#11152b" : "#fff";
+  };
+  const time = hours => {
+    const min = Math.round(Math.abs(hours) * 60), h = Math.floor(min / 60), m = min % 60;
+    return h ? `${h} h${m ? " " + pad(m) : ""}` : `${m} min`;
+  };
+  const signed = hours => (Math.abs(hours) < 1 / 120 ? "=" : (hours > 0 ? "+" : "−") + time(hours));
+
+  function el(tag, props = {}, ...children) {
+    const node = document.createElement(tag);
+    for (const [key, value] of Object.entries(props)) {
+      if (value === undefined || value === null) continue;
+      if (key === "style") Object.assign(node.style, value);
+      else if (key.startsWith("on")) node.addEventListener(key.slice(2), value);
+      else if (key in node && !key.includes("-")) node[key] = value;
+      else node.setAttribute(key, value);
+    }
+    node.append(...children.flat().filter(child => child !== null && child !== undefined));
+    return node;
+  }
+  const btn = (label, onclick, props = {}) => el("button", { type: "button", className: "btn", onclick, ...props }, label);
+  const dot = color => el("span", { className: "dot", style: { background: color }, "aria-hidden": "true" });
+
+  /* ---------- Enregistrement ---------- */
+  const canLink = "showOpenFilePicker" in window;
+  const store = (mode, run) => new Promise((resolve, reject) => {
+    const open = indexedDB.open("mes24h", 1);
+    open.onupgradeneeded = () => open.result.createObjectStore("files");
+    open.onerror = () => reject(open.error);
+    open.onsuccess = () => {
+      const request = run(open.result.transaction("files", mode).objectStore("files"));
+      request.onsuccess = () => resolve(request.result);
+      request.onerror = () => reject(request.error);
+    };
+  });
+  const handleKey = () => location.pathname;
+
+  function download(name, content, type) {
+    const url = URL.createObjectURL(content instanceof Blob ? content : new Blob([content], { type }));
+    el("a", { href: url, download: name }).click();
+    setTimeout(() => URL.revokeObjectURL(url), 10000);
+  }
+
+  function changed() {
+    if (mine) return;
+    if (!data.id) data.id = Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
+    dirty = true;
+    status = "";
+    kept = local.set(draftKey, data);
+    renderState();
+    if (!handle) return;
+    clearTimeout(timer);
+    // Le navigateur redemande l'accord à chaque ouverture : une fois, au premier changement.
+    if (!asked) { asked = true; allow().then(ok => ok && write()); } else timer = setTimeout(write, 600);
+  }
+
+  async function allow() {
+    try {
+      if (await handle.queryPermission({ mode: "readwrite" }) === "granted") return true;
+      return await handle.requestPermission({ mode: "readwrite" }) === "granted";
+    } catch { return false; }
+  }
+
+  // Lit le journal contenu dans un fichier. null : ce n'est pas un fichier « Mes 24 heures ».
+  async function readFile(target) {
+    const text = await (await target.getFile()).text();
+    const found = text.match(/<script type="application\/json" id="data">([\s\S]*?)<\/script>/);
+    if (!found || !text.includes('<script id="calc">')) return null;
+    try { return C.clean(JSON.parse(found[1])); } catch { return null; }
+  }
+
+  function write() {
+    clearTimeout(timer);
+    writing = writing.then(async () => {
+      if (!handle || mine) return;
+      status = "saving"; renderState();
+      try {
+        const there = await readFile(handle);
+        if (!there) throw new Error("wrongFile");
+        if (there.id && there.id !== data.id) throw new Error("otherFile");
+        if (mine) return;
+        // Un autre onglet a pu écrire entre-temps : on garde le plus récent de chaque jour.
+        data = C.merge(data, there);
+        const text = C.build(parts, data), before = JSON.stringify(data);
+        const out = await handle.createWritable();
+        await out.write(text);
+        await out.close();
+        const same = JSON.stringify(mine || data) === before;
+        dirty = !same;
+        status = same ? "saved" : "";
+        // La copie de secours suit le journal. Celle du fichier vierge part, sauf si un autre fichier a été choisi.
+        if (local.set("mes24h:" + data.id, data)) {
+          if (handle.name === fileName && draftKey !== "mes24h:" + data.id) localStorage.removeItem(draftKey);
+          draftKey = "mes24h:" + data.id;
+        }
+        if (!same) timer = setTimeout(write, 600);
+      } catch (error) {
+        status = TEXT.fr[error.message] ? error.message : "failed";
+        if (error.name === "NotFoundError" || TEXT.fr[error.message]) { handle = null; store("readwrite", s => s.delete(handleKey())).catch(() => {}); }
+      }
+      renderState();
+    });
+    return writing;
+  }
+
+  async function save() {
+    if (handle && await allow()) return write();
+    if (canLink) {
+      dialog(t("linkTitle"), [el("p", {}, t("linkText")), el("p", {}, t("linkName") + " ", el("strong", {}, fileName))], t("linkBtn"), link);
+    } else {
+      dialog(t("downTitle"), [el("p", {}, t("downText"))], t("downBtn"), () => {
+        download(fileName, C.build(parts, data), "text/html");
+        dirty = false; status = "downloaded"; renderState();
+      });
+    }
+  }
+
+  async function link() {
+    let picked;
+    try { [picked] = await window.showOpenFilePicker({ types: [{ description: "HTML", accept: { "text/html": [".html", ".htm"] } }] }); } catch { return; }
+    try {
+      const there = await readFile(picked);
+      const problem = !there ? "wrongFile" : there.id && there.id !== data.id ? "otherFile" : "";
+      if (problem) { status = problem; renderState(); return; }
+      handle = picked; asked = true;
+      if (!await allow()) { handle = null; status = "failed"; renderState(); return; }
+      store("readwrite", s => s.put(picked, handleKey())).catch(() => {});
+      await write();
+    } catch { handle = null; status = "failed"; renderState(); }
+  }
+
+  /* ---------- Page ---------- */
+  const app = document.getElementById("app");
+  const ui = {};
+  let cells = [];
+
+  function dialog(title, content, action, run) {
+    const box = el("dialog", { "aria-label": title, onclose: () => box.remove() },
+      el("h2", {}, title), content,
+      el("div", { className: "row block" },
+        action ? btn(action, () => { box.close(); run(); }, { className: "btn main" }) : null,
+        btn(t(action ? "cancel" : "close"), () => box.close())));
+    app.append(box);
+    box.showModal();
+  }
+
+  function build() {
+    document.documentElement.lang = lang();
+    document.title = t("title");
+    ui.state = el("span", { className: "state", role: "status" });
+    ui.save = btn(t("saveFile"), save, { className: "btn main" });
+    ui.demo = btn(t("seeDemo"), () => (mine ? leaveDemo() : enterDemo()));
+    ui.day = el("section", { className: "card" });
+    ui.year = el("section", { className: "card" });
+    ui.story = el("section", { className: "card" });
+    app.replaceChildren(
+      el("header", { className: "top" }, el("h1", {}, t("title")), ui.state, ui.demo, ui.save,
+        btn(lang() === "fr" ? "EN" : "FR", switchLang, { "aria-label": lang() === "fr" ? "Switch to English" : "Passer en français" })),
+      ui.day, ui.year, ui.story,
+      el("section", { className: "card row between" },
+        el("div", { style: { flex: "1 1 320px" } }, el("h3", {}, t("give")), el("p", { className: "soft" }, t("giveText"))),
+        btn(t("giveBtn"), () => download("mes-24-heures.html", C.build(parts, null), "text/html"))),
+      el("footer", { className: "row between soft" }, t("privacy"), el("button", { type: "button", className: "link", onclick: exportCsv }, t("csv"))));
+    buildDay();
+    refresh();
+  }
+
+  function refresh() { renderDay(); renderYear(); renderStory(); renderState(); }
+
+  function renderState() {
+    const used = data.actsT || Object.keys(data.days).length;
+    const key = status || (!used ? "empty" : dirty ? (kept ? "draft" : "noDraft") : "saved");
+    ui.demo.hidden = !mine && key !== "empty";
+    ui.demo.textContent = t(mine ? "leaveDemo" : "seeDemo");
+    ui.demo.classList.toggle("main", !!mine);
+    ui.save.hidden = !!mine || key === "empty";
+    ui.save.disabled = !dirty || key === "saving";
+    ui.state.textContent = mine ? t("demo") : key === "empty" ? "" : t(key);
+    ui.state.classList.toggle("warn", !!mine || (dirty && key !== "saving"));
+  }
+
+  function switchLang() {
+    const next = lang() === "fr" ? "en" : "fr";
+    if (mine) mine.lang = next;
+    data.lang = next;
+    if (!mine && data.id) { data.actsT = Date.now(); changed(); }
+    build();
+  }
+
+  /* ---------- Journée ---------- */
+  function put(change, remember = true) {
+    const old = dayOf(date);
+    if (remember) undo.push([date, old]);
+    undo = undo.slice(-50);
+    data.days[date] = { ...old, ...change, t: Date.now() };
+  }
+  function commit() { changed(); refresh(); }
+
+  function go(next) {
+    if (next > localToday() || !/^\d{4}-/.test(next)) return;
+    date = next;
+    if (+date.slice(0, 4) !== year) year = +date.slice(0, 4);
+    renderDay(); renderYear();
+  }
+
+  function buildDay() {
+    ui.title = el("h2", {});
+    ui.next = btn("→", () => go(C.shift(date, 1)), { className: "btn icon", "aria-label": t("next") });
+    ui.pick = el("input", { type: "date", className: "btn", max: localToday(), "aria-label": t("date"), onchange: e => e.target.value && go(e.target.value) });
+    ui.count = el("span", { className: "soft" });
+    ui.brushes = el("div", { className: "brushes", role: "group", "aria-label": t("activity") });
+    cells = Array.from({ length: 24 }, (_, h) => el("button", { type: "button", className: "hour", tabIndex: h ? -1 : 0, "data-hour": h }, el("i", {}, pad(h)), el("b", {})));
+    const halves = [cells.slice(0, 12), cells.slice(12)].map(list => el("div", { className: "half" }, list));
+    ui.copyDay = btn(t("likeYesterday"), () => copy(-1));
+    ui.copyWeek = btn("", () => copy(-7));
+    ui.undo = btn(t("undo"), () => { const [d, day] = undo.pop(); data.days[d] = { ...day, t: Date.now() }; date = d; commit(); });
+    ui.faces = FACES.map((face, i) => el("button", { type: "button", className: "face", title: TEXT[lang()].moods[i], "aria-label": TEXT[lang()].moods[i], onclick: () => { put({ m: dayOf(date).m === i + 1 ? 0 : i + 1 }); commit(); } }, face));
+    ui.note = el("input", { type: "text", className: "note", maxLength: 300, placeholder: t("note"), "aria-label": t("note"), onchange: e => { put({ n: e.target.value }); commit(); } });
+    const grid = el("div", {}, halves);
+    painting(grid);
+    ui.day.replaceChildren(
+      el("div", { className: "row between" }, el("div", {}, ui.title, ui.count),
+        el("div", { className: "row" }, btn("←", () => go(C.shift(date, -1)), { className: "btn icon", "aria-label": t("prev") }), ui.pick, ui.next)),
+      ui.brushes, grid,
+      el("div", { className: "row between block", style: { marginTop: "12px" } }, el("span", { className: "soft" }, t("help")), el("div", { className: "row" }, ui.copyDay, ui.copyWeek, ui.undo)),
+      el("div", { className: "row block", style: { gap: "10px 16px" } }, el("strong", {}, t("mood")), el("div", { className: "faces", role: "group", "aria-label": t("mood") }, ui.faces), ui.note));
+  }
+
+  // Glisser d'une heure à l'autre remplit tout l'intervalle ; revenir en arrière le réduit.
+  function painting(grid) {
+    let from = null, base = "", last = null;
+    const paint = to => {
+      const [a, b] = [Math.min(from, to), Math.max(from, to)];
+      put({ h: [...base].map((k, i) => (i >= a && i <= b ? brush : k)).join("") }, false);
+      last = to;
+      renderDay();
+    };
+    const begin = hour => { from = hour; base = dayOf(date).h; undo.push([date, dayOf(date)]); paint(hour); };
+    const end = () => {
+      if (from === null) return;
+      from = null;
+      if (dayOf(date).h === base) { undo.pop(); renderDay(); return; }
+      commit();
+    };
+    grid.addEventListener("pointerdown", event => {
+      const cell = event.target.closest(".hour");
+      if (!cell || event.button) return;
+      cell.focus({ preventScroll: true });
+      event.preventDefault();
+      grid.setPointerCapture(event.pointerId);
+      begin(+cell.dataset.hour);
+    });
+    grid.addEventListener("pointermove", event => {
+      if (from === null) return;
+      const cell = document.elementFromPoint(event.clientX, event.clientY)?.closest(".hour");
+      if (cell && +cell.dataset.hour !== last) paint(+cell.dataset.hour);
+    });
+    grid.addEventListener("pointerup", end);
+    grid.addEventListener("pointercancel", end);
+    grid.addEventListener("keydown", event => {
+      const hour = +event.target.dataset.hour;
+      const step = { ArrowLeft: -1, ArrowRight: 1, ArrowUp: -12, ArrowDown: 12 }[event.key];
+      if (event.key === "Enter" || event.key === " ") { event.preventDefault(); begin(hour); end(); }
+      if (!step || !cells[hour + step]) return;
+      event.preventDefault();
+      for (const cell of cells) cell.tabIndex = cell === cells[hour + step] ? 0 : -1;
+      cells[hour + step].focus();
+      if (event.shiftKey) { begin(hour); paint(hour + step); end(); }
+    });
+  }
+
+  function copy(offset) { put({ h: dayOf(C.shift(date, offset)).h }); commit(); }
+
+  function renderDay() {
+    const day = dayOf(date), today = localToday(), n = C.count(day);
+    const label = fmt(date, { weekday: "long", day: "numeric", month: "long", year: "numeric" });
+    ui.title.textContent = (date === today ? t("today") + ", " : date === C.shift(today, -1) ? t("yesterday") + ", " : "") + label;
+    ui.title.textContent = ui.title.textContent[0].toUpperCase() + ui.title.textContent.slice(1);
+    ui.count.textContent = n === 24 ? t("full") : t("hours", { n });
+    ui.pick.value = date;
+    ui.next.disabled = date >= today;
+    if (brush !== "." && !data.acts.some(a => a.k === brush)) brush = data.acts[0].k;
+    const focused = document.activeElement?.dataset?.brush;
+    ui.brushes.replaceChildren(
+      ...data.acts.map(a => el("button", { type: "button", className: "brush", "data-brush": a.k, "aria-pressed": String(a.k === brush), onclick: () => { brush = a.k; renderDay(); } }, dot(a.c), nameOf(a))),
+      el("button", { type: "button", className: "brush", "data-brush": ".", "aria-pressed": String(brush === "."), onclick: () => { brush = "."; renderDay(); } }, el("span", { className: "dot none" }), t("erase")),
+      el("button", { type: "button", className: "link", onclick: editActs, hidden: !!mine }, t("edit")));
+    if (focused) ui.brushes.querySelector(`[data-brush="${focused}"]`)?.focus();
+    const width = matchMedia("(max-width: 720px)").matches ? 6 : 12;
+    cells.forEach((cell, h) => {
+      const k = day.h[h], full = k !== ".", a = full ? act(k) : null;
+      const start = h % width === 0 || day.h[h - 1] !== k;
+      let length = 1;
+      while ((h + length) % width && day.h[h + length] === k) length++;
+      cell.className = "hour" + (full ? (start ? " start" : "") : " blank");
+      cell.style.background = full ? a.c : "";
+      cell.style.color = full ? inkOn(a.c) : "var(--soft)";
+      cell.setAttribute("aria-label", t("hour", { a: h, b: h + 1, name: full ? nameOf(a) : t("none") }));
+      cell.lastChild.textContent = full && start ? nameOf(a) : "";
+      cell.lastChild.style.width = `calc(${length * 100}% - 12px)`;
+    });
+    ui.copyDay.disabled = !C.count(dayOf(C.shift(date, -1)));
+    ui.copyWeek.disabled = !C.count(dayOf(C.shift(date, -7)));
+    ui.copyWeek.textContent = t("likeWeek", { day: fmt(date, { weekday: "long" }) });
+    ui.undo.disabled = !undo.length;
+    ui.faces.forEach((face, i) => face.setAttribute("aria-pressed", String(day.m === i + 1)));
+    if (document.activeElement !== ui.note || ui.note.dataset.date !== date) ui.note.value = day.n;
+    ui.note.dataset.date = date;
+  }
+
+  /* ---------- Activités ---------- */
+  function editActs() {
+    const list = el("div", {});
+    const used = k => Object.values(data.days).some(d => d.h.includes(k));
+    const touch = () => { data.actsT = Date.now(); commit(); };
+    const draw = () => list.replaceChildren(
+      ...data.acts.map(a => el("div", { className: "edit" },
+        el("input", { type: "color", value: a.c, "aria-label": t("color") + " : " + nameOf(a), onchange: e => { a.c = e.target.value; touch(); } }),
+        el("input", { type: "text", value: nameOf(a), maxLength: 40, "aria-label": t("name"), onchange: e => { a.n = e.target.value.trim(); touch(); e.target.value = nameOf(a); } }),
+        btn(t("remove"), () => { data.acts = data.acts.filter(x => x !== a); touch(); draw(); }, { disabled: used(a.k) || data.acts.length < 2 }))),
+      el("div", { className: "block", style: { marginTop: "12px" } }, btn(t("add"), () => {
+        const k = [...C.LETTERS].find(letter => !data.acts.some(a => a.k === letter));
+        const c = C.COLORS.find(color => !data.acts.some(a => a.c === color)) || C.COLORS[8];
+        data.acts.push({ k, n: t("newAct"), c });
+        touch(); draw();
+        const inputs = list.querySelectorAll("input[type=text]");
+        inputs[inputs.length - 1].select();
+      }, { disabled: data.acts.length >= C.LETTERS.length })));
+    draw();
+    dialog(t("editTitle"), [el("p", { className: "soft" }, t("editText")), list]);
+  }
+
+  /* ---------- Année ---------- */
+  const stripes = (h, direction) => `linear-gradient(${direction}, ${[...h].map((k, i) => `${k === "." ? "#f2f4fa" : act(k).c} ${i / .24}% ${(i + 1) / .24}%`).join(", ")})`;
+
+  function renderYear() {
+    const today = localToday(), first = Math.min(+(C.dates(data)[0] || today).slice(0, 4), year);
+    const months = Array.from({ length: 12 }, (_, m) => {
+      const size = new Date(Date.UTC(year, m + 1, 0)).getUTCDate();
+      return el("div", { className: "month" }, el("span", {}, fmt(`${year}-${pad(m + 1)}-01`, { month: "short" })),
+        Array.from({ length: size }, (_, i) => {
+          const d = `${year}-${pad(m + 1)}-${pad(i + 1)}`, day = data.days[d];
+          const label = fmt(d, { weekday: "long", day: "numeric", month: "long" }) + (day?.n ? "\n" + day.n : "");
+          return el("button", { type: "button", className: "day" + (d === date ? " on" : ""), title: label, "aria-label": label, disabled: d > today, tabIndex: d === date ? 0 : -1, "data-date": d,
+            style: { background: C.count(day) ? stripes(day.h, "to bottom") : "" } });
+        }));
+    });
+    const focused = document.activeElement?.dataset?.date && document.activeElement.classList.contains("day");
+    ui.year.replaceChildren(
+      el("div", { className: "row between" }, el("div", {}, el("h2", {}, t("year")), el("p", { className: "soft" }, t("yearHelp"))),
+        el("div", { className: "row" },
+          btn("←", () => { year--; renderYear(); }, { className: "btn icon", "aria-label": t("prevYear"), disabled: year <= first && year <= 2000 }),
+          el("strong", {}, String(year)),
+          btn("→", () => { year++; renderYear(); }, { className: "btn icon", "aria-label": t("nextYear"), disabled: year >= +today.slice(0, 4) }))),
+      el("div", { style: { marginTop: "14px" }, onclick: e => { const cell = e.target.closest(".day"); if (cell) { go(cell.dataset.date); ui.day.scrollIntoView({ block: "center", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" }); } },
+        onkeydown: e => { const step = { ArrowLeft: -1, ArrowRight: 1, ArrowUp: -30, ArrowDown: 30 }[e.key]; if (step && e.target.dataset.date) { e.preventDefault(); go(C.shift(e.target.dataset.date, step)); } } }, months),
+      el("div", { className: "row block", style: { marginTop: "14px" } }, btn(t("image"), poster, { disabled: !C.dates(data).some(d => d.startsWith(String(year))) }), el("span", { className: "soft" }, t("imageNote"))));
+    if (focused) ui.year.querySelector(".day.on")?.focus({ preventScroll: true });
+  }
+
+  function poster() {
+    const canvas = el("canvas", { width: 1080, height: 1350 }), g = canvas.getContext("2d");
+    const font = (size, weight = 600) => { g.font = `${weight} ${size}px "Segoe UI Variable Display", "SF Pro Rounded", "Segoe UI", system-ui, sans-serif`; };
+    g.fillStyle = "#1b2140"; g.fillRect(0, 0, 1080, 1350);
+    g.fillStyle = "#fff"; font(150, 800); g.fillText(String(year), 54, 190);
+    font(34); g.fillStyle = "#b9c0dc"; g.textAlign = "right"; g.fillText(t("title"), 1022, 186); g.textAlign = "left";
+    const list = Object.entries(data.days).filter(([d, day]) => d.startsWith(String(year)) && C.count(day));
+    for (let m = 0; m < 12; m++) {
+      const size = new Date(Date.UTC(year, m + 1, 0)).getUTCDate();
+      for (let i = 0; i < size; i++) {
+        const day = data.days[`${year}-${pad(m + 1)}-${pad(i + 1)}`], x = 60 + i * 31, y = 250 + m * 62;
+        for (let h = 0; h < 24; h++) { g.fillStyle = day && day.h[h] !== "." ? act(day.h[h]).c : "#2a3157"; g.fillRect(x, y + h * 2.25, 27, 2.3); }
+      }
+    }
+    const top = Object.entries(C.average(list.map(([, day]) => day))).sort((a, b) => b[1] - a[1]).slice(0, 6);
+    top.forEach(([k, hours], i) => {
+      const x = 60 + (i % 2) * 490, y = 1080 + Math.floor(i / 2) * 84;
+      g.fillStyle = act(k).c; g.beginPath(); g.arc(x + 16, y - 11, 16, 0, 7); g.fill();
+      g.fillStyle = "#fff"; font(34, 700); g.fillText(time(hours), x + 48, y);
+      font(30, 500); g.fillStyle = "#b9c0dc"; g.fillText(nameOf(act(k)), x + 190, y, 270);
+    });
+    canvas.toBlob(blob => download(`mes-24-heures-${year}.png`, blob));
+  }
+
+  /* ---------- Analyses ---------- */
+  const order = list => data.acts.map(a => a.k).filter(k => list[k]);
+  const stack = (list, label) => el("div", { className: "bar", role: "img", "aria-label": label + " : " + order(list).map(k => `${nameOf(act(k))} ${time(list[k])}`).join(", ") },
+    order(list).map(k => el("i", { title: `${nameOf(act(k))} : ${time(list[k])}`, style: { flex: `${list[k]} 0 0`, background: act(k).c } })));
+  const fact = (label, strong, why) => el("div", { className: "fact" }, el("span", { className: "soft" }, label), el("strong", {}, strong), why ? el("span", { className: "soft" }, why) : null);
+
+  function renderStory() {
+    const head = el("div", { className: "row between" }, el("h2", {}, t("story")));
+    if (C.dates(data).length < 3) {
+      ui.story.replaceChildren(head, el("p", { className: "soft", style: { margin: "8px 0 14px" } }, t("start")), btn(t("seeDemo"), enterDemo));
+      return;
+    }
+    const r = C.analyse(data, period, localToday());
+    head.append(el("div", { className: "row", role: "group" }, [7, 30, 0].map(n => btn(t("p" + n), () => { period = n; renderStory(); ui.story.querySelector("[aria-pressed=true]").focus(); }, { "aria-pressed": String(period === n) }))));
+    const short = { day: "numeric", month: "short", year: "numeric" };
+    const ranked = Object.entries(r.average).sort((a, b) => b[1] - a[1]);
+    const top = ranked.find(([k]) => k !== "a") || ranked[0];
+    const facts = [fact(t("factTop"), t("factTopText", { n: Math.round(top[1] / 24 * 365), name: nameOf(act(top[0])) }), t("factTopWhy"))];
+    const say = gap => `${nameOf(act(gap.k))} ${signed(gap.diff)}`;
+    if (r.before) facts.push(fact(t("factChange"), say(C.gaps(r.average, r.before)[0])));
+    if (r.week) facts.push(fact(t("factWeek"), say(C.gaps(r.week.off, r.week.on)[0]), t("factWeekWhy")));
+    if (r.mood) {
+      const best = C.gaps(r.mood.good, r.mood.low)[0];
+      facts.push(fact(t("factMood"), Math.abs(best.diff) >= .5 ? say(best) : t("moodSame"), t("factMoodWhy", { a: r.mood.daysGood, b: r.mood.daysLow })));
+    } else facts.push(fact(t("factMood"), "?", t("moodLater")));
+    const max = ranked[0][1];
+    const rows = ranked.map(([k, hours]) => el("tr", {},
+      el("th", { scope: "row" }, dot(act(k).c), nameOf(act(k))),
+      el("td", { className: "meter" }, el("i", { style: { width: hours / max * 100 + "%", background: act(k).c } })),
+      el("td", {}, time(hours)),
+      r.before ? el("td", {}, signed(hours - (r.before[k] || 0))) : null,
+      el("td", {}, t("daysUnit", { n: Math.round(hours / 24 * 365) }))));
+    ui.story.replaceChildren(head,
+      el("p", { className: "soft", style: { marginTop: "6px" } }, t("basis", { n: r.days, a: fmt(r.from, short), b: fmt(r.to, short) })),
+      el("div", { className: "facts" }, facts),
+      el("div", { className: "block" }, el("h3", {}, t("mean")), stack(r.average, t("mean")),
+        el("div", { className: "scroll" }, el("table", {},
+          el("thead", {}, el("tr", {}, [t("activity"), "", t("perDay"), r.before ? t("change") : null, t("perYear")].filter(x => x !== null).map(x => el("th", { scope: "col" }, x)))),
+          el("tbody", {}, rows)))),
+      el("div", { className: "cols block" },
+        el("div", {}, el("h3", {}, t("clock")), el("div", { className: "clock" },
+          r.clock.map((list, h) => {
+            let at = 0;
+            const sorted = list.sort((a, b) => C.LETTERS.indexOf(a.k) - C.LETTERS.indexOf(b.k));
+            const stops = sorted.map(({ k, share }) => `${act(k).c} ${at * 100}% ${(at += share) * 100}%`);
+            return el("i", { title: `${pad(h)} h\n` + sorted.slice().sort((a, b) => b.share - a.share).map(({ k, share }) => `${nameOf(act(k))} ${Math.round(share * 100)} %`).join("\n"), style: { background: stops.length ? `linear-gradient(to top, ${stops.join(", ")})` : "" } });
+          }), Array.from({ length: 24 }, (_, h) => el("small", {}, h % 3 ? "" : pad(h))))),
+        r.week ? el("div", {}, el("h3", {}, t("weekTitle")),
+          [["week", r.week.on], ["weekend", r.week.off]].map(([key, list]) => el("div", { style: { marginTop: "12px" } }, el("span", { className: "soft" }, t(key)), stack(list, t(key))))) : null));
+  }
+
+  function enterDemo() { mine = data; data = C.example(localToday()); data.lang = lang(); undo = []; date = C.shift(localToday(), -1); year = +date.slice(0, 4); period = 30; refresh(); scrollTo(0, 0); }
+  function leaveDemo() { data = mine; mine = null; undo = []; date = localToday(); year = +date.slice(0, 4); period = 7; refresh(); }
+
+  function exportCsv() {
+    // Une cellule qui commence par = + - @ serait lue comme une formule par le tableur.
+    const cell = text => `"${String(text).replace(/^[=+\-@\t\r]/, "'$&").replace(/"/g, '""')}"`;
+    const lines = [["date", ...Array.from({ length: 24 }, (_, h) => pad(h) + "h"), t("mood"), "note"].map(cell)];
+    for (const d of C.dates(data)) lines.push([d, ...[...data.days[d].h].map(k => (k === "." ? "" : nameOf(act(k)))), data.days[d].m || "", data.days[d].n].map(cell));
+    download("mes-24-heures.csv", "\ufeff" + lines.map(line => line.join(";")).join("\r\n"), "text/csv");
+  }
+
+  addEventListener("beforeunload", event => { if (dirty && !kept && !mine) event.preventDefault(); });
+  if (canLink) store("readonly", s => s.get(handleKey())).then(found => { if (found) handle = found; }).catch(() => {});
+  build();
+})();
+</script>
+</body>
+</html>

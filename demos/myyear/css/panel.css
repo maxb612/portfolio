@@ -1,0 +1,466 @@
+.right-rail {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 19px;
+  padding-left: 14px;
+  border-left: 1px solid var(--line);
+}
+
+.detail-panel {
+  min-height: 0;
+  padding: 3px 0 0;
+  position: static;
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+.selected-day-panel {
+  min-width: 0;
+  padding-top: 15px;
+  border-top: 1px solid var(--line);
+}
+
+.detail-topline {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-family: var(--font-ui);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 1.15px;
+  color: #73665e;
+}
+
+.year-filter {
+  position: relative;
+  color: #626763;
+  font: 800 11px var(--font-ui);
+  letter-spacing: .6px;
+}
+
+.year-filter summary {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  max-width: 205px;
+  border: 1px solid #e1e5de;
+  border-radius: 7px;
+  padding: 6px 8px;
+  background: #fcfaf5;
+  cursor: pointer;
+}
+
+.year-filter summary::-webkit-details-marker {
+  display: none;
+}
+
+.year-filter summary::after {
+  content: '⌄';
+  color: #616a64;
+  font-size: 13px;
+}
+
+#selected-years-label {
+  max-width: 100px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--forest);
+  font: 700 12px var(--font-ui);
+  letter-spacing: 0;
+}
+
+.year-filter-options {
+  display: none;
+  position: absolute;
+  z-index: 15;
+  top: calc(100% + 6px);
+  right: 0;
+  width: 190px;
+  padding: 8px;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 4px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  box-shadow: var(--shadow);
+}
+
+.year-filter[open] .year-filter-options {
+  display: grid;
+}
+
+.year-filter-option {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 5px 4px;
+  border-radius: 5px;
+  color: #53645a;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.year-filter-option:hover {
+  background: #f0f4ee;
+}
+
+.year-filter-option input {
+  margin: 0;
+  accent-color: #78947e;
+}
+
+.detail-tabs {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 4px;
+  margin: 15px 0 17px;
+  padding: 4px 0;
+  border-bottom: 1px solid var(--line);
+  background: transparent;
+}
+
+.detail-tab {
+  border: 0;
+  border-radius: 6px;
+  padding: 7px 2px;
+  background: transparent;
+  color: #626963;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.detail-tab.active {
+  background: transparent;
+  color: var(--forest);
+  box-shadow: inset 0 -2px var(--forest);
+  font-weight: 700;
+}
+
+.detail-content {
+  min-height: 0;
+}
+
+.detail-date-label {
+  color: #7a6459;
+  font: 800 11px var(--font-ui);
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+.detail-date {
+  margin: 6px 0 2px;
+  color: var(--forest-dark);
+  font: 700 23px var(--font-ui);
+  letter-spacing: -.8px;
+}
+
+.detail-subdate {
+  color: #626763;
+  font-size: 12px;
+}
+
+.detail-kpis {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin: 15px 0 16px;
+}
+
+.detail-kpi {
+  border: 1px solid #e9ebe5;
+  border-radius: 8px;
+  padding: 9px;
+}
+
+.detail-kpi strong {
+  display: block;
+  color: var(--forest);
+  font: 700 16px var(--font-ui);
+}
+
+.detail-kpi span {
+  display: block;
+  margin-top: 3px;
+  color: #626762;
+  font-size: 11px;
+}
+
+.detail-section-title {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin: 13px 0 8px;
+  color: #5d6861;
+  font: 800 11px var(--font-ui);
+  letter-spacing: .75px;
+  text-transform: uppercase;
+}
+
+/* Déroulé du jour : Matin et Soir côte à côte, une rangée par heure.
+   Un bloc de 7 h est donc 7 fois plus haut qu’un bloc de 1 h. */
+.day-parts {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin: 16px 0 14px;
+}
+
+.day-part-title {
+  margin: 0 0 6px 26px;
+  color: var(--ink);
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.day-runs {
+  display: grid;
+  grid-template-rows: repeat(12, 40px);
+  gap: 3px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.day-run {
+  display: grid;
+  grid-template-columns: 23px minmax(0, 1fr);
+  gap: 3px;
+  min-height: 0;
+}
+
+.day-run-hour {
+  padding-top: 3px;
+  color: var(--muted);
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+}
+
+.day-run-block {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-width: 0;
+  overflow: hidden;
+  padding: 0 6px;
+  border-left: 4px solid var(--activity-tone);
+  border-radius: 6px;
+  background: color-mix(in srgb, var(--activity-tone) 24%, var(--surface));
+  color: var(--ink);
+  font-size: 12px;
+  line-height: 1.1;
+}
+
+/* Heures non renseignées : contour pointillé, jamais une couleur d’activité */
+.day-run.is-blank .day-run-block {
+  border: 1px dashed color-mix(in srgb, var(--muted) 45%, transparent);
+  background: transparent;
+  color: var(--muted);
+}
+
+.day-run-name {
+  font-weight: 700;
+}
+
+.day-run.is-blank .day-run-name {
+  font-weight: 400;
+}
+
+.day-run-length {
+  margin-top: 2px;
+  font-size: 11px;
+}
+
+.flag-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 7px;
+  margin-top: 12px;
+}
+
+.flag-card {
+  border-radius: 8px;
+  border: 1px solid #e9ebe5;
+  padding: 8px 9px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #606a62;
+  font-size: 12px;
+}
+
+.flag-icon {
+  font-size: 14px;
+}
+
+.flag-value {
+  margin-left: auto;
+  color: var(--forest);
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.flag-value.na {
+  color: #646864;
+}
+
+.bars-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 14px;
+}
+
+.bar-row {
+  display: grid;
+  grid-template-columns: 112px minmax(0, 1fr) 42px;
+  gap: 7px;
+  align-items: center;
+  color: #5d6a63;
+  font-size: 12px;
+}
+
+.bar-track {
+  height: 7px;
+  border-radius: 99px;
+  overflow: hidden;
+  background: #eff0ea;
+}
+
+.bar-fill {
+  display: block;
+  height: 100%;
+  min-width: 2px;
+  border-radius: inherit;
+  background: var(--bar-color, #82a58b);
+}
+
+.bar-count {
+  text-align: right;
+  color: #626763;
+  font-variant-numeric: tabular-nums;
+}
+
+.year-summary {
+  padding: 12px;
+  border-radius: 10px;
+  background: #f1f4ee;
+  color: #5d6a60;
+  font-size: 12px;
+  line-height: 1.55;
+}
+
+.legend-list {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.legend-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #5d6961;
+  font-size: 12px;
+}
+
+.legend-swatch {
+  width: 18px;
+  height: 18px;
+  border-radius: 5px;
+  display: grid;
+  place-items: center;
+  color: #35453b;
+  font-size: 11px;
+  font-weight: 800;
+}
+
+.detail-note {
+  margin-top: 13px;
+  padding: 10px;
+  background: #f8f5ec;
+  border-radius: 8px;
+  color: #6c6758;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+/* Grand écran : le bilan défile avec la page, le jour sélectionné reste ancré.
+   En dessous de 1001 px, le panneau passe sous le journal et suit la page. */
+@media (min-width: 1001px) {
+  .right-rail {
+    align-self: stretch;
+  }
+
+  .selected-day-panel {
+    position: sticky;
+    top: 82px;
+    max-height: calc(100vh - 90px);
+    overflow: hidden auto;
+    scrollbar-color: #cbd2c8 transparent;
+    scrollbar-width: thin;
+  }
+
+  /* Les rangées se resserrent pour que la journée tienne dans la hauteur de l’écran. */
+  .day-runs {
+    grid-template-rows: repeat(12, clamp(28px, calc((100vh - 400px) / 12), 40px));
+  }
+}
+
+@media (max-width: 1000px) {
+  .right-rail {
+    grid-column: 3;
+    display: grid;
+    grid-template-columns: minmax(190px, .8fr) minmax(280px, 1.2fr);
+    align-items: start;
+    gap: 20px;
+    padding: 16px 0 0;
+    border-left: 0;
+    border-top: 1px solid var(--line);
+  }
+
+  .selected-day-panel {
+    padding: 0 0 0 16px;
+    border-top: 0;
+    border-left: 1px solid var(--line);
+  }
+
+  .detail-content {
+    min-height: 0;
+  }
+}
+
+@media (max-width: 700px) {
+  .right-rail {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    margin-top: 15px;
+    padding: 15px 0 0;
+    border-left: 0;
+    border-top: 1px solid var(--line);
+  }
+
+  .selected-day-panel {
+    padding: 15px 0 0;
+    border-left: 0;
+    border-top: 1px solid var(--line);
+  }
+
+  .detail-topline {
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .year-filter summary {
+    max-width: 180px;
+  }
+
+  #selected-years-label {
+    max-width: 92px;
+  }
+}

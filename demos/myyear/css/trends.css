@@ -1,0 +1,458 @@
+.trends-view {
+  min-width: 0;
+  padding: 5px 2px 32px;
+}
+
+.trends-heading {
+  padding: 3px 0 18px;
+  border-bottom: 1px solid var(--line);
+}
+
+.trends-heading .eyebrow {
+  margin-bottom: 8px;
+}
+
+.trends-heading h1 {
+  font-size: clamp(26px, 2.8vw, 36px);
+}
+
+.trends-heading p {
+  margin: 8px 0 12px;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.trend-years {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.trend-years-label {
+  align-self: center;
+  margin-right: 3px;
+  color: #606761;
+  font-size: 12px;
+}
+
+.trend-year-chip {
+  border: 1px solid #dfe5dc;
+  border-radius: 999px;
+  padding: 4px 9px;
+  color: var(--forest);
+  background: #eef2ec;
+  font-size: 12px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.trend-year-panels {
+  display: grid;
+  gap: 30px;
+  padding-top: 20px;
+}
+
+.year-trend-panel {
+  min-width: 0;
+  padding: 18px 20px 22px;
+  background: rgba(255, 254, 250, .72);
+  border: 1px solid #e8e9e2;
+  border-radius: 14px;
+  box-shadow: 0 8px 26px rgba(30, 48, 41, .035);
+}
+
+.year-trend-heading {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--line);
+}
+
+.year-trend-heading h2 {
+  margin: 0;
+  color: var(--forest-dark);
+  font: 800 20px/1.2 var(--font-ui);
+  letter-spacing: -.5px;
+}
+
+.year-trend-heading > span {
+  color: #616963;
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+
+.trend-module {
+  min-width: 0;
+  padding-top: 18px;
+  border-top: 0;
+}
+
+.trend-module + .trend-module {
+  margin-top: 18px;
+  border-top: 1px solid #edefe9;
+}
+
+.trend-module h3 {
+  margin: 5px 0 0;
+  color: var(--forest-dark);
+  font: 700 16px/1.25 var(--font-ui);
+}
+
+.trend-module-heading {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.trend-kicker {
+  color: #616a63;
+  font: 800 11px var(--font-ui);
+  letter-spacing: 1px;
+}
+
+.trend-description {
+  margin: 5px 0 0;
+  color: #616863;
+  font-size: 12px;
+  line-height: 1.55;
+}
+
+.trends-empty {
+  margin: 0;
+  color: #626863;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.typical-scroll {
+  overflow-x: auto;
+  margin: 12px -2px 0;
+  padding: 0 2px 5px;
+  scrollbar-color: #cbd2c8 transparent;
+  scrollbar-width: thin;
+}
+
+/* Dans la référence, .year-trend-panel .typical-day (spécificité supérieure) impose 700px et 3px. */
+.typical-day {
+  display: grid;
+  grid-template-columns: repeat(24, minmax(23px, 1fr));
+  gap: 3px;
+  min-width: 700px;
+}
+
+.typical-slot {
+  min-width: 0;
+  display: grid;
+  grid-template-rows: 14px 27px minmax(28px, auto);
+  justify-items: center;
+  gap: 4px;
+  line-height: 1.2;
+}
+
+.typical-hour {
+  color: #636965;
+  font: 700 11px var(--font-ui);
+  font-variant-numeric: tabular-nums;
+  line-height: 1.2;
+}
+
+.typical-swatch {
+  width: 100%;
+  height: 27px;
+  border-radius: 5px;
+  background: #eceee8;
+}
+
+.typical-code {
+  max-width: 100%;
+  width: 100%;
+  overflow: hidden;
+  color: #57665c;
+  font: 800 11px/1.15 var(--font-ui);
+  text-overflow: ellipsis;
+  white-space: normal;
+  text-align: center;
+}
+
+.typical-slot.is-empty .typical-swatch {
+  background: repeating-linear-gradient(135deg, #f3f4ef, #f3f4ef 3px, #e6e8e2 3px, #e6e8e2 6px);
+}
+
+.hourly-visual-pair {
+  margin-top: 12px;
+  overflow-x: auto;
+}
+
+.aligned-hour-labels,
+.stacked-hour-chart {
+  min-width: 720px;
+  display: grid;
+  grid-template-columns: repeat(24, minmax(18px, 1fr));
+  gap: 3px;
+}
+
+.aligned-hour-labels {
+  color: #626b63;
+  font-size: 11px;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+  margin-bottom: 5px;
+}
+
+.stacked-hour-chart {
+  height: 110px;
+  align-items: end;
+  border-bottom: 1px solid var(--line);
+}
+
+.stacked-hour-column {
+  height: 100%;
+  display: flex;
+  flex-direction: column-reverse;
+  overflow: hidden;
+  border-radius: 4px 4px 0 0;
+  background: #f2f3ee;
+}
+
+.stacked-hour-column span {
+  display: block;
+  min-height: 1px;
+}
+
+.hour-mosaic-wrap {
+  min-width: 720px;
+  margin-top: 8px;
+}
+
+.hour-mosaic {
+  --mosaic-blank: #f0f0eb;
+  display: block;
+  width: 100%;
+}
+
+.year-distribution {
+  display: grid;
+  grid-template-columns: minmax(150px, 180px) minmax(260px, 1fr) minmax(210px, .8fr);
+  align-items: center;
+  gap: 16px;
+  max-width: none;
+  margin-top: 12px;
+}
+
+.donut-svg {
+  display: block;
+  width: min(100%, 180px);
+  height: auto;
+  overflow: visible;
+}
+
+.donut-total {
+  fill: var(--forest-dark);
+  font: 800 21px var(--font-ui);
+  letter-spacing: -.6px;
+}
+
+.donut-unit {
+  fill: #919b93;
+  font: 600 12px var(--font-ui);
+}
+
+.year-distribution-legend {
+  min-width: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px 12px;
+}
+
+.year-distribution-row {
+  min-width: 0;
+  display: grid;
+  grid-template-columns: 8px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 6px;
+  color: #5f6b63;
+  font-size: 12px;
+}
+
+.activity-legend-swatch {
+  width: 8px;
+  height: 8px;
+  border-radius: 3px;
+}
+
+.activity-legend-name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.activity-legend-value {
+  color: #616963;
+  font-variant-numeric: tabular-nums;
+}
+
+.distribution-insights {
+  display: grid;
+  gap: 9px;
+  padding-left: 18px;
+  border-left: 1px solid var(--line);
+  color: #5e6b63;
+  font-size: 12px;
+}
+
+.distribution-insights > strong {
+  color: var(--forest);
+  font: 800 12px var(--font-ui);
+  text-transform: uppercase;
+  letter-spacing: .6px;
+}
+
+.distribution-insight {
+  display: grid;
+  gap: 3px;
+}
+
+.distribution-insight span {
+  color: #626863;
+}
+
+.distribution-insight strong {
+  font-size: 12px;
+}
+
+.activity-hour-scroll {
+  overflow-x: auto;
+  margin-top: 11px;
+  scrollbar-color: #cbd2c8 transparent;
+  scrollbar-width: thin;
+}
+
+.activity-hour-table {
+  width: 100%;
+  min-width: 1000px;
+  border-collapse: separate;
+  border-spacing: 2px 3px;
+  table-layout: fixed;
+}
+
+.activity-hour-table th,
+.activity-hour-table td {
+  padding: 0;
+  text-align: center;
+}
+
+.activity-hour-table td {
+  position: relative;
+}
+
+.activity-hour-table thead th {
+  height: 22px;
+  color: #626b63;
+  font-size: 11px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.activity-hour-table thead th:first-child {
+  width: 190px;
+  text-align: left;
+}
+
+.activity-hour-table thead th:last-child {
+  width: 68px;
+}
+
+.activity-hour-table tbody th {
+  height: 25px;
+  padding-right: 8px;
+  color: #536258;
+  text-align: left;
+  vertical-align: middle;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.activity-hour-table tbody th i {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  margin-right: 7px;
+  border-radius: 3px;
+  vertical-align: middle;
+}
+
+.activity-hour-table td:not(.activity-total) {
+  height: 22px;
+  border-radius: 3px;
+  background: #f3f4ef;
+}
+
+.activity-hour-table td.has-value {
+  background: color-mix(in srgb, var(--activity-tone) var(--cell-opacity), white);
+  filter: saturate(var(--cell-saturation, 1));
+}
+
+.activity-hour-table .activity-total {
+  padding-left: 5px;
+  color: #606b63;
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.cell-top-value {
+  position: absolute;
+  inset: 50% auto auto 50%;
+  transform: translate(-50%, -50%);
+  color: #1b2422;
+  font-size: 12px;
+  line-height: 1;
+  font-weight: 700;
+  text-shadow: none;
+  pointer-events: none;
+}
+
+/* Sous 900px, la règle grille de la référence prime sur celle de 700px ; seul gap change à 700px. */
+.year-trend-panel .typical-day {
+  min-width: 1300px;
+}
+
+.cell-top-value.on-dark {
+  color: #fff;
+}
+
+@media (max-width: 900px) {
+  .year-distribution {
+    grid-template-columns: minmax(130px, 160px) minmax(0, 1fr);
+  }
+
+  .distribution-insights {
+    grid-column: 1 / -1;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    padding: 12px 0 0;
+    border-left: 0;
+    border-top: 1px solid var(--line);
+  }
+}
+
+@media (max-width: 700px) {
+  .year-trend-panel {
+    padding: 14px 11px 16px;
+    border-radius: 10px;
+  }
+
+  .year-trend-heading h2 {
+    font-size: 17px;
+  }
+
+  .year-distribution {
+    gap: 10px;
+  }
+
+  .year-distribution-legend {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

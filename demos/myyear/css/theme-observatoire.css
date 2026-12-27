@@ -1,0 +1,714 @@
+body[data-theme="observatoire"] {
+  color-scheme: dark;
+  --paper: #0f1b3d;
+  --surface: #16244d;
+  --raised: #1d2e60;
+  --ink: #e9eefc;
+  --muted: #a9b6da;
+  --line: #2b3c70;
+  --table-grid: #243463;
+  --forest: #ffd978;
+  --forest-dark: #f2c95e;
+  --sage: #1d2e60;
+  --coral: #ffd978;
+  --yellow: #ffd978;
+  --shadow: none;
+  --compare-a: #8fa6e0;
+  --compare-b: #ffd978;
+  --font-ui: 'Bahnschrift', 'Segoe UI', sans-serif;
+  --activity-SL: #33477d;
+  --activity-G: #f7d65a;
+  --activity-D: #ee8f4a;
+  --activity-SC: #2c8fa8;
+  --activity-F: #e77fc6;
+  --activity-S: #86cf6a;
+  --activity-E: #d64550;
+  --activity-W: #dfe4f5;
+  --activity-P: #5b8ff0;
+  --activity-DP: #5fe0dc;
+  --activity-A: #ff9a9a;
+  --activity-TK: #8f7cf0;
+  --activity-WT: #7a6a5c;
+  --activity-T: #3f9a63;
+  background-color: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-ui);
+}
+
+body[data-theme="observatoire"]::before {
+  content: '';
+  position: fixed;
+  z-index: 0;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  opacity: 1;
+  pointer-events: none;
+  background-repeat: no-repeat;
+  background-image:
+    radial-gradient(circle at 6% 12%, rgba(233, 238, 252, .85) 0 1px, transparent 1.6px),
+    radial-gradient(circle at 11% 29%, rgba(255, 217, 120, .75) 0 1.2px, transparent 1.9px),
+    radial-gradient(circle at 4% 52%, rgba(233, 238, 252, .55) 0 1px, transparent 1.6px),
+    radial-gradient(circle at 15% 68%, rgba(233, 238, 252, .7) 0 1.2px, transparent 1.8px),
+    radial-gradient(circle at 8% 84%, rgba(233, 238, 252, .6) 0 1px, transparent 1.6px),
+    radial-gradient(circle at 21% 16%, rgba(233, 238, 252, .5) 0 1px, transparent 1.6px),
+    radial-gradient(circle at 26% 79%, rgba(255, 217, 120, .6) 0 1.1px, transparent 1.7px),
+    radial-gradient(circle at 31% 10%, rgba(233, 238, 252, .8) 0 1.3px, transparent 2px),
+    radial-gradient(circle at 36% 91%, rgba(233, 238, 252, .65) 0 1px, transparent 1.6px),
+    radial-gradient(circle at 42% 18%, rgba(233, 238, 252, .55) 0 1px, transparent 1.6px),
+    radial-gradient(circle at 47% 86%, rgba(233, 238, 252, .75) 0 1.2px, transparent 1.9px),
+    radial-gradient(circle at 54% 9%, rgba(255, 217, 120, .82) 0 1.4px, transparent 2.1px),
+    radial-gradient(circle at 59% 74%, rgba(233, 238, 252, .5) 0 1px, transparent 1.6px),
+    radial-gradient(circle at 63% 23%, rgba(233, 238, 252, .7) 0 1.1px, transparent 1.7px),
+    radial-gradient(circle at 68% 93%, rgba(233, 238, 252, .6) 0 1px, transparent 1.6px),
+    radial-gradient(circle at 73% 14%, rgba(233, 238, 252, .85) 0 1.3px, transparent 2px),
+    radial-gradient(circle at 77% 41%, rgba(233, 238, 252, .52) 0 1px, transparent 1.6px),
+    radial-gradient(circle at 81% 71%, rgba(255, 217, 120, .68) 0 1.2px, transparent 1.9px),
+    radial-gradient(circle at 85% 27%, rgba(233, 238, 252, .76) 0 1.1px, transparent 1.7px),
+    radial-gradient(circle at 89% 56%, rgba(233, 238, 252, .62) 0 1px, transparent 1.6px),
+    radial-gradient(circle at 92% 83%, rgba(233, 238, 252, .9) 0 1.4px, transparent 2.1px),
+    radial-gradient(circle at 95% 16%, rgba(233, 238, 252, .6) 0 1px, transparent 1.6px),
+    radial-gradient(circle at 97% 44%, rgba(255, 217, 120, .58) 0 1px, transparent 1.6px),
+    radial-gradient(circle at 3% 35%, rgba(233, 238, 252, .55) 0 1px, transparent 1.6px),
+    radial-gradient(circle at 49% 31%, rgba(233, 238, 252, .5) 0 1px, transparent 1.6px);
+}
+
+body[data-theme="observatoire"]::after {
+  content: none;
+  display: none;
+}
+
+body[data-theme="observatoire"] #month-filter:focus-visible,
+body[data-theme="observatoire"] button:focus-visible,
+body[data-theme="observatoire"] label:focus-visible,
+body[data-theme="observatoire"] .year-link:focus-visible,
+body[data-theme="observatoire"] .version-toggle:focus-visible,
+body[data-theme="observatoire"] .day-row:focus-visible,
+body[data-theme="observatoire"] .overview-day:focus-visible,
+body[data-theme="observatoire"] summary:focus-visible {
+  outline: 2px solid #ffd978;
+  outline-offset: 2px;
+}
+
+body[data-theme="observatoire"] .toast {
+  background: #1d2e60;
+  color: #e9eefc;
+  border: 1px solid #ffd978;
+  box-shadow: none;
+}
+
+body[data-theme="observatoire"] .load-error {
+  border: 1px dashed #ffd978;
+  color: #ffd978;
+  background: #16244d;
+}
+
+body[data-theme="observatoire"] .topbar {
+  background: #0b1531;
+  border-bottom: 1px solid #243463;
+}
+
+body[data-theme="observatoire"] .brand {
+  color: #e9eefc;
+}
+
+body[data-theme="observatoire"] .brand-mark {
+  background: #ffd978;
+  color: #16244d;
+  border-radius: 50%;
+}
+
+body[data-theme="observatoire"] .brand-name {
+  letter-spacing: 0;
+}
+
+body[data-theme="observatoire"] .brand-name i {
+  color: #a9b6da;
+}
+
+body[data-theme="observatoire"] .nav-tab {
+  color: #a9b6da;
+  transition: color 150ms;
+}
+
+body[data-theme="observatoire"] .nav-tab.active {
+  color: #ffd978;
+}
+
+body[data-theme="observatoire"] .nav-tab.active::after {
+  background: #ffd978;
+  border-radius: 0;
+}
+
+body[data-theme="observatoire"] .import-button {
+  background: #ffd978;
+  color: #16244d;
+  border: 1px solid #ffd978;
+  transition: background-color 150ms, color 150ms, transform 150ms;
+}
+
+body[data-theme="observatoire"] .language-toggle,
+body[data-theme="observatoire"] .version-toggle,
+body[data-theme="observatoire"] .style-menu-button,
+body[data-theme="observatoire"] .style-menu summary {
+  background: #16244d;
+  color: #e9eefc;
+  border: 1px solid #2b3c70;
+  transition: background-color 150ms, color 150ms;
+}
+
+body[data-theme="observatoire"] .style-menu,
+body[data-theme="observatoire"] .style-menu-list,
+body[data-theme="observatoire"] .style-menu-panel {
+  background: #16244d;
+  color: #e9eefc;
+  border-color: #2b3c70;
+  box-shadow: none;
+}
+
+body[data-theme="observatoire"] .style-menu-item,
+body[data-theme="observatoire"] .style-menu-option,
+body[data-theme="observatoire"] .style-menu button {
+  color: #e9eefc;
+  background: transparent;
+}
+
+body[data-theme="observatoire"] .style-menu-item.active,
+body[data-theme="observatoire"] .style-menu-option.active,
+body[data-theme="observatoire"] .style-menu button[aria-pressed="true"],
+body[data-theme="observatoire"] .style-menu button.active {
+  background: #1d2e60;
+  color: #ffd978;
+}
+
+body[data-theme="observatoire"] .info-strip {
+  background: #121f45;
+  border-bottom: 1px solid #243463;
+  color: #a9b6da;
+}
+
+body[data-theme="observatoire"] .info-icon {
+  border-color: #5b6d9e;
+  color: #ffd978;
+}
+
+body[data-theme="observatoire"] .data-count {
+  text-transform: none;
+  letter-spacing: 0;
+  color: #e9eefc;
+}
+
+body[data-theme="observatoire"] .workspace {
+  gap: 20px;
+  padding-top: 22px;
+}
+
+body[data-theme="observatoire"] .year-nav,
+body[data-theme="observatoire"] .year-map-rail {
+  scrollbar-color: #2b3c70 transparent;
+}
+
+body[data-theme="observatoire"] .year-map-rail {
+  border-right-color: var(--line);
+}
+
+body[data-theme="observatoire"] .rail-heading {
+  color: #ffd978;
+  letter-spacing: 0;
+}
+
+body[data-theme="observatoire"] .rail-caption {
+  color: #a9b6da;
+  letter-spacing: 0;
+}
+
+body[data-theme="observatoire"] .year-link {
+  color: #a9b6da;
+  transition: background-color 150ms, color 150ms;
+}
+
+body[data-theme="observatoire"] .year-link.active {
+  background: #1d2e60;
+  color: #ffd978;
+}
+
+body[data-theme="observatoire"] .year-check {
+  border-color: #465a91;
+}
+
+body[data-theme="observatoire"] .year-link.active .year-check {
+  border-color: #ffd978;
+  background: #ffd978;
+  color: #16244d;
+}
+
+body[data-theme="observatoire"] .year-map-heading {
+  color: #e9eefc;
+  letter-spacing: 0;
+}
+
+body[data-theme="observatoire"] .year-map-heading small,
+body[data-theme="observatoire"] .overview-year-heading,
+body[data-theme="observatoire"] .year-map-foot {
+  color: #a9b6da;
+}
+
+body[data-theme="observatoire"] .overview-day.selected {
+  outline: 1px solid #ffd978;
+}
+
+body[data-theme="observatoire"] .overview-day {
+  --blank: #14203f;
+}
+
+body[data-theme="observatoire"] .overview-day.is-future {
+  --blank: repeating-linear-gradient(135deg, #132147, #132147 2px, #192954 2px, #192954 4px);
+}
+
+body[data-theme="observatoire"] .mini-empty,
+body[data-theme="observatoire"] .key-empty {
+  background: #14203f;
+  border: 1px solid #2b3c70;
+}
+
+body[data-theme="observatoire"] .key-dot {
+  background: #ffd978;
+}
+
+body[data-theme="observatoire"] .app-footer {
+  border-top-color: var(--line);
+  color: #a9b6da;
+}
+
+body[data-theme="observatoire"] .app-footer span:first-child {
+  color: #e9eefc;
+  letter-spacing: 0;
+}
+
+body[data-theme="observatoire"] .page-heading {
+  padding-bottom: 22px;
+}
+
+body[data-theme="observatoire"] .eyebrow,
+body[data-theme="observatoire"] .select-label {
+  color: #a9b6da;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+body[data-theme="observatoire"] #page-title,
+body[data-theme="observatoire"] .trends-heading h1 {
+  font-family: 'Sitka Display', 'Constantia', Georgia, serif;
+  font-weight: 400;
+  font-size: clamp(36px, 4vw, 52px);
+  line-height: 1.08;
+  letter-spacing: 0;
+  color: #e9eefc;
+}
+
+body[data-theme="observatoire"] #page-title span {
+  color: #a9b6da;
+  font-weight: 400;
+}
+
+body[data-theme="observatoire"] #year-subtitle,
+body[data-theme="observatoire"] .trends-heading p {
+  color: #a9b6da;
+}
+
+body[data-theme="observatoire"] #month-filter,
+body[data-theme="observatoire"] #month-filter option {
+  background: #16244d;
+  color: #e9eefc;
+  border-color: #2b3c70;
+}
+
+body[data-theme="observatoire"] .stat-row {
+  margin-bottom: 18px;
+}
+
+body[data-theme="observatoire"] .stat-card {
+  border-right-color: var(--line);
+}
+
+body[data-theme="observatoire"] .stat-label {
+  color: #a9b6da;
+  text-transform: none;
+  letter-spacing: 0;
+}
+
+body[data-theme="observatoire"] .stat-value {
+  color: #ffd978;
+}
+
+body[data-theme="observatoire"] .stat-detail {
+  color: #a9b6da;
+}
+
+body[data-theme="observatoire"] .matrix-card {
+  background: transparent;
+  box-shadow: none;
+}
+
+body[data-theme="observatoire"] .matrix-toolbar {
+  border-bottom-color: var(--line);
+}
+
+body[data-theme="observatoire"] .matrix-title {
+  color: #e9eefc;
+}
+
+body[data-theme="observatoire"] .matrix-subtitle,
+body[data-theme="observatoire"] .matrix-key,
+body[data-theme="observatoire"] .matrix-footer {
+  color: #a9b6da;
+}
+
+body[data-theme="observatoire"] .matrix-footer #visible-days {
+  color: #e9eefc;
+}
+
+body[data-theme="observatoire"] .activity-table th,
+body[data-theme="observatoire"] .activity-table td {
+  border-right-color: var(--table-grid);
+  border-bottom-color: var(--table-grid);
+}
+
+body[data-theme="observatoire"] .activity-table thead th {
+  background: #132044;
+  color: #a9b6da;
+  border-top-color: var(--line);
+  letter-spacing: 0;
+}
+
+body[data-theme="observatoire"] .activity-table th:first-child,
+body[data-theme="observatoire"] .activity-table td:first-child {
+  border-left-color: var(--table-grid);
+}
+
+body[data-theme="observatoire"] .activity-table td.day-cell,
+body[data-theme="observatoire"] .activity-table td.weekday-cell {
+  background: #16244d;
+  color: #e9eefc;
+}
+
+body[data-theme="observatoire"] .activity-table td.weekday-cell {
+  color: #a9b6da;
+}
+
+body[data-theme="observatoire"] .activity-table tr.day-row.selected td.day-cell {
+  background: #1d2e60;
+  color: #ffd978;
+  box-shadow: inset 3px 0 0 #ffd978;
+}
+
+body[data-theme="observatoire"] .activity-table tr.day-row.selected td.weekday-cell {
+  background: #1d2e60;
+  color: #e9eefc;
+}
+
+body[data-theme="observatoire"] .activity-table td.hours-cell {
+  --blank: #14203f;
+}
+
+body[data-theme="observatoire"] .activity-table td.hours-cell.is-future {
+  --blank: repeating-linear-gradient(135deg, #132148, #132148 4px, #192954 4px, #192954 8px);
+}
+
+body[data-theme="observatoire"] .day-row:hover .hours-cell {
+  filter: none;
+}
+
+body[data-theme="observatoire"] .month-row td {
+  background: #1a2a57;
+  color: #e9eefc;
+  text-transform: none;
+  letter-spacing: 0;
+}
+
+body[data-theme="observatoire"] .month-row td span {
+  color: #a9b6da;
+}
+
+body[data-theme="observatoire"] .year-row td {
+  background: #203369;
+  color: #ffd978;
+  letter-spacing: 0;
+}
+
+body[data-theme="observatoire"] .right-rail {
+  border-left-color: var(--line);
+  padding-left: 18px;
+}
+
+body[data-theme="observatoire"] .selected-day-panel {
+  scrollbar-color: #5b6d9e transparent;
+  border-top-color: var(--line);
+}
+
+body[data-theme="observatoire"] .detail-topline,
+body[data-theme="observatoire"] .year-filter {
+  color: #a9b6da;
+  letter-spacing: 0;
+}
+
+body[data-theme="observatoire"] .year-filter summary {
+  background: #16244d;
+  border-color: #2b3c70;
+  color: #e9eefc;
+}
+
+body[data-theme="observatoire"] .year-filter summary::after {
+  color: #a9b6da;
+}
+
+body[data-theme="observatoire"] #selected-years-label {
+  color: #ffd978;
+}
+
+body[data-theme="observatoire"] .year-filter-options {
+  background: #16244d;
+  border-color: #2b3c70;
+  box-shadow: none;
+}
+
+body[data-theme="observatoire"] .year-filter-option {
+  color: #e9eefc;
+}
+
+body[data-theme="observatoire"] .year-filter-option input {
+  accent-color: #ffd978;
+}
+
+body[data-theme="observatoire"] .detail-tabs {
+  border-bottom-color: var(--line);
+}
+
+body[data-theme="observatoire"] .detail-tab {
+  color: #a9b6da;
+}
+
+body[data-theme="observatoire"] .detail-tab.active {
+  color: #ffd978;
+  box-shadow: inset 0 -2px #ffd978;
+}
+
+body[data-theme="observatoire"] .detail-date-label,
+body[data-theme="observatoire"] .detail-section-title {
+  color: #a9b6da;
+  text-transform: none;
+  letter-spacing: 0;
+}
+
+body[data-theme="observatoire"] .detail-date {
+  color: #e9eefc;
+}
+
+body[data-theme="observatoire"] .detail-subdate {
+  color: #a9b6da;
+}
+
+body[data-theme="observatoire"] .detail-kpi,
+body[data-theme="observatoire"] .flag-card {
+  background: #16244d;
+  border-color: #2b3c70;
+  color: #e9eefc;
+}
+
+body[data-theme="observatoire"] .detail-kpi strong,
+body[data-theme="observatoire"] .flag-value {
+  color: #ffd978;
+}
+
+body[data-theme="observatoire"] .detail-kpi span,
+body[data-theme="observatoire"] .flag-value.na {
+  color: #a9b6da;
+}
+
+body[data-theme="observatoire"] .bar-row,
+body[data-theme="observatoire"] .bar-count,
+body[data-theme="observatoire"] .legend-item {
+  color: #e9eefc;
+}
+
+body[data-theme="observatoire"] .bar-track {
+  background: #1d2e60;
+}
+
+body[data-theme="observatoire"] .year-summary,
+body[data-theme="observatoire"] .detail-note {
+  background: #16244d;
+  border: 1px solid #2b3c70;
+  color: #e9eefc;
+}
+
+body[data-theme="observatoire"] .legend-swatch {
+  color: #ffffff;
+  text-shadow: 0 1px 2px rgba(11, 21, 49, .92), 0 0 2px rgba(11, 21, 49, .85);
+}
+
+body[data-theme="observatoire"] .trend-years-label {
+  color: #a9b6da;
+}
+
+body[data-theme="observatoire"] .trend-year-chip {
+  background: #1d2e60;
+  border-color: #2b3c70;
+  color: #ffd978;
+}
+
+body[data-theme="observatoire"] .year-trend-panel {
+  background: #16244d;
+  border: 1px solid #2b3c70;
+  box-shadow: none;
+  padding: 22px 24px 26px;
+}
+
+body[data-theme="observatoire"] .year-trend-heading h2,
+body[data-theme="observatoire"] .trend-module h3 {
+  color: #e9eefc;
+}
+
+body[data-theme="observatoire"] .year-trend-heading > span,
+body[data-theme="observatoire"] .trend-kicker,
+body[data-theme="observatoire"] .trend-description,
+body[data-theme="observatoire"] .trends-empty {
+  color: #a9b6da;
+  letter-spacing: 0;
+}
+
+body[data-theme="observatoire"] .trend-module + .trend-module {
+  border-top-color: var(--line);
+}
+
+body[data-theme="observatoire"] .typical-scroll,
+body[data-theme="observatoire"] .activity-hour-scroll {
+  scrollbar-color: #2b3c70 transparent;
+}
+
+body[data-theme="observatoire"] .typical-hour,
+body[data-theme="observatoire"] .aligned-hour-labels {
+  color: #a9b6da;
+}
+
+body[data-theme="observatoire"] .typical-swatch,
+body[data-theme="observatoire"] .stacked-hour-column {
+  background: #14203f;
+}
+
+body[data-theme="observatoire"] .hour-mosaic {
+  --mosaic-blank: #14203f;
+}
+
+body[data-theme="observatoire"] .typical-code {
+  color: #e9eefc;
+}
+
+body[data-theme="observatoire"] .typical-slot.is-empty .typical-swatch {
+  background: #14203f;
+  border: 1px solid #243463;
+}
+
+body[data-theme="observatoire"] .donut-total {
+  fill: #e9eefc;
+}
+
+body[data-theme="observatoire"] .donut-unit {
+  fill: #a9b6da;
+}
+
+body[data-theme="observatoire"] .year-distribution-row,
+body[data-theme="observatoire"] .activity-legend-value,
+body[data-theme="observatoire"] .distribution-insights,
+body[data-theme="observatoire"] .distribution-insight span {
+  color: #a9b6da;
+}
+
+body[data-theme="observatoire"] .distribution-insights {
+  border-left-color: var(--line);
+}
+
+body[data-theme="observatoire"] .distribution-insights > strong {
+  color: #ffd978;
+  text-transform: none;
+  letter-spacing: 0;
+}
+
+body[data-theme="observatoire"] .distribution-insight strong {
+  color: #e9eefc;
+}
+
+body[data-theme="observatoire"] .activity-hour-table thead th,
+body[data-theme="observatoire"] .activity-hour-table .activity-total {
+  color: #a9b6da;
+}
+
+body[data-theme="observatoire"] .activity-hour-table tbody th {
+  color: #e9eefc;
+}
+
+body[data-theme="observatoire"] .activity-hour-table td:not(.activity-total) {
+  background: #14203f;
+}
+
+body[data-theme="observatoire"] .activity-hour-table td.has-value {
+  background: color-mix(in srgb, var(--activity-tone) var(--cell-opacity), #16244d);
+  filter: none;
+}
+
+body[data-theme="observatoire"] .cell-top-value {
+  color: #060b1c;
+}
+
+body[data-theme="observatoire"] .cell-top-value.on-dark {
+  color: #e9eefc;
+}
+
+@media (hover: hover) {
+  body[data-theme="observatoire"] .nav-tab:hover {
+    color: #e9eefc;
+  }
+
+  body[data-theme="observatoire"] .import-button:hover {
+    background: #ffe399;
+    color: #16244d;
+  }
+
+  body[data-theme="observatoire"] .language-toggle:hover,
+  body[data-theme="observatoire"] .version-toggle:hover,
+  body[data-theme="observatoire"] .style-menu-button:hover,
+  body[data-theme="observatoire"] .style-menu summary:hover,
+  body[data-theme="observatoire"] .year-link:hover,
+  body[data-theme="observatoire"] .year-filter-option:hover,
+    body[data-theme="observatoire"] .activity-table tr.day-row:hover td.day-cell,
+  body[data-theme="observatoire"] .activity-table tr.day-row:hover td.weekday-cell {
+    background: #1d2e60;
+  }
+}
+
+@media (max-width: 1120px) {
+  body[data-theme="observatoire"] .table-scroll {
+    scrollbar-color: #2b3c70 transparent;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body[data-theme="observatoire"] *,
+  body[data-theme="observatoire"] *::before,
+  body[data-theme="observatoire"] *::after {
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Marges plus larges ici : les deux colonnes du bas peuvent rétrécir un peu plus. */
+@media (min-width: 761px) and (max-width: 1000px) {
+  body[data-theme="observatoire"] .right-rail {
+    grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr);
+  }
+}
+
+/* Cartes légèrement translucides : la nébuleuse se devine derrière sans gêner la lecture. */
+body[data-theme="observatoire"] :is(.compare-card, .year-trend-panel) {
+  background: rgba(22, 36, 77, .74);
+}
