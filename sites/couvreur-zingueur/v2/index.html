@@ -1,0 +1,277 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title data-en="Roofers and zinc workers, version 2 (demo)">Artisans couvreurs zingueurs, version 2 (démo)</title>
+<meta name="description" content="Site de démonstration d’artisans couvreurs zingueurs. Toutes les données sont fausses.">
+<meta name="robots" content="noindex"><!-- copie de démonstration, toutes les données sont fausses -->
+<link rel="icon" href="../img/logo.webp">
+<style>
+@font-face{font-family:Marcellus;src:url(../fonts/marcellus.woff2);font-display:swap}
+@font-face{font-family:"Albert Sans";src:url(../fonts/albert.woff2);font-weight:400 700;font-display:swap}
+:root{--mur:#e9eeec;--encre:#1f2b2c;--doux:#4b5a5b;--sapin:#1f4a43;--cuivre:#c9764c;
+  --metal:linear-gradient(#7d3f22,#e9a27b 22%,#d98a60 45%,#a85a34 78%,#74381d);
+  --appui:100ms;--vite:200ms;--sortie:cubic-bezier(.16,1,.3,1);--rebond:cubic-bezier(.3,1.6,.5,1);
+  --marge:clamp(1.25rem,5vw,5rem);--tuyau:clamp(16px,2.2vw,30px);--mur-g:calc(var(--marge) + var(--tuyau) + clamp(1.25rem,5vw,5.5rem))}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--mur);color:var(--encre);font:400 1.125rem/1.6 "Albert Sans",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+::selection{background:var(--sapin);color:#fff}
+h1,h2,h3{margin:0;font-family:Marcellus,serif;font-weight:400;line-height:1.06;letter-spacing:-.015em;text-wrap:balance}
+h1{font-size:clamp(2.6rem,5.4vw,5.4rem)}h2{font-size:clamp(2.2rem,4.4vw,4.2rem)}h3{font-size:1.7rem}
+p{margin:0;text-wrap:pretty}img{display:block;max-width:100%;height:auto}
+a{color:inherit;text-underline-offset:.2em}button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--sapin);outline-offset:3px}
+.passer{position:absolute;left:-999px}.passer:focus{left:1rem;top:1rem;z-index:20;background:#fff;padding:.6rem 1rem}
+.outils{position:fixed;z-index:10;top:1.25rem;right:var(--marge);display:flex;gap:.5rem}
+.choix{display:flex;padding:4px;border-radius:99px;background:#fff;box-shadow:0 6px 20px rgb(20 30 30/.3);font-size:.95rem;font-weight:600}
+.choix>*{display:grid;place-items:center;min-width:44px;height:40px;padding:0 .8rem;border:0;border-radius:99px;background:none;text-decoration:none;transition:transform var(--vite) var(--rebond),background-color var(--vite)}
+.choix>*:active{transform:scale(.94);transition-duration:var(--appui)}
+.choix [aria-pressed=true],.choix [aria-current]{background:var(--sapin);color:#fff}
+
+/* Le toit, la gouttière, puis la façade */
+.toit{position:relative;height:clamp(250px,47svh,520px);background:#1f2b2c}
+.toit canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.logo{position:absolute;left:var(--marge);top:0;padding:1.1rem 1rem .9rem;background:var(--encre);border-radius:0 0 12px 12px}
+.logo img{width:clamp(92px,11vw,150px)}
+.gouttiere{position:relative;z-index:2;height:34px;background:var(--metal);box-shadow:0 12px 18px -6px rgb(20 30 30/.45)}
+.gouttiere::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0 146px,rgb(80 36 16/.55) 146px 148px,rgb(255 210 185/.6) 148px 156px,rgb(80 36 16/.55) 156px 158px)}
+.facade{position:relative}
+/* la descente court le long de toute la façade */
+.descente{position:absolute;left:var(--marge);top:0;bottom:0;width:var(--tuyau);background:linear-gradient(90deg,#7d3f22,#e9a27b 30%,#d98a60 50%,#a85a34 78%,#74381d);box-shadow:8px 0 14px -6px rgb(20 30 30/.35)}
+.descente::after{content:"";position:absolute;inset:0 -4px;background:repeating-linear-gradient(transparent 0 300px,#8b4727 300px 303px,#e9a27b 303px 314px,#8b4727 314px 317px)}
+section{padding:clamp(3.5rem,8vw,7rem) var(--marge) clamp(3.5rem,8vw,7rem) var(--mur-g)}
+
+.seuil{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:2rem clamp(2rem,5vw,5rem);padding-top:clamp(2rem,4.5svh,3.5rem);align-items:start}
+.seuil .suite{margin-top:1.4rem;max-width:33rem;font-size:1.2rem}
+.bouton{display:inline-flex;align-items:center;min-height:54px;margin-top:1.8rem;padding:.6rem 1.7rem;border-radius:99px;background:var(--sapin);color:#fff;font-weight:600;text-decoration:none;transition:transform var(--vite) var(--rebond),background-color var(--vite)}
+.bouton:active{transform:scale(.96);transition-duration:var(--appui)}
+@media (hover:hover){.bouton:hover{background:#2d665c}}
+.matieres{display:flex;flex-wrap:wrap;gap:.5rem}
+.matieres button{display:flex;align-items:center;gap:.6rem;min-height:50px;padding:.3rem 1.1rem .3rem .4rem;border:0;border-radius:99px;background:#fff;font-weight:600;transition:transform var(--vite) var(--rebond),background-color var(--vite),color var(--vite)}
+.matieres button::before{content:"";width:40px;height:40px;border-radius:50%;background:var(--c);box-shadow:inset 0 -5px 8px rgb(0 0 0/.25)}
+.matieres button[aria-checked=true]{background:var(--encre);color:#fff}
+.matieres button:active{transform:scale(.95);transition-duration:var(--appui)}
+.propos{margin-top:1.5rem;min-height:9rem;max-width:30rem}
+.propos b{display:block;font:400 1.7rem/1.2 Marcellus,serif;margin-bottom:.4rem}
+
+.metier{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:2.5rem clamp(2rem,6vw,6rem);align-items:start}
+.metier figure{margin:0;position:sticky;top:5.5rem}
+.metier figure img{width:100%;max-height:74svh;object-fit:cover}
+.metier h2{margin-bottom:2rem}
+dl{margin:0;display:grid;gap:1.7rem}
+dt{font:400 1.7rem/1.2 Marcellus,serif}dd{margin:.35rem 0 0;max-width:36rem;color:var(--doux)}
+
+.chalet{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.8fr);gap:2.5rem clamp(2rem,6vw,6rem);align-items:center}
+.volet{position:relative;aspect-ratio:1100/1240;max-height:86svh;overflow:hidden;--p:50}
+.volet img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.volet .apres{clip-path:inset(0 calc(100% - var(--p)*1%) 0 0)}
+.volet input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize;touch-action:pan-y}
+.barre{position:absolute;top:0;bottom:0;left:calc(var(--p)*1%);width:14px;margin-left:-7px;background:linear-gradient(90deg,#7d3f22,#e9a27b 35%,#a85a34 80%,#74381d);pointer-events:none}
+.barre::after{content:"";position:absolute;top:50%;left:50%;width:46px;height:46px;margin:-23px;border-radius:50%;background:var(--cuivre);box-shadow:inset 0 0 0 5px #f0b18e,0 4px 14px rgb(20 30 30/.45)}
+.volet input:focus-visible~.barre{outline:4px solid #fff}
+.chalet p{margin-top:1.2rem;max-width:30rem}
+
+.galerie{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:clamp(.75rem,1.6vw,1.5rem);margin-top:2.5rem}
+.galerie figure{margin:0}.galerie img{width:100%;height:clamp(230px,34vw,520px);object-fit:cover}
+.galerie figure:nth-child(4n+1),.galerie figure:nth-child(4n+4){grid-column:span 7}
+.galerie figure:nth-child(4n+2),.galerie figure:nth-child(4n+3){grid-column:span 5}
+.galerie figcaption{margin-top:.6rem;color:var(--doux);font-size:1rem;line-height:1.4}
+
+.equipe{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1fr);gap:2.5rem clamp(2rem,6vw,6rem);align-items:center}
+.equipe img{width:100%;max-height:84svh;object-fit:cover}
+.equipe p{margin-top:1.2rem;max-width:34rem}
+
+/* Le tuyau se jette dans le pied de page */
+footer{position:relative;background:var(--sapin);color:#fff;padding:clamp(4rem,8vw,7rem) var(--marge) 2.5rem var(--mur-g)}
+footer::before{content:"";position:absolute;left:calc(var(--marge) - 5px);top:0;width:calc(var(--tuyau) + 10px);height:44px;border-radius:0 0 8px 8px;background:linear-gradient(90deg,#7d3f22,#e9a27b 30%,#d98a60 50%,#a85a34 78%,#74381d)}
+footer .tel{display:inline-block;margin:1.2rem 0 0;font:400 clamp(2.4rem,7.4vw,7rem)/1.05 Marcellus,serif;letter-spacing:-.02em;text-decoration-thickness:2px;white-space:nowrap}
+.infos{display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:2rem 4rem;margin-top:3rem}
+.infos h3{margin-bottom:.5rem;font-size:1.5rem}
+.bas{display:flex;flex-wrap:wrap;gap:.5rem 2rem;margin-top:3.5rem;font-size:1rem}
+footer :focus-visible{outline-color:#f0b18e}
+
+@media (max-width:900px){
+  .toit{height:34svh;min-height:220px}.gouttiere{height:26px}
+  .seuil,.metier,.chalet,.equipe,.infos{grid-template-columns:minmax(0,1fr)}
+  .metier figure{position:static}.metier figure img{max-height:90vw}
+  .galerie figure:nth-child(n){grid-column:1/-1}.galerie img{height:62vw}
+  .propos{min-height:8.5rem;margin:0}
+  /* les matières remontent sous le titre, pour voir le toit changer */
+  .seuil{display:flex;flex-direction:column;gap:1.3rem}.seuil>div{display:contents}
+  .seuil .suite{order:3;margin:0}.seuil .bouton{order:4;margin:0}.matieres{order:1}.propos{order:2}
+}
+@media (max-width:400px){.choix>*{min-width:38px;padding:0 .55rem}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before{transition:none!important}}
+/* place pour le bouton de retour au portfolio */
+@media (min-width:861px){.toit{height:clamp(230px,37svh,520px)}}
+</style>
+</head>
+<body>
+<a class="passer" href="#metier" data-en="Skip to content">Aller au contenu</a>
+<div class="outils">
+  <div class="choix" role="group" aria-label="Version du site" data-en-attr="aria-label|Site version"><a href="../index.html" title="Version 1">V1</a><a href="index.html" aria-current="page" title="Version 2">V2</a></div>
+  <div class="choix" role="group" aria-label="Langue" data-en-attr="aria-label|Language"><button data-langue="fr" lang="fr" title="Français">FR</button><button data-langue="en" lang="en" title="English">EN</button></div>
+</div>
+
+<header class="toit" id="haut">
+  <canvas id="toit" aria-hidden="true"></canvas>
+  <a class="logo" href="#haut" aria-label="Haut de page" data-en-attr="aria-label|Top of page"><img src="../img/logo.webp" data-en-attr="src|../img/logo-en.webp" width="560" height="390" alt=""></a>
+</header>
+<div class="gouttiere" aria-hidden="true"></div>
+
+<main class="facade">
+  <div class="descente" aria-hidden="true"></div>
+  <section class="seuil">
+    <div>
+      <h1 data-en="What will your roof be made of?">De quoi sera fait votre toit ?</h1>
+      <p class="suite" data-en="We shape the metal and lay the roof. Pick a material: the roof above changes with it.">Nous façonnons le métal et posons la couverture. Choisissez une matière : le toit change au-dessus.</p>
+      <a class="bouton" href="#contact" data-en="Call 01 99 00 12 34">Appeler le 01 99 00 12 34</a>
+    </div>
+    <div>
+      <div class="matieres" id="matieres" role="radiogroup" aria-label="Matière du toit" data-en-attr="aria-label|Roof material"></div>
+      <p class="propos" id="propos" aria-live="polite"></p>
+    </div>
+  </section>
+
+  <section class="metier" id="metier">
+    <figure><img src="../img/c-cuivre.webp" loading="lazy" alt="Descente en cuivre coudée le long d’une façade" data-en-attr="alt|Bent copper downpipe along a façade"></figure>
+    <div>
+      <h2 data-en="Folded, laid, maintained">Plié, posé, entretenu</h2>
+      <dl id="metiers"></dl>
+    </div>
+  </section>
+
+  <section class="chalet">
+    <div class="volet" id="volet">
+      <img src="../img/chalet-avant.webp" loading="lazy" alt="Le chalet pendant les travaux, charpente à nu" data-en-attr="alt|The chalet during the work, rafters exposed">
+      <img class="apres" src="../img/chalet-apres.webp" loading="lazy" alt="Le même chalet avec sa nouvelle toiture sombre" data-en-attr="alt|The same chalet with its new dark roof">
+      <input type="range" min="0" max="100" value="50" aria-label="Comparer avant et après" data-en-attr="aria-label|Compare before and after">
+      <span class="barre"></span>
+    </div>
+    <div>
+      <h2 data-en="Same chalet, new roof">Même chalet, nouveau toit</h2>
+      <p data-en="Slide the copper bar. On one side, the old roof stripped down to the rafters. On the other, the finished covering.">Faites glisser la barre de cuivre. D’un côté, l’ancien toit mis à nu jusqu’à la charpente. De l’autre, la couverture terminée.</p>
+      <p data-en="The site is protected before work starts and tidied every day.">Le chantier est protégé avant de commencer, et rangé chaque jour.</p>
+    </div>
+  </section>
+
+  <section>
+    <h2 data-en="Roofs they have worked on">Des toits passés entre leurs mains</h2>
+    <div class="galerie" id="galerie"></div>
+  </section>
+
+  <section class="equipe">
+    <img src="../img/g-cheminee.webp" width="900" height="1200" loading="lazy" alt="Une cheminée habillée de métal sur un toit en aluminium" data-en-attr="alt|A metal-clad chimney on an aluminium roof">
+    <div>
+      <h2 data-en="Two craftspeople, one roof">Deux artisans, un seul toit</h2>
+      <p data-en="They lay the roof and fold the metal: one team from the rafters to the gutter.">Ils posent la couverture et plient le métal : une seule équipe, de la charpente à la gouttière.</p>
+      <p data-en="They come to see your roof, write the quote and do the work. The quote is free, with no obligation, and details every item.">Ils viennent voir votre toit, écrivent le devis et font les travaux. Le devis est gratuit, sans engagement, et détaille chaque poste.</p>
+    </div>
+  </section>
+</main>
+
+<footer id="contact">
+  <h2 data-en="Tell them about your roof">Parlez-leur de votre toit</h2>
+  <a class="tel" href="#contact">01 99 00 12 34</a>
+  <div class="infos">
+    <div><h3 data-en="Where we work">Où nous intervenons</h3><p id="communes"></p></div>
+    <div><h3 data-en="Hours">Horaires</h3><p data-en="Monday to Friday, 7:00 to 18:00<br>Saturday, 9:00 to 18:00">Lundi à vendredi, 7 h à 18 h<br>Samedi, 9 h à 18 h</p></div>
+    <div><h3 data-en="Address">Adresse</h3><p><span data-en="1 Example Street<br>00000 Ville-Exemple">1 rue de l’Exemple<br>00000 Ville-Exemple</span><br><a href="#contact">contact@couvreur.example</a></p></div>
+  </div>
+  <div class="bas"><span data-en="Demo site: every name, contact and place is made up">Site de démonstration : noms, contacts et lieux sont inventés</span></div>
+</footer>
+
+<script src="../commun.js"></script>
+<script defer src="../../../demos/barre.js"></script>
+<script>
+const $ = s => document.querySelector(s);
+/* teintes = nuances des tuiles, forme = découpe du bas de chaque tuile */
+const MATIERES = [
+  { nom:['Cuivre','Copper'], teintes:['#c9764c','#d48559','#bd6a42','#dc9268','#b5623b'], forme:'pointe', texte:['Il arrive brillant, brunit, puis peut verdir avec les années. On le plie sur mesure pour les gouttières, les cheminées et les rives.','It arrives shiny, turns brown, and may go green over the years. We fold it to measure for gutters, chimneys and edges.'] },
+  { nom:['Zinc','Zinc'], teintes:['#93a0a6','#a1adb2','#87949a','#acb7bb','#8d9aa1'], forme:'pan', texte:['Un gris doux qui se patine tout seul. Il se plie facilement, ce qui en fait un classique des chéneaux et des habillages.','A soft grey that weathers by itself. It folds easily, which makes it a classic for gutters and trims.'] },
+  { nom:['Ardoise','Slate'], teintes:['#475460','#515f6b','#3e4a55','#5a6874','#434f5a'], forme:'droit', texte:['De la pierre fendue en feuilles, posée pièce par pièce. Elle habille aussi bien un chalet qu’un four à pizza.','Stone split into sheets and laid piece by piece. It suits a chalet as well as a pizza oven.'] },
+  { nom:['Tuile','Tile'], teintes:['#a9503a','#b55b43','#9c4732','#bf674d','#a34a36'], forme:'rond', texte:['En terre cuite ou en béton. Si une seule est cassée, on remplace celle-là, pas tout le toit.','In clay or concrete. If only one is broken, we replace that one, not the whole roof.'] },
+  { nom:['Aluminium','Aluminium'], teintes:['#2f4a48','#375552','#294240','#3f5f5c','#2c4644'], forme:'pli', texte:['Léger, il ne rouille pas. Il existe en tuiles, en écailles ou en grands bacs.','Light, and it does not rust. It comes as tiles, shingles or long sheets.'] }
+];
+const METIERS = [
+  [['Couverture','Roofing'],['Tuile, ardoise, tôle, aluminium ou fibrociment, en neuf comme en remplacement.','Tile, slate, metal, aluminium or fibre cement, new or replacement.']],
+  [['Ferblanterie','Metalwork'],['Gouttières, descentes, couvertines, habillages de cheminée et appuis de fenêtre, façonnés sur mesure.','Gutters, downpipes, copings, chimney trims and window sills, made to measure.']],
+  [['Rénovation','Renovation'],['Un diagnostic honnête d’abord, puis une reprise partielle ou complète.','An honest diagnosis first, then partial or full renovation.']],
+  [['Réparation','Repairs'],['Tuile cassée, fuite, dégâts de grêle, de neige ou de tempête, avec un rapport pour l’assurance.','Broken tile, leak, hail, snow or storm damage, with a report for your insurer.']],
+  [['Isolation','Insulation'],['Entre les chevrons ou par-dessus, avec une orientation vers les subventions.','Between or over the rafters, with guidance on subsidies.']],
+  [['Entretien','Maintenance'],['Nettoyage, démoussage, curage des chéneaux et contrôle après tempête.','Cleaning, moss removal, gutter clearing and post-storm checks.']]
+];
+
+/* Le toit : chaque tuile garde sa matière et se retourne à son tour */
+const toile = $('#toit'), cx = toile.getContext('2d');
+let LT, H, W, R, cols, rangs, tuiles = [], matiere = 0, debut = 0, boucle = 0;
+const DUREE = 380, hasard = n => { const x = Math.sin(n * 127.1) * 43758.5; return x - Math.floor(x); };
+function forme(f, x, y, w, h) {
+  cx.beginPath(); cx.moveTo(x, y);
+  if (f === 'pointe') { cx.lineTo(x, y + h * .62); cx.lineTo(x + w / 2, y + h); cx.lineTo(x + w, y + h * .62); }
+  else if (f === 'rond') { cx.lineTo(x, y + h * .6); cx.bezierCurveTo(x, y + h * 1.13, x + w, y + h * 1.13, x + w, y + h * .6); }
+  else if (f === 'pan') { cx.lineTo(x, y + h * .76); cx.lineTo(x + w * .26, y + h); cx.lineTo(x + w * .74, y + h); cx.lineTo(x + w, y + h * .76); }
+  else { cx.lineTo(x, y + h); cx.lineTo(x + w, y + h); }
+  cx.lineTo(x + w, y); cx.closePath();
+}
+function tuile(t, m, k) {           // k : 1 = à plat, 0 = sur la tranche
+  const { teintes, forme: f } = MATIERES[m], h = R * 1.62 * k, x = t.x + 1, w = W - 2;
+  if (h < 1) return;
+  forme(f, x + 1, t.y + 5 * k, w, h); cx.fillStyle = 'rgba(12,18,20,.38)'; cx.fill();
+  forme(f, x, t.y, w, h); cx.fillStyle = teintes[t.n]; cx.fill();
+  const g = cx.createLinearGradient(0, t.y, 0, t.y + h);
+  g.addColorStop(.3, 'rgba(10,15,18,.3)'); g.addColorStop(.62, 'rgba(255,255,255,0)'); g.addColorStop(1, 'rgba(255,255,255,.2)');
+  cx.fillStyle = g; cx.fill();
+  if (f === 'pli') { cx.fillStyle = 'rgba(255,255,255,.13)'; cx.fillRect(x + w * .3, t.y, 3, h); cx.fillRect(x + w * .7, t.y, 3, h); }
+}
+function dessiner(maintenant) {
+  let reste = false;
+  cx.clearRect(0, 0, LT, H);
+  for (const t of tuiles) {
+    const p = t.vers === t.de ? 1 : Math.min(1, Math.max(0, (maintenant - debut - t.delai) / DUREE));
+    if (p < 1) reste = true; else t.de = t.vers;
+    t.p = p;
+    p < .5 ? tuile(t, t.de, 1 - p * 2) : tuile(t, t.vers, p === 1 ? 1 : 1 - (2 - p * 2) ** 2);
+  }
+  boucle = reste ? requestAnimationFrame(dessiner) : 0;
+}
+function construire() {
+  LT = toile.clientWidth; H = toile.clientHeight; const d = Math.min(devicePixelRatio || 1, 2);
+  toile.width = LT * d; toile.height = H * d; cx.setTransform(d, 0, 0, d, 0, 0);
+  W = Math.max(50, Math.min(84, LT / 16)); R = W * .72; cols = Math.ceil(LT / W) + 1; rangs = Math.ceil(H / R) + 1;
+  tuiles = [];
+  for (let r = rangs - 1; r >= -1; r--) for (let c = 0; c < cols; c++)
+    tuiles.push({ x: c * W - (r & 1 ? W / 2 : 0), y: H - (rangs - r) * R + R * .5, n: Math.floor(hasard(r * 57 + c + 9) * 5), de: matiere, vers: matiere, delai: 0, p: 1 });
+  cancelAnimationFrame(boucle); dessiner(performance.now());
+}
+const boutons = MATIERES.map((m, i) => {
+  const b = document.createElement('button'); b.setAttribute('role', 'radio'); b.style.setProperty('--c', m.teintes[1]);
+  b.onclick = () => choisir(i); $('#matieres').append(b); return b;
+});
+function parler() { const m = MATIERES[matiere]; $('#propos').innerHTML = `<b>${t(m.nom)}</b>${t(m.texte)}`; }
+function choisir(i) {
+  const change = i !== matiere; matiere = i;
+  boutons.forEach((b, k) => { b.setAttribute('aria-checked', k === i); b.tabIndex = k === i ? 0 : -1; });
+  parler(); if (!change) return;
+  // la vague part de la gouttière, à l'aplomb du bouton choisi
+  const r = boutons[i].getBoundingClientRect(), ox = r.left + r.width / 2;
+  for (const t of tuiles) { if (t.p >= .5) t.de = t.vers; t.vers = i; t.delai = calme.matches ? -DUREE : Math.hypot(t.x - ox, (H - t.y) * 1.3) * .62; }
+  debut = performance.now(); cancelAnimationFrame(boucle); dessiner(debut);
+}
+$('#matieres').onkeydown = e => {
+  const n = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key]; if (!n) return;
+  e.preventDefault(); const i = (matiere + n + MATIERES.length) % MATIERES.length; choisir(i); boutons[i].focus();
+};
+surLangue.push(() => {
+  boutons.forEach((b, i) => b.textContent = t(MATIERES[i].nom)); parler();
+  $('#metiers').innerHTML = METIERS.map(([a, b]) => `<div><dt>${t(a)}</dt><dd>${t(b)}</dd></div>`).join('');
+  $('#galerie').innerHTML = CHANTIERS.map(([f, l]) => `<figure><img src="../img/${f}.webp" loading="lazy" alt="${t(l)}"><figcaption>${t(l)}</figcaption></figure>`).join('');
+});
+$('#communes').textContent = COMMUNES.join(', ') + '.';
+comparer($('#volet')); demarrer(); choisir(0); construire();
+new ResizeObserver(() => { if (toile.clientWidth !== LT || toile.clientHeight !== H) construire(); }).observe(toile);
+</script>
+</body>
+</html>

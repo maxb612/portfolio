@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Portfolio</title>
-<meta name="description" content="Six apps by Maxime to try in your browser, all with made-up data: budget, life journal, live dashboard and rugby.">
+<meta name="description" content="Apps and websites by Maxime to try in your browser, all with made-up data: budget, life journal, live dashboard, rugby and small businesses.">
 <meta name="theme-color" media="(prefers-color-scheme: light)" content="#e3d9f8">
 <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#26102c">
 <link rel="icon" href="icone.svg">
@@ -18,8 +18,8 @@
   <button type="button" class="plain" id="lang"></button>
   <header>
     <h1 aria-label="Portfolio"></h1>
-    <p data-fr="Je suis Maxime, et voici les applis que j’ai faites. Je trouve les idées, je décide comment elles doivent marcher, et je les construis avec l’IA (Claude Code).">I’m Maxime, and these are the apps I’ve made. I come up with the ideas, decide how they should work, and build them with AI (Claude Code).</p>
-    <p data-fr="Ouvre un dossier pour essayer l’appli&nbsp;: elle marche vraiment, seules les données sont fausses.">Open a folder to try one: the app really works, only the data is fake.</p>
+    <p data-fr="Je suis Maxime, et voici les applis et les sites que j’ai faits. Je trouve les idées, je décide comment tout doit marcher, et je construis le tout avec l’IA (Claude Code).">I’m Maxime, and these are the apps and websites I’ve made. I come up with the ideas, decide how they should work, and build them with AI (Claude Code).</p>
+    <p data-fr="Ouvre un dossier pour essayer&nbsp;: tout marche vraiment, seules les données sont fausses.">Open a folder to try one: everything really works, only the data is fake.</p>
     <nav aria-label="Maxime">
       <a class="plain" href="cv/Maxime_Charousset_CV.pdf" data-fr="Mon CV (PDF, en anglais)">My CV (PDF)</a>
       <a class="plain" href="https://www.linkedin.com/in/maxime-charousset-747397153">LinkedIn</a>
@@ -57,11 +57,17 @@
         <img class="sheet" src="images/third-half.jpg" width="1280" height="800" alt="">
         <span class="face"><span class="name">Third-Half</span><span class="desc" data-fr="L’actualité du rugby réunie par sujet et résumée avec ses sources.">Rugby news grouped by story and summed up with its sources.</span><span class="fake" data-fr="Faux articles">Fake articles</span></span>
       </a></div></li>
+      <li class="app wide long" data-id="sites" data-c="anis"><div class="tilt"><a class="open" href="sites/index.html">
+        <span class="back"><span data-fr="Sites web">Websites</span></span>
+        <img class="sheet" src="images/couvreur-en.jpg" data-shot="couvreur" width="1280" height="800" alt="">
+        <img class="sheet" src="images/apiculteur-en.jpg" data-shot="apiculteur" width="1280" height="800" alt="">
+        <span class="face"><span class="name" data-fr="Sites pour des artisans">Sites for small businesses</span><span class="desc" data-fr="Un couvreur zingueur et un apiculteur, avec deux versions de chaque site.">A roofer and a beekeeper, with two versions of each site.</span><span class="fake" data-fr="Fausses entreprises">Fake businesses</span></span>
+      </a></div></li>
     </ul>
   </main>
   <footer>
     <div>
-      <p data-fr="Tout est inventé dans ces démos&nbsp;: les montants, le journal, les tâches, les clubs, les joueurs et les articles.">Everything in these demos is made up: the amounts, the journal, the tasks, the clubs, the players and the articles.</p>
+      <p data-fr="Tout est inventé dans ces démos&nbsp;: les montants, le journal, les tâches, les clubs, les joueurs, les articles et les entreprises.">Everything in these demos is made up: the amounts, the journal, the tasks, the clubs, the players, the articles and the businesses.</p>
       <p><span data-fr="RuckLab, XV Vision et Third-Half forment une seule appli,">RuckLab, XV Vision and Third-Half are parts of one app,</span> <a href="demos/ovalyse/index.html">Ovalyse</a>.</p>
     </div>
     <a class="plain" href="https://github.com/maxb612/portfolio" data-fr="Code sur GitHub">Code on GitHub</a>
@@ -69,35 +75,6 @@
   </footer>
 </div>
 <script src="motion.js"></script>
-<script>
-  document.querySelector('h1').append(...[...'Portfolio'].map(c => Object.assign(document.createElement('span'), {textContent: c, ariaHidden: 'true'})));
-
-  // L'anglais est dans la page, le français dans data-fr. Le choix est repris par les démos (demos/barre.js).
-  const texts = [...document.querySelectorAll('[data-fr]')].map(node => ({node, en: node.textContent, fr: node.dataset.fr}));
-  const langButton = document.getElementById('lang'), motionButton = document.getElementById('motion');
-  let lang = 'en';
-  try { if (localStorage.getItem('portfolio-lang') === 'fr') lang = 'fr'; } catch {}
-  function motionLabel() {
-    motionButton.textContent = lang === 'fr' ? (Motion.on ? 'Couper les animations' : 'Activer les animations') : (Motion.on ? 'Turn off animations' : 'Turn on animations');
-  }
-  function translate() {
-    document.documentElement.lang = lang;
-    for (const t of texts) t.node.textContent = t[lang];
-    for (const img of document.querySelectorAll('[data-shot]')) img.src = `images/${img.dataset.shot}-${lang}.jpg`;
-    langButton.textContent = lang === 'fr' ? 'English' : 'Français';
-    langButton.lang = lang === 'fr' ? 'en' : 'fr';
-    motionLabel();
-  }
-  langButton.onclick = () => {
-    lang = lang === 'fr' ? 'en' : 'fr';
-    try { localStorage.setItem('portfolio-lang', lang); } catch {}
-    translate();
-    Motion.start();
-  };
-  motionButton.onclick = () => { Motion.set(!Motion.on); motionLabel(); };
-  translate();
-  Motion.start();
-  Motion.after(new Map(), true);
-</script>
+<script src="page.js"></script>
 </body>
 </html>

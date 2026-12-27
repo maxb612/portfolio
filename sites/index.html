@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Websites</title>
+<meta name="description" content="Websites by Maxime for a roofer and a beekeeper. Businesses, contacts and places are all made up.">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#e3d9f8">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#26102c">
+<link rel="icon" href="../icone.svg">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<canvas id="field" aria-hidden="true"></canvas>
+<div class="wrap">
+  <button type="button" class="plain" id="lang"></button>
+  <a class="plain home" href="../index.html" data-fr="Retour au portfolio">Back to portfolio</a>
+  <header>
+    <h1 aria-label="Websites" data-fr-title="Sites web"></h1>
+    <p data-fr="Deux sites vitrines pour des artisans, chacun en deux versions&nbsp;: passe de V1 à V2 en haut à droite de chaque site.">Two showcase sites for small businesses, each in two versions: switch between V1 and V2 at the top right of each site.</p>
+    <p data-fr="Toutes les données sont fausses&nbsp;: noms, logos, adresses, téléphones, e-mails, lieux et marchés.">All the data is fake: names, logos, addresses, phone numbers, emails, places and markets.</p>
+  </header>
+  <main>
+    <ul class="grid">
+      <li class="app long" data-id="couvreur-zingueur" data-c="ciel"><div class="tilt"><a class="open" href="couvreur-zingueur/index.html">
+        <span class="back"><span data-fr="Bâtiment">Trades</span></span>
+        <img class="sheet" src="../images/couvreur-en.jpg" data-shot="couvreur" width="1280" height="800" alt="">
+        <span class="face"><span class="name" data-fr="Artisans couvreurs zingueurs">Roofers and zinc workers</span><span class="desc" data-fr="Un toit à couvrir en glissant, ses couches à soulever, ou sa matière à changer.">Slide to cover a roof, lift its layers one by one, or change its material.</span><span class="fake" data-fr="Fausse entreprise">Fake business</span></span>
+      </a></div></li>
+      <li class="app long" data-id="apiculteur-miel" data-c="jonquille"><div class="tilt"><a class="open" href="apiculteur-miel/index.html">
+        <span class="back"><span data-fr="Alimentation">Food</span></span>
+        <img class="sheet" src="../images/apiculteur-en.jpg" data-shot="apiculteur" width="1280" height="800" alt="">
+        <span class="face"><span class="name" data-fr="Apiculteur, miel">Beekeeper, honey</span><span class="desc" data-fr="Sept miels à suivre au fil des saisons, ou à choisir du plus doux au plus corsé.">Seven honeys to follow through the seasons, or pick from mildest to boldest.</span><span class="fake" data-fr="Fausse entreprise">Fake business</span></span>
+      </a></div></li>
+    </ul>
+  </main>
+  <footer>
+    <div><p data-fr="Ces entreprises n’existent pas. Les boutons d’appel et d’e-mail ne contactent personne.">These businesses do not exist. The call and email buttons do not contact anyone.</p></div>
+    <button type="button" class="plain" id="motion"></button>
+  </footer>
+</div>
+<script src="../motion.js"></script>
+<script src="../page.js"></script>
+</body>
+</html>

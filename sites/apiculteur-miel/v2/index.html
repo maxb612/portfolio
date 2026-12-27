@@ -1,0 +1,260 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title data-en="Beekeeper, honeys, version 2 (demo)">Apiculteur, vente de miel, version 2 (démo)</title>
+<meta name="description" content="Site de démonstration d’un apiculteur. Toutes les données sont fausses.">
+<meta name="robots" content="noindex"><!-- copie de démonstration, toutes les données sont fausses -->
+<link rel="icon" href="../img/logo-noir.webp">
+<link rel="preload" href="../fonts/caprasimo.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:Capra;src:url(../fonts/caprasimo.woff2);font-display:swap}
+@font-face{font-family:Figtree;src:url(../fonts/figtree.woff2);font-weight:400 800;font-display:swap}
+:root{--miel:#6a55a8;--sur:#fff;--noir:#1b1206;--craie:#fff8ea;--or:#f6c62d;
+  --appui:100ms;--vite:200ms;--pose:340ms;--sortie:cubic-bezier(.16,1,.3,1);--rebond:cubic-bezier(.3,1.6,.5,1);--marge:clamp(1.25rem,5vw,5rem)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:#fff;color:var(--noir);font:400 1.15rem/1.55 Figtree,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+::selection{background:var(--noir);color:var(--or)}
+h1,h2,h3{font-family:Capra,Georgia,serif;font-weight:400;line-height:1;margin:0;text-wrap:balance;letter-spacing:-.015em}
+h2{font-size:clamp(2.5rem,5.4vw,5rem)}
+p{margin:0;text-wrap:pretty}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit;text-underline-offset:.2em}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid currentColor;outline-offset:4px;border-radius:8px}
+.passer{position:absolute;left:-999px}.passer:focus{left:1rem;top:1rem;z-index:20;background:#fff;color:var(--noir);padding:.6rem 1rem}
+
+.outils{position:fixed;z-index:10;top:1.25rem;right:var(--marge);display:flex;gap:.5rem}
+.choix{display:flex;padding:4px;border-radius:99px;background:#fff;color:var(--noir);box-shadow:0 6px 20px rgb(27 18 6/.22);font-size:.95rem;font-weight:700}
+.choix>*{display:grid;place-items:center;min-width:44px;height:40px;padding:0 .8rem;border:0;border-radius:99px;background:none;text-decoration:none;transition:transform var(--vite) var(--rebond),background-color var(--vite)}
+.choix>*:active{transform:scale(.94);transition-duration:var(--appui)}
+.choix [aria-pressed=true],.choix [aria-current]{background:var(--noir);color:#fff}
+
+/* Le comptoir : la page prend la couleur du miel choisi */
+.comptoir{position:relative;min-height:max(100svh,680px);overflow:hidden;background:var(--miel);color:var(--sur);transition:color 260ms 240ms;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);grid-template-rows:auto 1fr auto;padding:0 var(--marge)}
+#coulee{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.comptoir>*:not(#coulee){position:relative}
+.entete{grid-column:1/-1;display:flex;align-items:center;gap:2.25rem;padding-top:1rem}
+.rond{display:grid;place-items:center;width:104px;height:104px;border-radius:50%;background:#000}
+.rond img{width:76px}
+.entete nav{display:flex;gap:1.75rem;font-weight:700}
+.entete nav a{text-decoration:none;padding:.5rem 0}.entete nav a:hover{text-decoration:underline}
+.mots{align-self:center;padding:1rem 0}
+.mots h1{font:600 clamp(1.15rem,1.7vw,1.45rem)/1.4 Figtree,sans-serif;letter-spacing:0}
+.nom{font:400 clamp(3.6rem,8.1vw,9rem)/.88 Capra,serif;letter-spacing:-.03em;margin:1.1rem 0 1.4rem}
+.gout{font-size:clamp(1.25rem,1.8vw,1.6rem);line-height:1.4;max-width:31rem;font-weight:500}
+.faits{display:flex;flex-wrap:wrap;gap:.6rem 2.5rem;margin:1.6rem 0 0}
+.faits div{max-width:15rem}.faits dt{font-weight:500}.faits dd{margin:0;font-weight:800}
+.scene{grid-column:2;grid-row:2/4;align-self:end;justify-self:center;height:min(84svh,900px);aspect-ratio:.602;margin-bottom:-5svh}
+.scene img{position:absolute;inset:auto 0 0;margin:auto;max-height:100%;width:100%;object-fit:contain;filter:drop-shadow(0 30px 30px rgb(0 0 0/.3))}
+.echelle{align-self:end;padding:0 0 2.2rem}
+.rangee{display:flex;align-items:center;gap:clamp(.3rem,.9vw,.9rem);margin:0 0 0 -4px}
+.rangee button{flex:0 1 74px;aspect-ratio:1;padding:4px;border:3px solid transparent;border-radius:50%;background:none;transition:transform var(--vite) var(--rebond),border-color var(--vite)}
+.rangee img{width:100%;border-radius:50%}
+.rangee button[aria-checked=true]{border-color:currentColor;transform:scale(1.14)}
+.rangee button:active{transform:scale(.94);transition-duration:var(--appui)}
+@media (hover:hover){.rangee button:not([aria-checked=true]):hover{transform:scale(1.08)}}
+.bornes{display:flex;justify-content:space-between;max-width:calc(7*74px + 6*.9rem);margin-top:.7rem;font-weight:700}
+
+/* Une envie, un miel */
+.envies{padding-top:clamp(4.5rem,9vw,8rem)}
+.envies h2{padding:0 var(--marge) clamp(2rem,4vw,3.5rem);max-width:60rem}
+.envie{position:relative;display:grid;grid-template-columns:1fr auto;align-items:center;gap:1rem 2rem;width:100%;min-height:clamp(120px,13vw,190px);padding:1.2rem clamp(9rem,24vw,24rem) 1.2rem var(--marge);border:0;background:var(--c);color:var(--e);text-align:left;overflow:hidden}
+.envie b{font:400 clamp(1.9rem,4.6vw,4.2rem)/1 Capra,serif;letter-spacing:-.02em}
+.envie span{font-weight:700;font-size:clamp(1.05rem,1.5vw,1.35rem)}
+.envie img{position:absolute;right:clamp(1rem,7vw,7rem);top:14%;width:clamp(110px,14vw,205px);transition:transform var(--pose) var(--rebond)}
+.envie:active img{transform:translateY(4%);transition-duration:var(--appui)}
+.envie:focus-visible{outline-offset:-8px}
+@media (hover:hover){.envie:hover img{transform:translateY(-7%) rotate(-3deg)}}
+
+/* L’apiculteur, en médaillon comme sur ses étiquettes */
+.apiculteur{display:grid;grid-template-columns:1fr 1.05fr;gap:clamp(2.5rem,7vw,7rem);align-items:center;padding:clamp(5rem,11vw,10rem) var(--marge)}
+.medaillon{aspect-ratio:1;border-radius:50%;border:clamp(14px,1.8vw,26px) solid var(--miel);overflow:hidden;background:#000;transition:border-color var(--pose)}
+.medaillon img{width:100%;height:100%;object-fit:cover}
+.apiculteur p{margin-top:1.4rem;max-width:35rem}
+.apiculteur .gros{font-size:clamp(1.35rem,2vw,1.7rem);line-height:1.4;font-weight:500}
+
+/* L'étal */
+.etal{display:grid;grid-template-columns:.8fr 1.2fr;background:#1d120a;color:var(--craie)}
+.etal>img{width:100%;height:100%;object-fit:cover;max-height:1250px}
+.ardoise{padding:clamp(4rem,8vw,7.5rem) var(--marge) clamp(4rem,8vw,7rem) clamp(1.5rem,6vw,6rem)}
+.provisoire{display:inline-block;margin-top:1.4rem;padding:.35rem .95rem;border-radius:99px;background:var(--or);color:var(--noir);font-size:1rem;font-weight:700}
+.ardoise ul{list-style:none;margin:2.5rem 0 0;padding:0}
+#semaine li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:.1rem 1.5rem;padding:.95rem 0}
+#semaine b{font:400 clamp(1.45rem,2.5vw,2.2rem)/1.15 Capra,serif}
+#semaine .quand{font-weight:700;text-align:right}
+#semaine small{font-size:1.05rem;color:#dcc9ae}#semaine .h{text-align:right;color:#dcc9ae}
+#semaine .suivant b,#semaine .suivant .quand{color:var(--or)}
+.ardoise h3{font-size:1.8rem;margin-top:3rem}
+#boutiques{display:grid;grid-template-columns:1fr 1fr;gap:1.1rem 2rem;margin-top:1.2rem}
+#boutiques b{display:block}#boutiques span{color:#dcc9ae}
+
+.pied{background:var(--miel);color:var(--sur);transition:background-color var(--pose),color var(--pose);padding:clamp(4rem,8vw,7rem) var(--marge) 2.5rem}
+.pied .haut{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:2.5rem}
+.courriel{display:inline-block;margin-top:1.5rem;font-weight:700;font-size:clamp(1.2rem,2.6vw,2rem);overflow-wrap:anywhere}
+.pied .rond{width:210px;height:210px}.pied .rond img{width:152px}
+.pied .bas{display:flex;flex-wrap:wrap;gap:.5rem 2.5rem;margin-top:3.5rem;font-weight:500;font-size:1.05rem}
+
+@media (max-width:860px){
+  .entete nav{display:none}.rond{width:84px;height:84px}.rond img{width:61px}
+  .comptoir{grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto 1fr auto;min-height:100svh}
+  .scene{grid-column:1;grid-row:2;height:min(35svh,340px);margin:.5rem 0 0;align-self:start}
+  .mots{align-self:start}.nom{font-size:clamp(3.2rem,15.5vw,6rem);margin:.6rem 0 .8rem}.mots h1{font-size:1.08rem}
+  .gout{font-size:1.15rem}.faits{margin-top:1rem;gap:.5rem 1.6rem;font-size:1.02rem}
+  .rangee{justify-content:space-between}.echelle{padding-bottom:1.4rem}.bornes{max-width:none}
+  .envie{grid-template-columns:1fr;align-content:center;gap:.5rem;padding-right:9rem;min-height:140px}
+  .apiculteur,.etal{grid-template-columns:minmax(0,1fr)}
+  .etal>img{height:68vw;object-position:50% 72%}.ardoise{padding-left:var(--marge)}
+  #boutiques{grid-template-columns:1fr}
+}
+@media (max-width:400px){.choix>*{min-width:38px;padding:0 .55rem}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+/* place pour le bouton de retour au portfolio */
+.echelle{padding-bottom:5.75rem}
+</style>
+</head>
+<body>
+<a class="passer" href="#envies" data-en="Skip to content">Aller au contenu</a>
+<div class="outils">
+  <div class="choix" role="group" aria-label="Version du site" data-en-attr="aria-label|Site version"><a href="../" title="Version 1">V1</a><a href="./" aria-current="page" title="Version 2">V2</a></div>
+  <div class="choix" role="group" aria-label="Langue" data-en-attr="aria-label|Language"><button data-langue="fr" lang="fr" title="Français">FR</button><button data-langue="en" lang="en" title="English">EN</button></div>
+</div>
+
+<main>
+  <section class="comptoir" id="miels">
+    <svg id="coulee" preserveAspectRatio="none" aria-hidden="true"><path/></svg>
+    <header class="entete">
+      <a class="rond" href="#miels" aria-label="Haut de page" data-en-attr="aria-label|Top of page"><img src="../img/logo-blanc.webp" data-en-attr="src|../img/logo-blanc-en.webp" width="500" height="340" alt=""></a>
+      <nav aria-label="Navigation principale" data-en-attr="aria-label|Main navigation">
+        <a href="#envies" data-en="Which honey?">Quel miel ?</a><a href="#apiculteur" data-en="The beekeeper">L’apiculteur</a><a href="#lieux" data-en="Markets">Les marchés</a>
+      </nav>
+    </header>
+    <div class="mots">
+      <h1 data-en="Seven organic honeys, straight from the beekeeper">Sept miels bio, en direct de l’apiculteur</h1>
+      <div id="fiche" aria-live="polite"></div>
+    </div>
+    <div class="scene" id="scene"></div>
+    <div class="echelle">
+      <div class="rangee" role="radiogroup" aria-label="Choisir un miel, du plus doux au plus corsé" data-en-attr="aria-label|Choose a honey, from mildest to boldest"></div>
+      <div class="bornes" aria-hidden="true"><span data-en="Mild">Doux</span><span data-en="Bold">Corsé</span></div>
+    </div>
+  </section>
+
+  <section class="envies" id="envies">
+    <h2 data-en="What are you having it with?">Vous le mangez avec quoi ?</h2>
+    <div id="liste"></div>
+  </section>
+
+  <section class="apiculteur" id="apiculteur">
+    <div class="medaillon"><img src="../img/cadres.webp" width="900" height="890" loading="lazy" alt="Des mains d’apiculteur au-dessus des cadres d’une ruche ouverte" data-en-attr="alt|A beekeeper’s hands above the frames of an open hive"></div>
+    <div>
+      <h2 data-en="From five hives to a hundred">De cinq ruches à cent</h2>
+      <p class="gros" data-en="He started with a few hives at the bottom of a garden, and made it his trade.">Il a commencé avec quelques ruches au fond d’un jardin, et en a fait son métier.</p>
+      <p data-en="He moves his hives three times a year to follow the blossom, never more than 100 km away. The honey is harvested by hand and jarred just as it leaves the hive. It has been certified organic since 2010.">Il déplace ses ruches trois fois par an pour suivre les floraisons, jamais à plus de 100 km. Le miel est récolté à la main et mis en pot tel qu’il sort de la ruche. Il est certifié bio depuis 2010.</p>
+    </div>
+  </section>
+
+  <section class="etal" id="lieux">
+    <img src="../img/stand.webp" width="1100" height="1956" loading="lazy" alt="Un étal de pots de miel éclairé par une guirlande" data-en-attr="alt|A stall of honey jars lit by string lights">
+    <div class="ardoise">
+      <h2 data-en="Come and dip a spoon">Venez y mettre la cuillère</h2>
+      <p class="provisoire" data-en="Made-up markets and shops">Marchés et boutiques inventés</p>
+      <ul id="semaine"></ul>
+      <h3 data-en="In shops">En boutique</h3>
+      <ul id="boutiques"></ul>
+    </div>
+  </section>
+</main>
+
+<footer class="pied">
+  <div class="haut"><div><h2 data-en="Write to the beekeeper">Écrivez à l’apiculteur</h2><a class="courriel" href="#lieux">contact@miel.example</a></div>
+  <div class="rond"><img src="../img/logo-blanc.webp" data-en-attr="src|../img/logo-blanc-en.webp" width="500" height="340" alt=""></div></div>
+  <div class="bas"><span>00000 Ville-Exemple</span><span data-en="Demo site: every name, contact and place is made up">Site de démonstration : noms, contacts et lieux sont inventés</span></div>
+</footer>
+
+<script src="../commun.js"></script>
+<script defer src="../../../demos/barre.js"></script>
+<script>
+const $ = s => document.querySelector(s);
+const ordre = ['cremeux', 'acacia', 'fleurs', 'lavande', 'montagne', 'sapin', 'chataignier'].map(id => MIELS.find(m => m.id === id));
+const ENVIES = [
+  ['cremeux', ['Une tartine', 'Toast']], ['acacia', ['Un thé', 'Tea']], ['lavande', ['Un fromage de chèvre', 'Goat’s cheese']],
+  ['chataignier', ['Un pain d’épices', 'Gingerbread']], ['sapin', ['Des crêpes', 'Crêpes']]];
+const racine = document.documentElement, rangee = $('.rangee'), trace = $('#coulee path');
+let choisi = 3, image, coulee = 0;
+
+ordre.forEach((m, i) => {
+  const b = document.createElement('button');
+  b.setAttribute('role', 'radio');
+  b.innerHTML = `<img src="../img/etiq-${m.id}.webp" width="200" height="200" alt="">`;
+  b.onclick = () => choisir(i);
+  rangee.append(b);
+  new Image().src = `../img/miel-${m.id}.webp`;            // prêt avant le premier clic
+});
+const boutons = [...rangee.children];
+rangee.onkeydown = e => {
+  const n = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key];
+  if (n) { e.preventDefault(); choisir((choisi + n + 7) % 7); boutons[choisi].focus(); }
+};
+
+/* Le miel coule du haut de l'écran, chaque goutte à sa vitesse */
+function verser(couleur) {
+  cancelAnimationFrame(coulee);
+  const zone = $('.comptoir'), W = zone.clientWidth, H = zone.clientHeight, n = Math.max(3, Math.round(W / 210));
+  $('#coulee').setAttribute('viewBox', `0 0 ${W} ${H}`);
+  const pts = Array.from({ length: 2 * n + 1 }, (_, i) => ({ x: W * i / (2 * n), retard: i % 2 ? Math.random() * .16 : .24 + Math.random() * .14 }));
+  trace.setAttribute('fill', couleur);
+  const debut = performance.now(), duree = 950;
+  (function image(t) {
+    const p = Math.min(1, Math.max(0, t - debut) / duree);
+    const y = pts.map(q => { const k = Math.min(1, Math.max(0, (p - q.retard) / (1 - q.retard))); return (k * k * (3 - 2 * k)) * (H + 20); });
+    let d = `M0 0V${y[0]}`;
+    for (let i = 1; i < pts.length; i++) { const m = (pts[i - 1].x + pts[i].x) / 2; d += `C${m} ${y[i - 1]} ${m} ${y[i]} ${pts[i].x} ${y[i]}`; }
+    trace.setAttribute('d', d + 'V0Z');
+    if (p < 1) coulee = requestAnimationFrame(image);
+    else { zone.style.backgroundColor = couleur; trace.setAttribute('d', ''); }
+  })(debut);
+}
+function fiche() {
+  const m = ordre[choisi];
+  $('#fiche').innerHTML = `<h2 class="nom">${t(m.nom)}</h2><p class="gout">${t(m.gout)}</p>
+    <dl class="faits"><div><dt>${L ? 'Harvest' : 'Récolte'}</dt><dd>${t(m.saison)}</dd></div><div><dt>${L ? 'Place' : 'Lieu'}</dt><dd>${t(m.lieu)}</dd></div><div><dt>Texture</dt><dd>${t(m.texture)}</dd></div></dl>`;
+}
+function choisir(i, premier) {
+  if (i === choisi && !premier) return;
+  const sens = i > choisi ? 1 : -1, m = ordre[i], zone = $('.comptoir'), anime = !premier && !calme.matches;
+  choisi = i;
+  boutons.forEach((b, k) => { b.setAttribute('aria-checked', k === i); b.tabIndex = k === i ? 0 : -1; });
+  if (anime) { zone.style.backgroundColor ||= getComputedStyle(zone).backgroundColor; verser(m.couleur); }
+  else { cancelAnimationFrame(coulee); trace.setAttribute('d', ''); zone.style.backgroundColor = m.couleur; }
+  racine.style.setProperty('--miel', m.couleur); racine.style.setProperty('--sur', m.encre);
+  fiche();
+  const ancienne = image; image = new Image(); image.src = `../img/miel-${m.id}.webp`; image.alt = '';
+  $('#scene').append(image);
+  if (!anime) return ancienne?.remove();
+  image.animate([{ transform: `translateX(${70 * sens}%) rotate(${9 * sens}deg)`, opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: 560, easing: 'cubic-bezier(.16,1,.3,1)' });
+  ancienne.animate([{ transform: 'none', opacity: 1 }, { transform: `translateX(${-60 * sens}%) rotate(${-7 * sens}deg)`, opacity: 0 }], { duration: 240, easing: 'ease-in' }).finished.finally(() => ancienne.remove());
+  $('#fiche').animate([{ transform: `translateX(${36 * sens}px)`, opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: 340, easing: 'cubic-bezier(.16,1,.3,1)' });
+}
+surLangue.push(() => {
+  boutons.forEach((b, i) => { b.setAttribute('aria-label', t(ordre[i].titre)); b.title = t(ordre[i].titre); });
+  fiche();
+  $('#liste').innerHTML = ENVIES.map(([id, texte]) => { const m = MIELS.find(x => x.id === id);
+    return `<button class="envie" data-id="${id}" style="--c:${m.couleur};--e:${m.encre}"><b>${t(texte)}</b><span>${t(m.titre)}</span><img src="../img/miel-${id}.webp" loading="lazy" alt=""></button>`; }).join('');
+  const auj = new Date().getDay(), dans = l => (l.jour - auj + 7) % 7;
+  $('#semaine').innerHTML = LIEUX.filter(l => l.type === 'marche').sort((a, b) => dans(a) - dans(b)).map((l, i) =>
+    `<li class="${i ? '' : 'suivant'}"><b>${l.nom}</b><span class="quand">${dans(l) ? JOURS[L][l.jour] : (L ? 'Today' : 'Aujourd’hui')}</span><small>${t(l.ou)}</small><span class="h">${heures(l.h)}</span></li>`).join('');
+  $('#boutiques').innerHTML = LIEUX.filter(l => l.type === 'boutique').map(l => `<li><b>${l.nom}</b><span>${t(l.ou)}</span></li>`).join('');
+});
+$('#liste').onclick = e => {
+  const b = e.target.closest('.envie'); if (!b) return;
+  scrollTo({ top: 0, behavior: calme.matches ? 'auto' : 'smooth' });
+  const i = ordre.findIndex(m => m.id === b.dataset.id);
+  setTimeout(() => { choisir(i); boutons[i].focus({ preventScroll: true }); }, calme.matches ? 0 : 450);
+};
+demarrer(); choisir(choisi, true);
+</script>
+</body>
+</html>

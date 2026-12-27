@@ -1,6 +1,6 @@
 # Portfolio
 
-Six apps to try in the browser: **[maxb612.github.io/portfolio](https://maxb612.github.io/portfolio/)**
+Six apps and two websites to try in the browser: **[maxb612.github.io/portfolio](https://maxb612.github.io/portfolio/)**
 
 The screens and code are those of the real apps. **All the data is fake.**
 
@@ -12,8 +12,11 @@ The screens and code are those of the real apps. **All the data is fake.**
 | RuckLab | Tags a rugby match from the keyboard and computes the stats |
 | XV Vision | Gets a story and key moments out of a match video |
 | Third-Half | Groups rugby news by story |
+| Websites | A roofer’s site and a beekeeper’s site, each in two versions |
 
-RuckLab, XV Vision and Third-Half are parts of one app, Ovalyse. The portfolio, MyMoney and MyYear are in English and French. The other apps are in French.
+RuckLab, XV Vision and Third-Half are parts of one app, Ovalyse. The portfolio, MyMoney, MyYear and the websites are in English and French. The other apps are in French.
+
+The businesses in `sites/` do not exist: names, logos, addresses, contacts and places are made up.
 
 ## How the demos work
 

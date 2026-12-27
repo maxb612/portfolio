@@ -1,0 +1,273 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title data-en="Roofers and zinc workers (demo)">Artisans couvreurs zingueurs (démo)</title>
+<meta name="description" content="Site de démonstration d’artisans couvreurs zingueurs. Toutes les données sont fausses.">
+<meta name="robots" content="noindex"><!-- copie de démonstration, toutes les données sont fausses -->
+<link rel="icon" href="img/logo.webp">
+<style>
+@font-face{font-family:Archivo;src:url(fonts/archivo.woff2);font-weight:400 900;font-stretch:62% 125%;font-display:swap}
+:root{--ciel:#1c4fae;--nuit:#0d2350;--cuivre:#f2a47c;--clair:#e6edf8;--doux:#465878;
+  --appui:100ms;--vite:200ms;--pose:340ms;--sortie:cubic-bezier(.16,1,.3,1);--rebond:cubic-bezier(.3,1.6,.5,1);--marge:clamp(1.25rem,5vw,5rem)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:#fff;color:var(--nuit);font:400 1.125rem/1.55 Archivo,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+::selection{background:var(--cuivre);color:var(--nuit)}
+h1,h2,h3{margin:0;font-weight:800;font-stretch:112%;line-height:1.02;letter-spacing:-.025em;text-wrap:balance}
+h2{font-size:clamp(2.1rem,4.5vw,4.1rem)}
+p{margin:0;text-wrap:pretty}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit;text-underline-offset:.2em}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--cuivre);outline-offset:3px;border-radius:4px}
+.passer{position:absolute;left:-999px}.passer:focus{left:1rem;top:1rem;z-index:20;background:#fff;color:var(--nuit);padding:.6rem 1rem}
+
+.outils{position:fixed;z-index:10;top:1.25rem;right:var(--marge);display:flex;gap:.5rem}
+.choix{display:flex;padding:4px;border-radius:10px;background:#fff;color:var(--nuit);box-shadow:0 6px 20px rgb(13 35 80/.28);font-size:.95rem;font-weight:700}
+.choix>*{display:grid;place-items:center;min-width:44px;height:40px;padding:0 .8rem;border:0;border-radius:7px;background:none;text-decoration:none;transition:transform var(--vite) var(--rebond),background-color var(--vite)}
+.choix>*:active{transform:scale(.94);transition-duration:var(--appui)}
+.choix [aria-pressed=true],.choix [aria-current]{background:var(--nuit);color:#fff}
+
+/* Ouverture : on pose le toit en glissant */
+.ouverture{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);min-height:max(100svh,660px);background:var(--ciel);color:#fff}
+.gauche{display:flex;flex-direction:column;padding:1.1rem 3rem clamp(1.75rem,5svh,3.5rem) var(--marge)}
+.entete{display:flex;align-items:center;gap:2rem}
+.entete>a{flex:none;padding:.55rem .7rem;background:var(--nuit);border-radius:10px}
+.entete>a img{width:112px}
+.entete nav{display:flex;gap:1.5rem;font-weight:600}
+.entete nav a{text-decoration:none;padding:.5rem 0}.entete nav a:hover{text-decoration:underline}
+.ouverture h1{margin:auto 0 1.5rem;padding-top:2rem;font-size:clamp(2.9rem,6.1vw,6rem);font-weight:850;line-height:.96}
+.ouverture .intro{max-width:33rem;font-size:clamp(1.15rem,1.5vw,1.35rem);line-height:1.45}
+.actions{display:flex;flex-wrap:wrap;gap:.8rem;margin-top:2rem}
+.bouton{display:inline-flex;align-items:center;min-height:54px;padding:.6rem 1.5rem;border-radius:10px;background:var(--cuivre);color:var(--nuit);font-weight:750;text-decoration:none;transition:transform var(--vite) var(--rebond),background-color var(--vite)}
+.bouton.second{background:none;color:#fff;box-shadow:inset 0 0 0 2px #fff}
+.bouton:active{transform:scale(.96);transition-duration:var(--appui)}
+@media (hover:hover){.bouton:hover{background:#ffbe9d}.bouton.second:hover{background:#fff;color:var(--ciel)}}
+.pose{position:relative;overflow:hidden;--p:55}
+.pose img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 70%}
+/* la coupe suit la pente : elle penche de 10 points entre le haut et le bas */
+.pose .apres{clip-path:polygon(0 0,calc((var(--p)*1.2 - 0)*1%) 0,calc((var(--p)*1.2 - 20)*1%) 100%,0 100%)}
+.pose svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.pose input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize;touch-action:pan-y}
+.poignee{position:absolute;top:58%;left:calc((var(--p)*1.2 - 11.6)*1%);display:grid;place-items:center;width:60px;height:60px;margin:-30px;border-radius:50%;background:#fff;color:var(--nuit);pointer-events:none;box-shadow:0 6px 20px rgb(13 35 80/.4)}
+.poignee svg{position:static;width:30px;height:30px}
+.pose input:focus-visible~.poignee{outline:4px solid var(--cuivre);outline-offset:3px}
+.consigne{position:absolute;left:1.25rem;bottom:1.25rem;padding:.45rem .9rem;border-radius:8px;background:var(--nuit);color:#fff;font-weight:600;font-size:1rem;pointer-events:none}
+
+/* La coupe du toit */
+.coupe{padding:clamp(4.5rem,9vw,8rem) var(--marge)}
+.coupe>h2{max-width:17ch}
+.coupe>p{margin-top:1.2rem;max-width:36rem;font-size:1.2rem;color:var(--doux)}
+.plan{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,.62fr) minmax(0,.72fr);gap:2rem clamp(1.5rem,3.5vw,3.5rem);align-items:center;margin-top:2rem}
+.plan>svg{width:100%;overflow:visible}
+.couche{cursor:pointer;transition:transform var(--pose) var(--sortie),opacity var(--pose)}
+.couche.leve{transform:translateY(-92px);opacity:.16}
+.liste{display:grid;gap:.3rem}
+.liste button{display:flex;align-items:center;gap:.9rem;min-height:52px;padding:.5rem .9rem;border:0;border-radius:10px;background:none;text-align:left;font-weight:700;font-size:1.12rem;transition:background-color var(--vite),transform var(--vite) var(--rebond)}
+.liste button::before{content:"";flex:none;width:18px;height:18px;border-radius:4px;background:var(--c);box-shadow:inset 0 0 0 1px rgb(13 35 80/.35)}
+.liste button[aria-selected=true]{background:var(--nuit);color:#fff}
+.liste button:active{transform:scale(.97);transition-duration:var(--appui)}
+@media (hover:hover){.liste button:not([aria-selected=true]):hover{background:var(--clair)}}
+.detail img{width:100%;aspect-ratio:.86;object-fit:cover;border-radius:10px;background:var(--clair)}
+.detail p{margin-top:1rem;min-height:6.2em}
+
+/* Ce qui se passe là-haut */
+.soucis{background:var(--clair);padding:clamp(4.5rem,9vw,8rem) var(--marge);display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:2.5rem clamp(2rem,6vw,6rem);align-items:start}
+.soucis h2{position:sticky;top:6rem}
+details{border-top:2px solid var(--nuit)}details:last-child{border-bottom:2px solid var(--nuit)}
+summary{display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:1.3rem 0;font-weight:750;font-size:clamp(1.3rem,2.2vw,1.85rem);line-height:1.15;letter-spacing:-.015em;cursor:pointer;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary svg{flex:none;width:30px;height:30px;transition:transform var(--pose) var(--sortie)}
+details[open] summary svg{transform:rotate(180deg)}
+details p{max-width:38rem;padding:0 3rem 1.7rem 0}
+
+/* Chantiers */
+.chantiers{padding:clamp(4.5rem,9vw,8rem) 0}
+.chantiers h2{padding:0 var(--marge)}
+.bande{display:flex;gap:1rem;margin-top:2.75rem;padding:0 var(--marge) 1.25rem;overflow-x:auto;scroll-snap-type:x proximity;scroll-padding:var(--marge);scrollbar-color:var(--ciel) var(--clair)}
+.bande figure{flex:none;margin:0;scroll-snap-align:start;width:min-content}
+.bande img{height:clamp(300px,58svh,540px);width:auto;max-width:none;border-radius:10px}
+.bande figcaption{margin-top:.8rem;font-weight:600;line-height:1.35;max-width:34ch;min-width:16rem}
+
+/* L’équipe */
+.duo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);background:var(--nuit);color:#fff}
+.duo img{width:100%;height:100%;max-height:900px;object-fit:cover;object-position:50% 45%}
+.duo>div{align-self:center;padding:clamp(3.5rem,7vw,6.5rem) var(--marge) clamp(3.5rem,7vw,6.5rem) clamp(1.5rem,6vw,6rem)}
+.duo p{margin-top:1.3rem;max-width:34rem}
+.duo ul{margin:2rem 0 0;padding:0;list-style:none;display:grid;gap:1.1rem;max-width:34rem}
+.duo li b{display:block;color:var(--cuivre);font-size:1.2rem}
+
+.fin{background:var(--ciel);color:#fff;padding:clamp(4.5rem,9vw,8rem) var(--marge) 2.5rem}
+.fin .tel{display:inline-block;margin-top:1.2rem;font-weight:850;font-stretch:115%;font-size:clamp(2.3rem,8.4vw,8rem);line-height:1;letter-spacing:-.035em;text-decoration-thickness:.05em;white-space:nowrap}
+.colonnes{display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:2rem 4rem;margin-top:3.5rem}
+.colonnes h3{font-size:1.2rem;letter-spacing:0;margin-bottom:.6rem}
+.bas{display:flex;flex-wrap:wrap;gap:.5rem 2.5rem;margin-top:4rem;font-size:1rem}
+
+@media (max-width:1180px){.entete nav{display:none}}
+@media (max-width:900px){
+  .ouverture{grid-template-columns:minmax(0,1fr);min-height:0}
+  .gauche{padding-right:var(--marge);padding-bottom:2rem}.entete>a img{width:84px}
+  .ouverture h1{margin-top:1.75rem;padding-top:0;font-size:clamp(2.7rem,12.4vw,5rem)}
+  .pose{height:min(118vw,72svh)}
+  .plan{grid-template-columns:minmax(0,1fr)}.liste{grid-template-columns:1fr 1fr}.liste button{font-size:1rem;padding:.5rem .6rem}
+  .detail{display:grid;grid-template-columns:.8fr 1fr;gap:1rem}.detail p{margin:0}
+  .soucis,.duo,.colonnes{grid-template-columns:minmax(0,1fr)}.soucis h2{position:static}
+  .duo>div{padding-left:var(--marge)}.duo img{max-height:110vw}
+}
+@media (max-width:400px){.choix>*{min-width:38px;padding:0 .55rem}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before{transition:none!important}}
+/* place pour le bouton de retour au portfolio */
+@media (min-width:901px){.gauche{padding-bottom:6.5rem}}
+</style>
+</head>
+<body>
+<a class="passer" href="#coupe" data-en="Skip to content">Aller au contenu</a>
+<div class="outils">
+  <div class="choix" role="group" aria-label="Version du site" data-en-attr="aria-label|Site version"><a href="index.html" aria-current="page" title="Version 1">V1</a><a href="v2/index.html" title="Version 2">V2</a></div>
+  <div class="choix" role="group" aria-label="Langue" data-en-attr="aria-label|Language"><button data-langue="fr" lang="fr" title="Français">FR</button><button data-langue="en" lang="en" title="English">EN</button></div>
+</div>
+
+<main>
+  <section class="ouverture" id="haut">
+    <div class="gauche">
+      <header class="entete">
+        <a href="#haut" aria-label="Haut de page" data-en-attr="aria-label|Top of page"><img src="img/logo.webp" data-en-attr="src|img/logo-en.webp" width="560" height="390" alt=""></a>
+        <nav aria-label="Navigation principale" data-en-attr="aria-label|Main navigation"><a href="#coupe" data-en="Inside a roof">Dans un toit</a><a href="#chantiers" data-en="Our work">Chantiers</a><a href="#contact" data-en="Contact">Contact</a></nav>
+      </header>
+      <h1 data-en="First, we climb up on your roof">D’abord, on monte sur votre toit</h1>
+      <p class="intro" data-en="Then we tell you honestly what it needs. We are roofers and zinc workers, serving Ville-Exemple and the villages around it.">Ensuite, on vous dit franchement ce qu’il lui faut. Nous sommes artisans couvreurs zingueurs, à Ville-Exemple et dans les villages autour.</p>
+      <div class="actions"><a class="bouton" href="#contact" data-en="Call 01 99 00 12 34">Appeler le 01 99 00 12 34</a><a class="bouton second" href="#contact" data-en="Send a photo on WhatsApp">Envoyer une photo sur WhatsApp</a></div>
+    </div>
+    <div class="pose" id="pose">
+      <img src="img/pose-avant.webp" alt="Un toit de chalet en chantier, avec ses lattes de bois et sa membrane" data-en-attr="alt|A chalet roof under construction, with its wooden battens and membrane">
+      <img class="apres" src="img/pose-apres.webp" alt="Le même toit terminé, en tôle brune avec une gouttière en cuivre" data-en-attr="alt|The same roof finished, in brown metal with a copper gutter">
+      <input type="range" min="8" max="100" value="55" aria-label="Couvrir le toit" data-en-attr="aria-label|Cover the roof">
+      <span class="poignee"><svg viewBox="0 0 30 30" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 8l-7 7 7 7M20 8l7 7-7 7"/></svg></span>
+      <span class="consigne" aria-hidden="true" data-en="Slide to cover the roof">Glissez pour couvrir le toit</span>
+    </div>
+  </section>
+
+  <section class="coupe" id="coupe">
+    <h2 data-en="What you never see in a roof">Ce qu’on ne voit jamais dans un toit</h2>
+    <p data-en="The tiles are only the last layer. Pick one to lift off everything above it.">Les tuiles ne sont que la dernière couche. Choisissez-en une pour soulever tout ce qui la recouvre.</p>
+    <div class="plan">
+      <svg id="dessin" viewBox="0 -70 760 600" aria-hidden="true"></svg>
+      <div class="liste" id="couches" role="tablist" aria-orientation="vertical" aria-label="Les couches du toit" data-en-attr="aria-label|The layers of the roof"></div>
+      <div class="detail" id="detail" role="tabpanel" tabindex="0" aria-live="polite"></div>
+    </div>
+  </section>
+
+  <section class="soucis">
+    <h2 data-en="What’s going on up there?">Qu’est-ce qui se passe là-haut ?</h2>
+    <div id="soucis"></div>
+  </section>
+
+  <section class="chantiers" id="chantiers">
+    <h2 data-en="Seen from the scaffolding">Vu depuis l’échafaudage</h2>
+    <div class="bande" id="bande" tabindex="0" role="region" aria-label="Photos de chantiers" data-en-attr="aria-label|Photos of our work"></div>
+  </section>
+
+  <section class="duo">
+    <img src="img/g-cheminee.webp" width="900" height="1200" loading="lazy" alt="Une cheminée habillée de métal sur un toit en aluminium" data-en-attr="alt|A metal-clad chimney on an aluminium roof">
+    <div>
+      <h2 data-en="You talk to the people who climb up">Vous parlez à ceux qui montent</h2>
+      <p data-en="Two partners, one trade. They visit your roof, write the quote and do the work themselves.">Deux associés, un seul métier. Ils visitent votre toit, écrivent le devis et font eux-mêmes les travaux.</p>
+      <ul>
+        <li><b data-en="A free, detailed quote">Un devis gratuit et détaillé</b><span data-en="What you sign is what you are billed.">Ce qui est signé est ce qui est facturé.</span></li>
+        <li><b data-en="No surprise subcontracting">Pas de sous-traitance surprise</b><span data-en="One of the two partners follows your project from start to finish.">L’un des deux associés suit votre chantier du début à la fin.</span></li>
+        <li><b data-en="A clean site">Un chantier propre</b><span data-en="Façades protected, waste removed, a tidy-up every day.">Façades protégées, déchets évacués, nettoyage chaque jour.</span></li>
+      </ul>
+    </div>
+  </section>
+</main>
+
+<footer class="fin" id="contact">
+  <h2 data-en="Got a doubt about your roof?">Un doute sur votre toit ?</h2>
+  <a class="tel" href="#contact">01 99 00 12 34</a>
+  <div class="colonnes">
+    <div><h3 data-en="Where we work">Où nous intervenons</h3><p><span id="communes"></span> <span data-en="And beyond: just call us.">Et au-delà : appelez-nous.</span></p></div>
+    <div><h3 data-en="Hours">Horaires</h3><p data-en="Monday to Friday, 7:00 to 18:00<br>Saturday, 9:00 to 18:00">Lundi à vendredi, 7 h à 18 h<br>Samedi, 9 h à 18 h</p></div>
+    <div><h3 data-en="Address">Adresse</h3><p><span data-en="1 Example Street<br>00000 Ville-Exemple">1 rue de l’Exemple<br>00000 Ville-Exemple</span><br><a href="#contact">contact@couvreur.example</a></p></div>
+  </div>
+  <div class="bas"><span data-en="Demo site: every name, contact and place is made up">Site de démonstration : noms, contacts et lieux sont inventés</span></div>
+</footer>
+
+<script src="commun.js"></script>
+<script defer src="../../demos/barre.js"></script>
+<script>
+const $ = s => document.querySelector(s);
+/* De la charpente à la gouttière. d = bas de la pente, chaque couche recouvre la précédente */
+const COUCHES = [
+  { nom:['Charpente','Rafters'], c:'#b98a56', img:'c-charpente', texte:['Le squelette du toit. On vérifie son état avant de poser quoi que ce soit dessus.','The skeleton of the roof. We check its condition before laying anything on it.'] },
+  { nom:['Isolation','Insulation'], c:'#5f8fd8', img:'c-isolation', texte:['La toiture est le premier poste de perte de chaleur d’une maison. Des subventions existent, on vous oriente.','The roof is where a house loses the most heat. Subsidies exist, and we can point you to them.'] },
+  { nom:['Sous-couverture','Underlay'], c:'#4a5260', img:'c-membrane', texte:['La seconde peau. Si de l’eau passe sous les tuiles, elle s’arrête ici.','The second skin. If water gets under the tiles, it stops here.'] },
+  { nom:['Lattage','Battens'], c:'#e3c48d', img:'c-lattage', texte:['Les lattes portent les tuiles et laissent circuler l’air dessous.','Battens carry the tiles and let air flow underneath.'] },
+  { nom:['Couverture','Covering'], c:'#a34d38', img:'c-tuiles', texte:['Tuile, ardoise, tôle, aluminium ou fibrociment, selon la pente, l’exposition et votre budget.','Tile, slate, metal, aluminium or fibre cement, depending on slope, exposure and your budget.'] },
+  { nom:['Ferblanterie','Metalwork'], c:'#e08b5e', img:'c-cuivre', texte:['Gouttières, descentes, solins : les pièces de métal pliées sur mesure qui éloignent l’eau des murs.','Gutters, downpipes, flashings: metal folded to measure that keeps water off your walls.'] }
+];
+const SOUCIS = [
+  [['J’ai une fuite','I have a leak'], ['On cherche d’où vient vraiment l’eau, rarement là où la tache apparaît au plafond. Souvent, une réparation ciblée suffit. Après une tempête ou la grêle, on fait aussi le rapport pour votre assurance.','We find where the water really comes from, which is rarely where the stain shows. Often a targeted repair is enough. After a storm or hail, we also write the report for your insurer.']],
+  [['Mon toit est vieux','My roof is old'], ['On commence par un état des lieux. Si une réparation suffit, on vous le dit. S’il faut tout reprendre, on vous l’explique, chiffres à l’appui.','We start with an inspection. If a repair will do, we say so. If it needs replacing, we explain why, with figures.']],
+  [['Il fait froid sous les combles','The attic is cold'], ['On isole entre les chevrons ou par-dessus, et on traite les ponts thermiques. On vous oriente aussi vers les aides disponibles.','We insulate between or over the rafters and deal with thermal bridges. We also point you to the subsidies available.']],
+  [['Mes gouttières débordent','My gutters overflow'], ['On les cure, on les répare ou on en façonne de nouvelles, en cuivre, zinc, inox ou aluminium.','We clear them, repair them or make new ones in copper, zinc, stainless steel or aluminium.']],
+  [['Je construis','I’m building'], ['On pose la toiture complète, de la sous-couverture à la dernière pièce de métal.','We fit the whole roof, from the underlay to the last piece of metal.']],
+  [['Je veux juste l’entretenir','I just want it maintained'], ['Nettoyage, démoussage, traitement, contrôle après tempête. C’est la prestation la moins chère, et elle évite beaucoup d’infiltrations.','Cleaning, moss removal, treatment, post-storm checks. It is our cheapest service and it prevents many leaks.']]
+];
+
+/* Dessin de la coupe : u court le long de la gouttière, v monte vers le faîte */
+const P = (u, v, h) => [40 + u + 215 * v, 470 - 330 * v - h].map(n => n.toFixed(1)).join(' ');
+const poly = (pts, f, extra = '') => `<polygon points="${pts.join(',')}" fill="${f}" ${extra}/>`;
+const plaque = (u0, u1, v0, v1, h, e, dessus, face, flanc) =>
+  poly([P(u0, v0, h), P(u1, v0, h), P(u1, v0, h - e), P(u0, v0, h - e)], face) +
+  poly([P(u0, v0, h), P(u0, v1, h), P(u0, v1, h - e), P(u0, v0, h - e)], flanc) +
+  poly([P(u0, v0, h), P(u1, v0, h), P(u1, v1, h), P(u0, v1, h)], dessus);
+const trait = (u0, v0, u1, v1, h, c, l) => `<path d="M${P(u0, v0, h)}L${P(u1, v1, h)}" stroke="${c}" stroke-width="${l}"/>`;
+const U = 490, suite = (n, f) => Array.from({ length: n }, (_, i) => f(i)).join('');
+const dessins = [
+  suite(8, i => { const u = U - 18 - (7 - i) * 67; return plaque(u, u + 18, 0, 1, 20, 20, '#c99a63', '#8f6538', '#a87a48'); }),
+  plaque(82, U, 0, 1, 46, 26, '#6d9be0', '#3f6cb4', '#4f7ec8') + suite(5, i => trait(82 + 82 * (i + .5), 0, 82 + 82 * (i + .5), 1, 46, '#4f7ec8', 2)) + suite(3, i => trait(82, (i + 1) / 4, U, (i + 1) / 4, 46, '#4f7ec8', 2)),
+  plaque(164, U, 0, 1, 51, 5, '#525b6b', '#343b47', '#3f4755') + suite(3, i => trait(164, (i + 1) / 4, U, (i + 1) / 4, 51, '#747e90', 2)),
+  suite(6, i => { const u = 236 + i * 48; return plaque(u, u + 10, 0, 1, 59, 8, '#d9b77d', '#a88650', '#b8965e'); }) + suite(9, i => { const v = (8 - i) / 8.6 + .01; return plaque(230, U, v, v + .035, 68, 9, '#ecd2a0', '#b8965e', '#c8a66c'); }),
+  suite(9, i => { const v = (8 - i) / 9; return plaque(318, U, v, v + 1 / 9 + .01, 86, 12, i % 2 ? '#ad543e' : '#a34d38', '#7c3524', '#8a3e2c') + suite(6, j => trait(318 + (j + .5 + (i % 2) / 2) * 28, v, 318 + (j + .5 + (i % 2) / 2) * 28, v + 1 / 9, 86, '#7c3524', 2)); }),
+  plaque(U - 16, U + 6, 0, 1.01, 95, 10, '#f2a47c', '#b9683f', '#c87a50') +
+  `<path d="M${P(-6, -.05, 34)}L${P(U + 12, -.05, 34)}l0 14a13 13 0 0 1-13 12L${P(8, -.05, 8)}a13 13 0 0 1-14-12Z" fill="#e08b5e"/><path d="M${P(-6, -.05, 34)}L${P(U + 12, -.05, 34)}" stroke="#ffd0b4" stroke-width="5" stroke-linecap="round"/><path d="M${P(U - 16, -.05, 8)}v58" stroke="#c87a50" stroke-width="17" stroke-linecap="round"/>`
+];
+$('#dessin').innerHTML = dessins.map((d, i) => `<g class="couche" data-i="${i}" fill="none">${d}</g>`).join('');
+const groupes = [...document.querySelectorAll('.couche')], liste = $('#couches');
+let choisie = 5;
+[...COUCHES.keys()].reverse().forEach(i => {
+  const b = document.createElement('button');
+  b.dataset.i = i; b.id = 'couche-' + i; b.setAttribute('role', 'tab'); b.setAttribute('aria-controls', 'detail');
+  b.style.setProperty('--c', COUCHES[i].c); b.onclick = () => couche(i); liste.append(b);
+});
+const onglets = [...liste.children];
+function detail() {
+  const c = COUCHES[choisie];
+  $('#detail').setAttribute('aria-labelledby', 'couche-' + choisie);
+  $('#detail').innerHTML = `<img src="img/${c.img}.webp" alt=""><p>${t(c.texte)}</p>`;
+}
+function couche(i, muet) {
+  choisie = i;
+  groupes.forEach((g, k) => g.classList.toggle('leve', k > i));
+  onglets.forEach(b => { const s = +b.dataset.i === i; b.setAttribute('aria-selected', s); b.tabIndex = s ? 0 : -1; });
+  detail();
+  if (!muet && !calme.matches) $('#detail img').animate([{ opacity: 0, transform: 'scale(1.04)' }, { opacity: 1, transform: 'none' }], { duration: 280, easing: 'ease-out' });
+}
+$('#dessin').onclick = e => { const g = e.target.closest('.couche'); if (g) couche(+g.dataset.i); };
+liste.onkeydown = e => {
+  const n = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 }[e.key]; if (!n) return;
+  e.preventDefault(); const b = onglets[(onglets.indexOf(document.activeElement) + n + 6) % 6]; b.focus(); couche(+b.dataset.i);
+};
+surLangue.push(() => {
+  onglets.forEach(b => b.textContent = t(COUCHES[b.dataset.i].nom)); detail();
+  const ouverts = [...document.querySelectorAll('details')].map(d => d.open);
+  $('#soucis').innerHTML = SOUCIS.map(([q, r], i) => `<details name="souci"${(ouverts.length ? ouverts[i] : !i) ? ' open' : ''}><summary>${t(q)}<svg viewBox="0 0 30 30" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 11l10 10 10-10"/></svg></summary><p>${t(r)}</p></details>`).join('');
+  $('#bande').innerHTML = CHANTIERS.map(([f, l]) => `<figure><img src="img/${f}.webp" loading="lazy" alt="${t(l)}"><figcaption>${t(l)}</figcaption></figure>`).join('');
+});
+$('#communes').textContent = COMMUNES.join(', ') + '.';
+comparer($('#pose')); demarrer(); couche(5, true);
+</script>
+</body>
+</html>

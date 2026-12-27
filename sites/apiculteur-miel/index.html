@@ -1,0 +1,303 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title data-en="Beekeeper, honeys (demo)">Apiculteur, vente de miel (démo)</title>
+<meta name="description" content="Site de démonstration d’un apiculteur. Toutes les données sont fausses.">
+<meta name="robots" content="noindex"><!-- copie de démonstration, toutes les données sont fausses -->
+<meta name="theme-color" content="#5e92d7">
+<link rel="icon" href="img/logo-noir.webp">
+<link rel="preload" href="fonts/young.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="img/vallee.webp" as="image">
+<style>
+@font-face{font-family:Young;src:url(fonts/young.woff2);font-display:swap}
+@font-face{font-family:Hanken;src:url(fonts/hanken.woff2);font-weight:400 700;font-display:swap}
+:root{--pin:#17392e;--pin2:#24513f;--ciel:#5e92d7;--brume:#d5e6f4;--orange:#f39a1e;--encre:#14261f;--doux:#3f5a4f;
+  --appui:100ms;--vite:200ms;--pose:340ms;--sortie:cubic-bezier(.16,1,.3,1);--rebond:cubic-bezier(.3,1.6,.5,1);--marge:clamp(1.25rem,5vw,5rem)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:2rem}
+body{margin:0;background:#fff;color:var(--encre);font:400 1.125rem/1.6 Hanken,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+::selection{background:var(--orange);color:var(--encre)}
+h1,h2,h3{font-family:Young,Georgia,serif;font-weight:400;line-height:1.05;text-wrap:balance;margin:0;letter-spacing:-.015em}
+h2{font-size:clamp(2.2rem,4.6vw,4rem)}
+p{margin:0;text-wrap:pretty}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit;text-underline-offset:.2em}
+:focus-visible{outline:3px solid var(--orange);outline-offset:3px;border-radius:6px}
+.passer{position:absolute;left:-999px}.passer:focus{left:1rem;top:1rem;z-index:20;background:#fff;padding:.6rem 1rem}
+
+/* En-tête et outils */
+.entete{position:absolute;inset:0 0 auto;z-index:5;display:flex;align-items:center;gap:2.5rem;padding:1.1rem var(--marge);color:#fff}
+.entete img{width:92px}
+.entete nav{display:flex;gap:1.75rem;font-weight:600}
+.entete nav a{text-decoration:none;padding:.5rem 0}
+.entete nav a:hover{text-decoration:underline}
+.outils{position:fixed;z-index:10;top:1.25rem;right:var(--marge);display:flex;gap:.5rem}
+.choix{display:flex;padding:4px;border-radius:99px;background:#fff;box-shadow:0 6px 20px rgb(12 40 30/.22);font-size:.95rem;font-weight:600}
+.choix>*{display:grid;place-items:center;min-width:44px;height:40px;padding:0 .8rem;border:0;border-radius:99px;background:none;color:var(--encre);font:inherit;text-decoration:none;cursor:pointer;transition:transform var(--vite) var(--rebond),background-color var(--vite)}
+.choix>*:active{transform:scale(.94);transition-duration:var(--appui)}
+.choix [aria-pressed=true],.choix [aria-current]{background:var(--pin);color:#fff}
+
+/* Ouverture : le titre se lève derrière la montagne */
+.ouverture{position:relative;height:max(100svh,620px);overflow:hidden;background:linear-gradient(#3f74bd,#5e92d7 34%)}
+.plan{position:absolute;left:50%;bottom:0;height:76%;aspect-ratio:2400/1001;min-width:100%;translate:-50% 0;object-fit:cover;object-position:50% 100%;max-width:none}
+.ciel{mask:linear-gradient(transparent,#000 24%)}
+.ouverture h1{position:absolute;inset:auto 0 auto;top:clamp(6.5rem,17.5svh,11rem);padding:0 var(--marge);color:#fff;font-size:clamp(4rem,10.6vw,11.5rem);line-height:.92;letter-spacing:-.03em;white-space:nowrap}
+.voile{position:absolute;inset:55% 0 0;background:linear-gradient(transparent,rgb(13 34 26/.88))}
+.accroche{position:absolute;left:var(--marge);right:var(--marge);bottom:clamp(1.5rem,5svh,3.5rem);display:flex;align-items:end;justify-content:space-between;gap:1.5rem 3rem;color:#fff}
+.accroche p{max-width:33rem;font-size:clamp(1.15rem,1.6vw,1.4rem);line-height:1.45}
+.bouton{display:inline-flex;align-items:center;min-height:52px;padding:.7rem 1.6rem;border-radius:99px;background:var(--orange);color:var(--encre);font-weight:700;text-decoration:none;white-space:nowrap;transition:transform var(--vite) var(--rebond),background-color var(--vite)}
+.bouton:active{transform:scale(.96);transition-duration:var(--appui)}
+@media (hover:hover){.bouton:hover{background:#ffb347}}
+@media (prefers-reduced-motion:no-preference){.ouverture h1{animation:lever 1.3s var(--sortie) both}@keyframes lever{from{transform:translateY(38%)}}}
+
+/* La route des ruches */
+.route{background:linear-gradient(#fff,var(--brume) 45%);padding-top:clamp(4rem,9vw,7.5rem);position:relative}
+.route header{padding:0 var(--marge);max-width:52rem;position:relative;z-index:2}
+.route header p{margin-top:1.1rem;max-width:36rem;color:var(--doux);font-size:1.2rem}
+.defile{overflow-x:auto;overflow-y:hidden;scrollbar-width:none;margin-top:-3rem}
+.relief{position:relative;height:640px;min-width:1120px}
+.relief svg{position:absolute;inset:0;width:100%;height:100%}
+.arret{position:absolute;bottom:calc(var(--y)*1px - 52px);left:calc(var(--x)*1%);width:150px;margin-left:-75px;padding:0;border:0;background:none;color:#fff;font:600 1rem/1.25 Hanken,sans-serif;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.arret img{height:172px;width:auto;margin:0 auto;transform-origin:50% 100%;filter:drop-shadow(0 10px 10px rgb(10 30 22/.35));transition:transform var(--pose) var(--rebond)}
+.arret span{display:block;height:52px;padding-top:14px}
+.arret:active img{transform:scale(.96);transition-duration:var(--appui)}
+.arret[aria-selected=true] img{transform:scale(1.36)}
+@media (hover:hover){.arret:not([aria-selected=true]):hover img{transform:scale(1.07)}}
+#trace{transition:stroke-dashoffset 700ms var(--sortie),stroke var(--pose)}
+.fiche{background:var(--pin);color:#fff;padding:2.5rem var(--marge) clamp(3.5rem,7vw,6rem);display:grid;grid-template-columns:1.25fr 1fr;gap:2rem 5rem;margin-top:-1px}
+.fiche h3{font-size:clamp(2rem,3.6vw,3.2rem);display:flex;align-items:center;gap:1rem}
+.fiche h3::before{content:"";flex:none;width:.62em;height:.62em;border-radius:50%;background:var(--miel);transition:background-color var(--pose)}
+.fiche .gout{font-size:clamp(1.25rem,1.9vw,1.6rem);line-height:1.4;margin-top:1.1rem;max-width:32rem}
+.fiche dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:.85rem 2rem;align-content:start}
+.fiche dt{color:#b9d1c5}.fiche dd{margin:0;font-weight:600}
+.fiche .recolte{margin-top:1.25rem;max-width:32rem;color:#d3e3da}
+
+/* L’apiculteur */
+.apiculteur{display:grid;grid-template-columns:1fr 1fr;gap:clamp(2rem,6vw,6rem);align-items:center;padding:clamp(4rem,10vw,9rem) var(--marge)}
+.apiculteur img{width:100%;aspect-ratio:1/1.05;object-fit:cover;border-radius:4px}
+.apiculteur .texte>p{margin-top:1.4rem;max-width:34rem}
+.dates{list-style:none;margin:2.25rem 0 0;padding:0;display:grid;gap:.9rem;max-width:34rem}
+.dates li{display:grid;grid-template-columns:4.5rem 1fr;align-items:baseline}
+.dates b{font:400 1.6rem/1 Young,serif}
+.rucher{position:relative;min-height:min(92svh,860px);display:flex;align-items:start;color:#fff;background:url(img/rucher.webp) 50% 60%/cover;padding:clamp(2.5rem,6vw,5rem) var(--marge)}
+.rucher::before{content:"";position:absolute;inset:0;background:linear-gradient(rgb(18 56 108/.8),rgb(18 40 60/.62) 32%,transparent 56%)}
+.rucher div{position:relative;max-width:64rem}
+.rucher p{margin-top:1rem;font-size:1.25rem;max-width:46rem}
+
+/* Où goûter */
+.lieux{padding:clamp(4rem,10vw,8rem) var(--marge);display:grid;grid-template-columns:1.35fr 1fr;gap:3rem clamp(2rem,7vw,7rem);background:var(--brume)}
+.lieux .intro{grid-column:1/-1;display:grid;grid-template-columns:subgrid;align-items:end}
+.lieux .intro p{color:var(--doux);font-size:1.2rem}
+.provisoire{display:inline-block;margin-top:1rem;padding:.35rem .9rem;border-radius:99px;background:#fff;color:var(--encre)!important;font-size:.98rem!important;font-weight:600}
+.semaine{list-style:none;margin:0;padding:0}
+.semaine li{display:grid;grid-template-columns:7.5rem 1fr auto;gap:.2rem 1.25rem;align-items:baseline;padding:1.15rem 0;border-top:1.5px solid rgb(23 57 46/.2)}
+.semaine b{font:400 1.35rem/1.2 Young,serif}
+.semaine small{font-size:1rem;color:var(--doux);display:block}
+.semaine .suivant{background:var(--pin);color:#fff;border:0;border-radius:14px;padding:1.4rem 1.5rem;margin:0 -1.5rem .3rem}
+.semaine .suivant small{color:#c4dacf}.semaine .suivant em{display:block;font-style:normal;color:var(--orange);font-weight:700}
+.boutiques h3{font-size:1.7rem}
+.boutiques ul{list-style:none;margin:1.2rem 0 0;padding:0;display:grid;gap:.9rem}
+.boutiques li b{display:block}.boutiques li span{color:var(--doux)}
+.vues{display:grid;grid-template-columns:1.32fr .735fr;gap:.6rem;margin-top:2rem}
+.vues img{width:100%;height:100%;object-fit:cover;border-radius:4px}
+
+/* Autres gourmandises, contact */
+.gourmand{display:grid;grid-template-columns:1.15fr 1fr;align-items:center;gap:clamp(2rem,6vw,6rem);padding:clamp(4rem,9vw,8rem) var(--marge)}
+.gourmand img{border-radius:4px}
+.gourmand ul{margin:1.6rem 0 0;padding:0;list-style:none;font:400 clamp(1.3rem,2vw,1.7rem)/1.6 Young,serif}
+.pied{background:var(--pin);color:#fff;padding:clamp(4rem,8vw,7rem) var(--marge) 2.5rem}
+.pied .haut{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:3rem}
+.pied img{width:190px}
+.pied .courriel{display:inline-block;margin-top:1.4rem;font:400 clamp(1.35rem,3.2vw,2.5rem)/1.2 Young,serif;overflow-wrap:anywhere}
+.pied .bas{margin-top:4rem;display:flex;flex-wrap:wrap;gap:.5rem 2.5rem;color:#b9d1c5;font-size:1rem}
+
+@media (max-width:860px){
+  .entete{padding-top:.9rem}.entete nav{display:none}.entete img{width:74px}
+  .outils{top:1rem}
+  .ouverture h1{white-space:normal;top:7.2rem;font-size:clamp(3.4rem,17vw,7rem)}
+  .plan{height:66%;min-width:0}.accroche{flex-direction:column;align-items:start}
+  .fiche,.apiculteur,.gourmand,.lieux{grid-template-columns:1fr}
+  .lieux .intro{display:block}.lieux .intro p{margin-top:1rem}
+  .defile{margin-top:-1rem}
+  .relief{height:560px}.arret img{height:140px}
+  .semaine li{grid-template-columns:1fr auto}.semaine li>span:first-child{grid-column:1/-1}
+  .semaine .suivant{margin-inline:-.5rem;padding:1.2rem}
+}
+@media (max-width:400px){.choix>*{min-width:38px;padding:0 .55rem}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before{transition:none!important}}
+/* place pour le bouton de retour au portfolio */
+.accroche{bottom:5.75rem}
+</style>
+</head>
+<body>
+<a class="passer" href="#miels" data-en="Skip to the honeys">Aller aux miels</a>
+<header class="entete">
+  <a href="#haut" aria-label="Haut de page" data-en-attr="aria-label|Top of page"><img src="img/logo-blanc.webp" data-en-attr="src|img/logo-blanc-en.webp" width="500" height="340" alt=""></a>
+  <nav aria-label="Navigation principale" data-en-attr="aria-label|Main navigation">
+    <a href="#miels" data-en="The honeys">Les miels</a>
+    <a href="#apiculteur" data-en="The beekeeper">L’apiculteur</a>
+    <a href="#lieux" data-en="Where to taste">Où goûter</a>
+  </nav>
+</header>
+<div class="outils">
+  <div class="choix" role="group" aria-label="Version du site" data-en-attr="aria-label|Site version"><a href="./" aria-current="page" title="Version 1">V1</a><a href="v2/" title="Version 2">V2</a></div>
+  <div class="choix" role="group" aria-label="Langue" data-en-attr="aria-label|Language"><button data-langue="fr" lang="fr" title="Français">FR</button><button data-langue="en" lang="en" title="English">EN</button></div>
+</div>
+
+<main id="haut">
+  <section class="ouverture">
+    <img class="plan ciel" src="img/vallee.webp" alt="Un rucher au bord d’une prairie, au pied des montagnes" data-en-attr="alt|An apiary beside a meadow at the foot of the mountains">
+    <h1 data-en="Taste the land">Goûtez le paysage</h1>
+    <img class="plan" src="img/vallee-terre.webp" alt="">
+    <div class="voile"></div>
+    <div class="accroche">
+      <p data-en="Raw organic honeys, harvested between valley and mountain. Each one tells you where the bees have been.">Des miels bruts et bio, récoltés entre vallée et montagne. Chacun raconte l’endroit où les abeilles sont passées.</p>
+      <a class="bouton" href="#lieux" data-en="Find a market">Trouver un marché</a>
+    </div>
+  </section>
+
+  <section class="route" id="miels">
+    <header>
+      <h2 data-en="Follow the hives, from April to the end of summer">Suivez les ruches, d’avril à la fin de l’été</h2>
+      <p data-en="Three times a year, the hives move to where things are in bloom. Pick a jar to see where it comes from.">Trois fois par an, les ruches partent là où ça fleurit. Choisissez un pot pour voir d’où il vient.</p>
+    </header>
+    <div class="defile"><div class="relief" role="tablist" aria-label="Les miels" data-en-attr="aria-label|The honeys">
+      <svg viewBox="0 0 1000 640" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M0 420C90 380 150 330 240 350S380 190 480 200 600 300 700 260 850 130 1000 190V640H0Z" fill="#a9cbe0"/>
+        <path d="M0 500C120 470 190 440 290 430S420 270 500 280 650 380 740 360 880 230 1000 280V640H0Z" fill="#6f9f9b"/>
+        <path id="sol" fill="#17392e"/>
+        <path id="trace" fill="none" stroke-width="5" stroke-linecap="round" vector-effect="non-scaling-stroke"/>
+      </svg>
+    </div></div>
+    <div class="fiche" id="fiche" role="tabpanel" tabindex="0" aria-live="polite"></div>
+  </section>
+
+  <section class="apiculteur" id="apiculteur">
+    <img src="img/cadres.webp" width="900" height="890" loading="lazy" alt="Des mains d’apiculteur au-dessus des cadres d’une ruche ouverte" data-en-attr="alt|A beekeeper’s hands above the frames of an open hive">
+    <div class="texte">
+      <h2 data-en="A beekeeper, not a factory">Un apiculteur, pas une usine</h2>
+      <p data-en="He started with a few hives at the bottom of a garden. The bees multiplied, and it became his job.">Il a commencé avec quelques ruches au fond d’un jardin. Les abeilles se sont multipliées, et c’est devenu son métier.</p>
+      <p data-en="The honey is still harvested by hand and jarred just as it leaves the hive.">Le miel est toujours récolté à la main et mis en pot tel qu’il sort de la ruche.</p>
+      <ol class="dates">
+        <li><b>2001</b><span data-en="The first five hives">Les cinq premières ruches</span></li>
+        <li><b>2005</b><span data-en="First full season, with a hundred hives">Première vraie saison, avec cent ruches</span></li>
+        <li><b>2010</b><span data-en="Certified organic">Passage officiel en agriculture biologique</span></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="rucher"><div>
+    <h2 data-en="Never more than 100 km from one flower to the next">Jamais plus de 100 km d’une floraison à l’autre</h2>
+    <p data-en="Each spot is chosen for its flowers: acacias in May, chestnut trees in June, lavender in summer.">Chaque emplacement est choisi pour ses fleurs : les acacias en mai, les châtaigniers en juin, la lavande en été.</p>
+  </div></section>
+
+  <section class="lieux" id="lieux">
+    <div class="intro">
+      <h2 data-en="Come and taste before you choose">Venez goûter avant de choisir</h2>
+      <div><p data-en="Find our honeys at the market, and in a few shops.">Retrouvez nos miels sur les marchés, et dans quelques boutiques.</p>
+      <p class="provisoire" data-en="Made-up markets and shops">Marchés et boutiques inventés</p></div>
+    </div>
+    <ul class="semaine" id="semaine"></ul>
+    <div class="boutiques">
+      <h3 data-en="In shops">En boutique</h3>
+      <ul id="boutiques"></ul>
+      <div class="vues"><img src="img/etal-1.webp" width="960" height="723" loading="lazy" alt="Des rangées de pots de miel éclairés sur l’étal" data-en-attr="alt|Rows of glowing honey jars on the stall"><img src="img/caisses.webp" width="600" height="812" loading="lazy" alt="Des pots de miel sur des étagères en bois" data-en-attr="alt|Honey jars on wooden shelves"></div>
+    </div>
+  </section>
+
+  <section class="gourmand">
+    <img src="img/pain-epices.webp" width="840" height="870" loading="lazy" alt="Un pain d’épices tranché sur une planche en bois" data-en-attr="alt|Sliced gingerbread on a wooden board">
+    <div><h2 data-en="Also on the stall">Aussi sur l’étal</h2>
+    <ul>
+      <li data-en="Honey gingerbread">Pain d’épices au miel</li>
+      <li data-en="Honey and hazelnut spread">Pâte à tartiner miel et noisettes</li>
+      <li data-en="Honey and peanut spread">Pâte à tartiner miel et cacahuètes</li>
+      <li data-en="Pollen">Pollen</li>
+      <li data-en="Tasting box of four honeys">Coffret de quatre miels à goûter</li>
+    </ul></div>
+  </section>
+</main>
+
+<footer class="pied">
+  <div class="haut">
+    <div><h2 data-en="A question, a jar to set aside?">Une question, un pot à mettre de côté ?</h2>
+    <a class="courriel" href="#lieux">contact@miel.example</a></div>
+    <img src="img/logo-blanc.webp" data-en-attr="src|img/logo-blanc-en.webp" width="500" height="340" alt="">
+  </div>
+  <div class="bas"><span>00000 Ville-Exemple</span><span class="provisoire" style="margin:0" data-en="Demo site: every name, contact and place is made up">Site de démonstration : noms, contacts et lieux sont inventés</span></div>
+</footer>
+
+<script src="commun.js"></script>
+<script defer src="../../demos/barre.js"></script>
+<script>
+const $ = s => document.querySelector(s);
+const relief = $('.relief'), petit = matchMedia('(max-width:860px)');
+const Y = [105, 140, 190, 345, 265, 165, 300];            // relief schématique, en pixels
+const X = Y.map((_, i) => 7.5 + i * 14.17);
+let choisi = 4;
+
+MIELS.forEach((m, i) => {
+  const b = document.createElement('button');
+  b.className = 'arret'; b.id = 'miel-' + m.id;
+  b.setAttribute('role', 'tab'); b.setAttribute('aria-controls', 'fiche');
+  b.innerHTML = `<img src="img/miel-${m.id}.webp" alt=""><span></span>`;
+  b.onclick = () => choisir(i);
+  relief.append(b);
+});
+const arrets = [...relief.querySelectorAll('.arret')];
+
+function dessiner() {
+  const k = petit.matches ? .8 : 1, H = petit.matches ? 560 : 640;
+  relief.querySelector('svg').setAttribute('viewBox', `0 0 1000 ${H}`);
+  const p = [[-40, H - 80 * k], ...Y.map((y, i) => [X[i] * 10, H - y * k]), [1040, H - 230 * k]];
+  let d = `M${p[0]}`;
+  for (let i = 1; i < p.length; i++) { const m = (p[i - 1][0] + p[i][0]) / 2; d += `C${m} ${p[i - 1][1]} ${m} ${p[i][1]} ${p[i]}`; }
+  $('#sol').setAttribute('d', `${d}V${H + 5}H-40Z`);
+  $('#trace').setAttribute('d', d);
+  arrets.forEach((b, i) => { b.style.setProperty('--x', X[i]); b.style.setProperty('--y', Y[i] * k); });
+  tracer();
+}
+function tracer() {                                        // la route avance jusqu'au pot choisi
+  const c = $('#trace'), total = c.getTotalLength(), but = X[choisi] * 10;
+  let a = 0, b = total;
+  for (let i = 0; i < 22; i++) { const m = (a + b) / 2; c.getPointAtLength(m).x < but ? a = m : b = m; }
+  // avec « non-scaling-stroke », les tirets se comptent en pixels écran : on mesure à l'échelle réelle
+  const ex = relief.clientWidth / 1000; let long = 0, fin = 0, q = c.getPointAtLength(0);
+  for (let i = 1; i <= 240; i++) { const l = total * i / 240, r = c.getPointAtLength(l); long += Math.hypot((r.x - q.x) * ex, r.y - q.y); if (l <= a) fin = long; q = r; }
+  c.style.strokeDasharray = long; c.style.strokeDashoffset = long - fin;
+  c.style.stroke = MIELS[choisi].couleur;
+}
+function fiche() {
+  const m = MIELS[choisi], f = $('#fiche');
+  f.style.setProperty('--miel', m.couleur);
+  f.setAttribute('aria-labelledby', 'miel-' + m.id);
+  f.innerHTML = `<div><h3>${t(m.titre)}</h3><p class="gout">${t(m.gout)}</p><p class="recolte">${t(m.recolte)}</p></div>
+    <dl><dt>${L ? 'When' : 'Quand'}</dt><dd>${t(m.saison)}</dd><dt>${L ? 'Where' : 'Où'}</dt><dd>${t(m.lieu)}</dd><dt>${L ? 'Texture' : 'Texture'}</dt><dd>${t(m.texture)}</dd></dl>`;
+}
+function choisir(i, focus) {
+  const sens = i >= choisi ? 1 : -1; choisi = i;
+  arrets.forEach((b, k) => { b.setAttribute('aria-selected', k === i); b.tabIndex = k === i ? 0 : -1; });
+  if (focus) arrets[i].focus({ preventScroll: true });
+  const d = $('.defile'); d.scrollTo({ left: arrets[i].offsetLeft - d.clientWidth / 2, behavior: calme.matches ? 'auto' : 'smooth' });
+  tracer(); fiche();
+  if (!calme.matches) for (const e of $('#fiche').children) e.animate([{ transform: `translateX(${28 * sens}px)`, opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: 320, easing: 'cubic-bezier(.16,1,.3,1)' });
+}
+relief.onkeydown = e => {
+  const n = { ArrowRight: 1, ArrowLeft: -1 }[e.key];
+  if (n) { e.preventDefault(); choisir((choisi + n + MIELS.length) % MIELS.length, true); }
+};
+surLangue.push(() => {
+  arrets.forEach((b, i) => b.querySelector('span').textContent = t(MIELS[i].nom));
+  fiche();
+  const auj = new Date().getDay(), dans = l => (l.jour - auj + 7) % 7;
+  $('#semaine').innerHTML = LIEUX.filter(l => l.type === 'marche').sort((a, b) => dans(a) - dans(b)).map((l, i) =>
+    `<li class="${i ? '' : 'suivant'}"><span>${i ? '' : `<em>${dans(l) ? (L ? 'Next' : 'Prochain') : (L ? 'Today' : 'Aujourd’hui')}</em>`}${JOURS[L][l.jour]}</span><span><b>${l.nom}</b><small>${t(l.ou)}</small></span><span>${heures(l.h)}</span></li>`).join('');
+  $('#boutiques').innerHTML = LIEUX.filter(l => l.type === 'boutique').map(l => `<li><b>${l.nom}</b><span>${t(l.ou)}</span></li>`).join('');
+});
+demarrer(); dessiner(); choisir(choisi);
+addEventListener('resize', dessiner);
+</script>
+</body>
+</html>
