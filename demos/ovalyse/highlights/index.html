@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Highlights</title>
+<meta name="description" content="Rugby highlights picked by Maxime’s app and played from the official World Rugby video.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#e3d9f8">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#26102c">
+<link rel="icon" href="../../../icone.svg">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="../../../style.css">
+<style>
+.reel{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(0,1fr);gap:20px 28px;margin-top:44px;align-items:start}
+#reels{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:10px}
+#reels [aria-pressed=true]{background:#f6cf4b;border-color:#f6cf4b;color:#2b1230}
+.player{position:relative;aspect-ratio:16/9;border-radius:6px;overflow:hidden;background:repeating-linear-gradient(90deg,#1f6b3c 0 9%,#237543 9% 18%)}
+.player iframe,#screen{position:absolute;inset:0;width:100%;height:100%;border:0}
+#watch{position:absolute;inset:0;margin:auto;width:fit-content;height:56px;padding:0 24px;border:0;border-radius:6px;background:#f6cf4b;color:#2b1230;font:700 19px "Familjen Grotesk","Trebuchet MS",sans-serif;cursor:pointer}
+#watch:hover{background:#ffe07a}#watch[hidden],#problem[hidden]{display:none}
+#problem{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:12px;padding:20px;text-align:center;background:#2b1230;color:#f6effc}
+#problem p{margin:0}#problem a{color:#f6cf4b;font-weight:600}
+#moments{margin:0;padding:0;list-style:none;display:grid;gap:4px}
+#moments button{display:flex;justify-content:space-between;align-items:baseline;gap:14px;width:100%;min-height:44px;padding:9px 12px;border:0;border-radius:5px;background:var(--bg);color:inherit;font:inherit;font-weight:500;line-height:1.3;text-align:left;cursor:pointer}
+#moments button:hover{background:color-mix(in srgb,var(--ink) 10%,var(--bg))}
+#moments [aria-current]{background:var(--ink);color:var(--bg)}
+#moments time{font-size:16px;font-variant-numeric:tabular-nums}
+.credit{grid-column:1/-1;margin:0;max-width:72ch}.credit a{color:inherit;font-weight:600}
+.board{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px 56px;align-items:center;margin-top:88px}
+.board video{display:block;width:100%;height:auto;max-height:82svh;object-fit:contain;border-radius:6px;background:#0b1026}
+h2{margin:0;font-size:clamp(32px,4.4vw,56px);line-height:1;letter-spacing:-.035em;text-wrap:balance}
+.board p{max-width:44ch;margin:18px 0 0;font-size:20px;line-height:1.45;text-wrap:pretty}
+footer{padding-bottom:56px}
+@media(max-width:760px){.reel,.board{grid-template-columns:minmax(0,1fr)}.board{margin-top:56px}}
+</style>
+</head>
+<body>
+<canvas id="field" aria-hidden="true"></canvas>
+<div class="wrap">
+  <button type="button" class="plain" id="lang"></button>
+  <a class="plain home" href="../../../index.html" data-fr="Retour au portfolio">Back to portfolio</a>
+  <header>
+    <h1 aria-label="Highlights"></h1>
+    <p data-fr="Afrique du Sud - Irlande, Coupe du monde 2023. Mon appli XV Vision a repéré les moments, la page les enchaîne.">South Africa v Ireland, Rugby World Cup 2023. My app XV Vision found the moments, and this page plays them back to back.</p>
+  </header>
+  <main>
+    <section class="reel">
+      <div id="reels"></div>
+      <div class="player"><div id="screen"></div><button type="button" id="watch"></button><div id="problem" hidden><p></p><a target="_blank" rel="noopener"></a></div></div>
+      <ol id="moments"></ol>
+      <p class="credit"><span data-fr="Ici, le match est vrai. La vidéo appartient à World Rugby et vient de">Here, the match is real. The video belongs to World Rugby and plays from</span> <a href="https://www.youtube.com/watch?v=Ubw8JxYbkL0" data-fr="sa chaîne YouTube officielle">their official YouTube channel</a>.</p>
+    </section>
+    <section class="board">
+      <video src="schema.mp4" poster="schema.jpg" width="864" height="1046" controls muted loop playsinline preload="none"></video>
+      <div>
+        <h2 data-fr="L’essai de Kolbe, vu d’en haut">Kolbe’s try, seen from above</h2>
+        <p data-fr="L’appli peut aussi redessiner une action : qui attire le défenseur, qui passe derrière, et pourquoi Kolbe se retrouve seul.">The app can also redraw a play: who draws the defender, who loops behind, and why Kolbe ends up alone.</p>
+        <p data-fr="L’animation est faite par l’appli, avec des positions estimées à partir du match.">The animation is made by the app, with positions estimated from the match.</p>
+      </div>
+    </section>
+  </main>
+  <footer><div></div><button type="button" class="plain" id="motion"></button></footer>
+</div>
+<script src="../../../motion.js"></script>
+<script src="../../../page.js"></script>
+<script src="highlights.js"></script>
+</body>
+</html>

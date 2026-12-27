@@ -2,7 +2,7 @@
 
 Six apps and two websites to try in the browser: **[maxb612.github.io/portfolio](https://maxb612.github.io/portfolio/)**
 
-The screens and code are those of the real apps. **All the data is fake.**
+The screens and code are those of the real apps. **All the data is fake**, except the match in Highlights.
 
 | App | What it does |
 | --- | --- |
@@ -12,14 +12,15 @@ The screens and code are those of the real apps. **All the data is fake.**
 | RuckLab | Tags a rugby match from the keyboard and computes the stats |
 | XV Vision | Gets a story and key moments out of a match video |
 | Third-Half | Groups rugby news by story |
+| Highlights | Plays the moments XV Vision found in a real match, from the official World Rugby video on YouTube |
 | Websites | A roofer’s site and a beekeeper’s site, each in two versions |
 
-RuckLab, XV Vision and Third-Half are parts of one app, Ovalyse. The portfolio, MyMoney, MyYear and the websites are in English and French. The other apps are in French.
+RuckLab, XV Vision, Third-Half and Highlights are parts of one app, Ovalyse. The portfolio, MyMoney, MyYear, Highlights and the websites are in English and French. The other apps are in French.
 
 The businesses in `sites/` do not exist: names, logos, addresses, contacts and places are made up.
 
 ## How the demos work
 
-The site is static and needs no build. In each folder of `demos/`, a `demo.js` file replaces the app's server and supplies the fake data. Nothing is sent anywhere, and what you type stays in the page. The rugby match is an animated diagram, with no real footage.
+The site is static and needs no build. In each folder of `demos/`, a `demo.js` file replaces the app's server and supplies the fake data. Nothing is sent anywhere, and what you type stays in the page. The rugby match in RuckLab and XV Vision is an animated diagram. No match footage is stored in this repository: Highlights embeds the YouTube player.
 
 To open it on a computer, run `python3 -m http.server` and go to http://localhost:8000. That small server cannot seek in the match video, but the online site can.
