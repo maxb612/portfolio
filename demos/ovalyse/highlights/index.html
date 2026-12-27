@@ -33,7 +33,7 @@
 h2{margin:0;font-size:clamp(32px,4.4vw,56px);line-height:1;letter-spacing:-.035em;text-wrap:balance}
 .board p{max-width:44ch;margin:18px 0 0;font-size:20px;line-height:1.45;text-wrap:pretty}
 footer{padding-bottom:56px}
-@media(max-width:760px){.reel,.board{grid-template-columns:minmax(0,1fr)}.board{margin-top:56px}.flip video{order:-1}}
+@media(max-width:760px){.reel,.board{grid-template-columns:minmax(0,1fr)}.board{margin-top:56px}}
 </style>
 </head>
 <body>
@@ -50,15 +50,7 @@ footer{padding-bottom:56px}
       <div id="reels"></div>
       <div class="player"><div id="screen"></div><button type="button" id="watch"></button><div id="problem" hidden><p></p><a target="_blank" rel="noopener"></a></div></div>
       <ol id="moments"></ol>
-      <p class="credit"><span data-fr="Ce match est vrai. La vidéo appartient à World Rugby et vient de">This match is real. The video belongs to World Rugby and plays from</span> <a href="https://www.youtube.com/watch?v=Ubw8JxYbkL0" data-fr="sa chaîne YouTube officielle">their official YouTube channel</a>.</p>
-    </section>
-    <section class="board flip">
-      <div>
-        <h2 data-fr="Un highlight pour le téléphone">A highlight made for phones</h2>
-        <p data-fr="Intro, score qui se retourne, points et résultat final : les effets des vidéos que je fais pour le téléphone.">Intro, flipping score, points and final result: the effects from the videos I make for phones.</p>
-        <p data-fr="Ce match-là est inventé : Valmont et Port-Aven n’existent pas.">This match is made up: Valmont and Port-Aven do not exist.</p>
-      </div>
-      <video src="faux-match.mp4" poster="faux-match.jpg" width="720" height="1280" controls muted playsinline preload="none"></video>
+      <p class="credit"><span data-fr="Ici, le match est vrai. La vidéo appartient à World Rugby et vient de">Here, the match is real. The video belongs to World Rugby and plays from</span> <a href="https://www.youtube.com/watch?v=Ubw8JxYbkL0" data-fr="sa chaîne YouTube officielle">their official YouTube channel</a>.</p>
     </section>
     <section class="board">
       <video src="schema.mp4" poster="schema.jpg" width="864" height="1046" controls muted loop playsinline preload="none"></video>
