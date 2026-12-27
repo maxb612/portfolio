@@ -2,7 +2,7 @@
 
 Six apps and two websites to try in the browser: **[maxb612.github.io/portfolio](https://maxb612.github.io/portfolio/)**
 
-The screens and code are those of the real apps. **All the data is fake**, except the match in Highlights.
+The screens and code are those of the real apps. **All the data is fake**, except the South Africa v Ireland match in Highlights.
 
 | App | What it does |
 | --- | --- |
