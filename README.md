@@ -1,20 +1,22 @@
 # Portfolio
 
-Six applis à essayer dans le navigateur. Les écrans et le code sont ceux des vraies applis, toutes les données sont inventées.
+Six apps to try in the browser: **[maxb612.github.io/portfolio](https://maxb612.github.io/portfolio/)**
 
-| Appli | Ce qu’elle fait |
+The screens and code are those of the real apps. **All the data is fake.**
+
+| App | What it does |
 | --- | --- |
-| MyMoney | Transforme un tableur de comptes en tableau de bord |
-| MyYear | Raconte une vie notée heure par heure |
-| Delegation | Montre en direct quelle IA travaille et sur quoi |
-| RuckLab | Marque un match de rugby au clavier et calcule les statistiques |
-| XV Vision | Tire un récit et des moments forts d’une vidéo de match |
-| Third-Half | Réunit l’actualité du rugby par sujet |
+| MyMoney | Turns a budget spreadsheet into a dashboard |
+| MyYear | Tells the story of a life logged hour by hour |
+| Delegation | Shows live which AI is working and on what |
+| RuckLab | Tags a rugby match from the keyboard and computes the stats |
+| XV Vision | Gets a story and key moments out of a match video |
+| Third-Half | Groups rugby news by story |
 
-RuckLab, XV Vision et Third-Half forment une seule appli, Ovalyse.
+RuckLab, XV Vision and Third-Half are parts of one app, Ovalyse. The portfolio, MyMoney and MyYear are in English and French. The other apps are in French.
 
-## Comment marchent les démos
+## How the demos work
 
-Le site est statique, sans installation. Dans chaque dossier de `demos/`, un fichier `demo.js` remplace le serveur de l’appli et fournit les fausses données. Rien n’est envoyé, et ce que l’on saisit reste dans la page. Le match de rugby est un schéma animé, sans images réelles.
+The site is static and needs no build. In each folder of `demos/`, a `demo.js` file replaces the app's server and supplies the fake data. Nothing is sent anywhere, and what you type stays in the page. The rugby match is an animated diagram, with no real footage.
 
-Pour l’ouvrir sur un ordinateur : `python3 -m http.server`, puis http://localhost:8000. Ce petit serveur ne permet pas d’avancer dans la vidéo du match, le site en ligne si.
+To open it on a computer, run `python3 -m http.server` and go to http://localhost:8000. That small server cannot seek in the match video, but the online site can.

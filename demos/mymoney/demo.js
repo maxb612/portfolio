@@ -1,5 +1,13 @@
 // Démo : remplace Google Drive par deux classeurs inventés, et Claude par des réponses calculées sur place.
 (() => {
+  // La langue choisie sur le portfolio s'applique à l'ouverture ; le bouton FR / EN de l'appli garde la main ensuite.
+  try {
+    const lang = localStorage.getItem('portfolio-lang') === 'fr' ? 'fr' : 'en';
+    if (localStorage.getItem('demo-lang-mymoney') !== lang) {
+      localStorage.setItem('demo-lang-mymoney', lang);
+      localStorage.setItem('comptes', JSON.stringify({...JSON.parse(localStorage.getItem('comptes') ?? '{}'), lang}));
+    }
+  } catch {}
   const b64 = async name => {
     const u = new Uint8Array(await (await fetch(name + '.xlsx')).arrayBuffer());
     let s = ''; for (let i = 0; i < u.length; i += 8192) s += String.fromCharCode(...u.subarray(i, i + 8192));
