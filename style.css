@@ -11,6 +11,8 @@ h1 span{display:inline-block;will-change:transform}
 header p{max-width:46ch;margin:18px 0 0;font-size:clamp(18px,2vw,22px);line-height:1.4;text-wrap:pretty}
 header p+p{margin-top:10px}
 
+header nav{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
+
 .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:64px 40px;margin:72px 0 0;padding:0;list-style:none}
 /* Une chemise : dos avec onglet, capture de l'appli qui dépasse, rabat avant.
    --p : proximité de la souris, de 0 à 1 (motion.js) */
