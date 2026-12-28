@@ -2,7 +2,7 @@
 // Isolé dans un shadow DOM pour ne rien changer au style des applis.
 (() => {
   const here = document.currentScript.src, box = document.createElement('div'), root = box.attachShadow({mode: 'open'});
-  const bilingual = /\/(mymoney|myyear|sites)\//.test(location.pathname); // les autres applis n'existent qu'en français
+  const bilingual = /\/(mymoney|myyear|trente-ans|sites)\//.test(location.pathname); // les autres applis n'existent qu'en français
   let chosen = 'en';
   try { if (localStorage.getItem('portfolio-lang') === 'fr') chosen = 'fr'; } catch {}
   root.innerHTML = `<style>
