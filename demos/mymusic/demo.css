@@ -1,0 +1,6 @@
+/* Propre à la démo. Bahnschrift n'existe que sur Windows : ailleurs, Barlow prend la place d'Arial Narrow, la police de secours. */
+@font-face{font-family:"Arial Narrow";font-weight:400;src:url(https://fonts.gstatic.com/s/barlowsemicondensed/v16/wlpvgxjLBV1hqnzfr-F8sEYMB0Yybp0mudRXeIqq.woff2) format("woff2")}
+@font-face{font-family:"Arial Narrow";font-weight:700;src:url(https://fonts.gstatic.com/s/barlowsemicondensed/v16/wlpigxjLBV1hqnzfr-F8sEYMB0Yybp0mudRfw6-_B2sl.woff2) format("woff2")}
+#logout{display:none}
+main{padding-bottom:84px}
+#deck{padding-bottom:70px}

@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; font-src https://fonts.gstatic.com; img-src 'self' blob: data:; connect-src 'self'">
+<title>MyMusic</title>
+<link rel="icon" href="../../icone.svg">
+<script src="demo.js"></script>
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/recap.css">
+<link rel="stylesheet" href="demo.css">
+<script defer src="../barre.js"></script>
+</head>
+<body><main>
+<header><div class="head"><h1 id="title">MyMusic</h1><a id="door" href="club.html" aria-label="Arrière-salle" title="Arrière-salle"><i></i></a></div>
+<div class="actions" id="actions" hidden><button id="export">Tout exporter (JSON)</button><button id="logout">Déconnexion</button></div></header>
+
+<section id="setup" hidden>
+<p>Tes données vont directement de Spotify à ce navigateur. Il faut une seule fois créer un identifiant d'application :</p>
+<ol>
+<li>Ouvre le <a href="https://developer.spotify.com/dashboard" target="_blank" rel="noopener">tableau de bord développeur Spotify</a> et crée une application.</li>
+<li>Dans « Redirect URIs », colle exactement <code id="uri"></code></li>
+<li>Coche « Web API », enregistre, puis copie le « Client ID » ici. Le « Client secret » ne sert pas : ne le colle nulle part.</li>
+</ol>
+<form id="form"><label for="cid">Client ID</label><div class="bar"><input id="cid" required pattern="\s*[0-9a-fA-F]{32}\s*" title="32 caractères : chiffres et lettres de a à f" autocomplete="off" spellcheck="false"><button class="main">Se connecter à Spotify</button></div></form>
+</section>
+
+<nav id="nav" aria-label="Affichage" hidden>
+<div class="seg" id="views"><button data-v="tracks">Titres</button><button data-v="artists">Artistes</button><button data-v="albums">Albums</button><button data-v="recent">Récents</button><button data-v="saved">Enregistrés</button><button data-v="history">Historique</button><button data-v="recap">Bilan</button><i></i></div>
+<div class="bar" id="saves"><button data-v="saved">Titres</button><button data-v="savedAlbums">Albums</button><button data-v="savedShows">Podcasts</button><button data-v="savedBooks">Livres audio</button></div>
+<div class="bar" id="ranges"><button data-v="short_term">4 semaines</button><button data-v="medium_term">6 mois</button><button data-v="long_term">1 an</button></div>
+</nav>
+<section id="hist" aria-label="Historique" hidden>
+<div id="intro"><p>Importe les fichiers que Spotify t'envoie quand tu demandes ton « Historique de streaming étendu » dans les <a href="https://www.spotify.com/account/privacy/" target="_blank" rel="noopener">réglages de confidentialité</a>. Extrais le ZIP, puis sélectionne tous les fichiers .json d'un coup. Rien n'est envoyé sur internet.</p></div>
+<div id="filters" hidden>
+<div class="bar" id="years"></div>
+<div class="bar"><select id="month" aria-label="Mois"></select><select id="kind" aria-label="Classement"><option value="tracks">Titres</option><option value="artists">Artistes</option></select><select id="sort" aria-label="Trier par"><option value="ms">Par temps d'écoute</option><option value="plays">Par nombre d'écoutes</option></select></div>
+</div>
+<div class="bar"><button id="pick" class="main">Importer mes fichiers</button><button id="wipe" hidden>Effacer l'historique importé</button></div>
+<input id="files" type="file" accept=".json,application/json" multiple hidden>
+</section>
+<section id="recap" aria-label="Bilan" hidden>
+<div class="bar"><select id="rperiod" aria-label="Période du bilan"></select><select id="rstyle" aria-label="Couleurs des cartes"></select><button id="rall" class="main">Tout télécharger</button></div>
+<p id="rnote">Importe ton historique dans l'onglet « Historique » pour avoir aussi un bilan par année, avec ton temps d'écoute.</p>
+</section>
+<p id="status" role="status"></p>
+<div id="cards"></div>
+<ol id="list"></ol>
+</main>
+<script defer src="js/spotify.js"></script>
+<script defer src="js/history.js"></script>
+<script defer src="js/views.js"></script>
+<script defer src="js/recap.js"></script>
+<script defer src="js/app.js"></script></body></html>

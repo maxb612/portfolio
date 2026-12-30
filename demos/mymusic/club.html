@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; font-src https://fonts.gstatic.com; img-src 'self' blob: data:; connect-src 'self'">
+<meta name="color-scheme" content="dark">
+<title>Arrière-salle</title>
+<link rel="icon" href="../../icone.svg">
+<script src="demo.js"></script>
+<link rel="stylesheet" href="css/club.css">
+<link rel="stylesheet" href="demo.css">
+<script defer src="../barre.js"></script>
+</head>
+<body class="closed">
+<canvas id="room" role="img" aria-label="Rangée de tubes lumineux"></canvas>
+<header><div><h1 id="title">Arrière-salle</h1><p id="note">Ici, tes écoutes éclairent la pièce et jouent la musique. Chaque tube est un pas de séquenceur : plus il est long, plus sa note est haute.</p>
+<p id="status" role="status"></p>
+<div id="door"><button id="enter" disabled>Entrer avec le son</button><button id="quiet" disabled>Entrer sans le son</button></div></div>
+<a id="exit" href="index.html">Sortir</a></header>
+<div id="axis" aria-hidden="true"></div>
+<p id="tag" aria-live="polite"></p>
+<footer id="deck">
+<div id="pistes" role="group" aria-label="Pistes"></div>
+<div id="desk">
+<button id="play" aria-pressed="false">Jouer</button>
+<button id="build" title="Maintiens, puis relâche">Maintenir pour monter</button>
+<div id="mix" role="group" aria-label="Couches"><button data-m="kick" aria-pressed="true">Grosse caisse</button><button data-m="bass" aria-pressed="true">Basse</button><button data-m="drums" aria-pressed="true">Percussions</button><button data-m="lead" aria-pressed="true">Tubes</button></div>
+<label>Filtre<input id="filter" type="range" min="-1.3" max="1" step=".01" value="0"></label>
+<label>Volume<input id="volume" type="range" min="0" max="1" step=".01" value=".7"></label>
+<button id="numbers">Voir les chiffres</button>
+<button id="save">Télécharger la piste</button>
+</div>
+</footer>
+<dialog id="sheet" aria-labelledby="sheet-title"><h2 id="sheet-title"></h2><p id="tuning"></p><table><tbody id="rows"></tbody></table><form method="dialog"><button>Fermer</button></form></dialog>
+<script defer src="js/spotify.js"></script>
+<script defer src="js/history.js"></script>
+<script defer src="js/stats.js"></script>
+<script defer src="js/sound.js"></script>
+<script defer src="js/lights.js"></script>
+<script defer src="js/club.js"></script></body></html>

@@ -1,6 +1,6 @@
 # Portfolio
 
-Seven apps and two websites to try in the browser: **[maxb612.github.io/portfolio](https://maxb612.github.io/portfolio/)**
+Eight apps and two websites to try in the browser: **[maxb612.github.io/portfolio](https://maxb612.github.io/portfolio/)**
 
 The screens and code are those of the real apps. **All the data is fake**, except the match in Highlights.
 
@@ -12,6 +12,7 @@ The screens and code are those of the real apps. **All the data is fake**, excep
 | RuckLab | Tags a rugby match from the keyboard and computes the stats |
 | XV Vision | Gets a story and key moments out of a match video |
 | Third-Half | Groups rugby news by story |
+| MyMusic | Turns Spotify listening into rankings and cards to share, with a back room where the stats play techno |
 | Highlights | Plays the moments XV Vision found in a real match, from the official World Rugby video on YouTube |
 | Trente ans | A birthday invitation shaped like a house: notes, voice messages, candles, a quiz and a mini-game |
 | Websites | A roofer’s site and a beekeeper’s site, each in two versions |
