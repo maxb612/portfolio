@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Rugby</title>
+<meta name="description" content="Rugby apps by Maxime: match tagging, match story and rugby news, with made-up data.">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#e3d9f8">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#26102c">
+<link rel="icon" href="../icone.svg">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<canvas id="field" aria-hidden="true"></canvas>
+<div class="wrap">
+  <button type="button" class="plain" id="lang"></button>
+  <a class="plain home" href="../index.html" data-fr="Retour au portfolio">Back to portfolio</a>
+  <header>
+    <h1 aria-label="Rugby"></h1>
+    <p data-fr="Trois applis pour marquer un match, le raconter et suivre l’actualité, plus une page Highlights tirée d’un vrai match.">Three apps to tag a match, tell its story and follow the news, plus a Highlights page made from a real match.</p>
+    <p data-fr="À part le match des Highlights, toutes les données sont fausses. Les applis sont en français.">Apart from the match in Highlights, all the data is fake. The apps are in French.</p>
+  </header>
+  <main>
+    <ul class="grid">
+      <li class="app" data-id="rucklab" data-c="rose"><div class="tilt"><a class="open" href="../demos/ovalyse/rucklab/index.html">
+        <span class="back"><span data-fr="Rugby">Rugby</span></span>
+        <img class="sheet" src="../images/rucklab.jpg" width="1280" height="800" alt="">
+        <span class="face"><span class="name">RuckLab</span><span class="desc" data-fr="Un match à marquer au clavier, action par action, avec les statistiques des deux équipes.">Tag a match from the keyboard, action by action, and get both teams’ stats.</span><span class="fake" data-fr="Faux match">Fake match</span></span>
+      </a></div></li>
+      <li class="app" data-id="xv-vision" data-c="jonquille"><div class="tilt"><a class="open" href="../demos/ovalyse/xv-vision/index.html#demofinale1">
+        <span class="back"><span data-fr="Rugby">Rugby</span></span>
+        <img class="sheet" src="../images/xv-vision.jpg" width="1280" height="800" alt="">
+        <span class="face"><span class="name">XV Vision</span><span class="desc" data-fr="La vidéo d’un match devient un récit, une courbe de domination et des moments à revoir en un clic.">Turns a match video into a story, a momentum chart and key moments to replay in one click.</span><span class="fake" data-fr="Faux match">Fake match</span></span>
+      </a></div></li>
+      <li class="app" data-id="third-half" data-c="ivoire"><div class="tilt"><a class="open" href="../demos/ovalyse/third-half/index.html">
+        <span class="back"><span data-fr="Rugby">Rugby</span></span>
+        <img class="sheet" src="../images/third-half.jpg" width="1280" height="800" alt="">
+        <span class="face"><span class="name">Third-Half</span><span class="desc" data-fr="L’actualité du rugby réunie par sujet et résumée avec ses sources.">Rugby news grouped by story and summed up with its sources.</span><span class="fake" data-fr="Faux articles">Fake articles</span></span>
+      </a></div></li>
+      <li class="app" data-id="highlights" data-c="menthe"><div class="tilt"><a class="open" href="../demos/ovalyse/highlights/index.html">
+        <span class="back"><span data-fr="Rugby">Rugby</span></span>
+        <img class="sheet" src="../images/highlights-en.jpg" data-shot="highlights" width="1280" height="800" alt="">
+        <span class="face"><span class="name">Highlights</span><span class="desc" data-fr="Les grands moments d’un match, repérés par XV Vision et lus à la suite, plus un essai redessiné vu d’en haut.">The big moments of a match, found by XV Vision and played back to back, plus a try redrawn from above.</span><span class="fake" data-fr="Vrai match">Real match</span></span>
+      </a></div></li>
+    </ul>
+  </main>
+  <footer>
+    <div>
+      <p><span data-fr="RuckLab, XV Vision, Third-Half et Highlights forment une seule appli,">RuckLab, XV Vision, Third-Half and Highlights are parts of one app,</span> <a href="../demos/ovalyse/index.html">Ovalyse</a>.</p>
+    </div>
+    <button type="button" class="plain" id="motion"></button>
+  </footer>
+</div>
+<script src="../motion.js"></script>
+<script src="../page.js"></script>
+</body>
+</html>
