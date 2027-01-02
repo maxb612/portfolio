@@ -3,6 +3,12 @@ export const EXEMPLES = false;
 
 // La première réponse de chaque liste est la bonne, le site mélange l'ordre à chaque partie.
 export const SEUIL = 8;
+// Question bonus, posée avant le quiz : 1 point en plus
+export const AVANT = [
+  { q: ['Quand Sam est-il né ?', 'When was Sam born?'],
+    r: [['Deux semaines après la date prévue', 'Two weeks after the due date'], ['Pile à l’heure', 'Right on time'], ['Un 29 février, une fois tous les quatre ans', 'On 29 February, once every four years'], ['J’attends la notification', 'I’m waiting for the notification']],
+    mot: ['Il compte rattraper ce retard avant ses 40 ans.', 'He plans to catch up before he turns 40.'] },
+];
 export const FACILE = [
   { q: ['Quel est le plat préféré de Sam ?', 'What is Sam’s favourite dish?'],
     r: [['Les lasagnes', 'Lasagne'], ['Les sushis', 'Sushi'], ['Le bord des pizzas des autres', 'The crusts of other people’s pizzas'], ['Les glaçons, bien cuits', 'Ice cubes, well done']],
@@ -84,12 +90,12 @@ export const FRISE = [
 
 // Dessins cachés derrière les cerises de la maison. x, y : place dans le décor (scenes.js)
 export const CACHEES = [
-  { id: 'cactus', x: 640, y: 224, alt: ['Dessin : Sam prend un cactus dans ses bras', 'Drawing: Sam hugging a cactus'], t: ['Un câlin, c’est surtout une question de confiance.', 'A hug is mostly a matter of trust.'] },
-  { id: 'chat', x: 412, y: 150, alt: ['Dessin : un chat noir couché sur la tête de Sam', 'Drawing: a black cat lying on Sam’s head'], t: ['Le chat a choisi sa place. Sam sert de meuble.', 'The cat has picked its spot. Sam is furniture.'] },
-  { id: 'reveil', x: 300, y: 308, alt: ['Dessin : Sam décoiffé devant un miroir', 'Drawing: Sam with wild hair in front of a mirror'], t: ['Coiffé par la nuit.', 'Hair by: the night.'] },
-  { id: 'parapluie', x: 160, y: 540, alt: ['Dessin : il pleut sous le parapluie de Sam', 'Drawing: it is raining under Sam’s umbrella'], t: ['Le parapluie marche très bien. Dans l’autre sens.', 'The umbrella works perfectly. The other way round.'] },
-  { id: 'casserole', x: 646, y: 526, alt: ['Dessin : Sam, une casserole sur la tête et une cuillère à la main', 'Drawing: Sam with a saucepan on his head and a spoon in his hand'], t: ['Le chef est prêt. La cuisine, moins.', 'The chef is ready. The kitchen, less so.'] },
+  { id: 'cactus', x: 727, y: 584, alt: ['Dessin : Sam prend un cactus dans ses bras', 'Drawing: Sam hugging a cactus'], t: ['Un câlin, c’est surtout une question de confiance.', 'A hug is mostly a matter of trust.'] },
+  { id: 'chat', x: 124, y: 566, alt: ['Dessin : un chat noir couché sur la tête de Sam', 'Drawing: a black cat lying on Sam’s head'], t: ['Le chat a choisi sa place. Sam sert de meuble.', 'The cat has picked its spot. Sam is furniture.'] },
+  { id: 'reveil', x: 648, y: 284, alt: ['Dessin : Sam décoiffé devant un miroir', 'Drawing: Sam with wild hair in front of a mirror'], t: ['Coiffé par la nuit.', 'Hair by: the night.'] },
+  { id: 'parapluie', x: 586, y: 112, alt: ['Dessin : il pleut sous le parapluie de Sam', 'Drawing: it is raining under Sam’s umbrella'], t: ['Le parapluie marche très bien. Dans l’autre sens.', 'The umbrella works perfectly. The other way round.'] },
+  { id: 'casserole', x: 478, y: 464, alt: ['Dessin : Sam, une casserole sur la tête et une cuillère à la main', 'Drawing: Sam with a saucepan on his head and a spoon in his hand'], t: ['Le chef est prêt. La cuisine, moins.', 'The chef is ready. The kitchen, less so.'] },
   { id: 'sandwich', x: 225, y: 746, alt: ['Dessin : Sam devant un sandwich plus large que lui', 'Drawing: Sam behind a sandwich wider than he is'], t: ['Un petit creux.', 'Just a little snack.'] },
-  { id: 'glace', x: 92, y: 752, alt: ['Dessin : la glace de Sam est tombée sur sa tête', 'Drawing: Sam’s ice cream has landed on his head'], t: ['La glace est à l’abri du chien. C’était le plan.', 'The ice cream is safe from the dog. That was the plan.'] },
+  { id: 'glace', x: 594, y: 226, alt: ['Dessin : la glace de Sam est tombée sur sa tête', 'Drawing: Sam’s ice cream has landed on his head'], t: ['La glace est à l’abri du chien. C’était le plan.', 'The ice cream is safe from the dog. That was the plan.'] },
 ];
-export const BONUS = { id: 'danse', alt: ['Dessin : Sam danse sous une boule à facettes', 'Drawing: Sam dancing under a disco ball'], t: ['7 cerises sur 7 ! Sam te dédie cette danse.', '7 cherries out of 7! Sam dedicates this dance to you.'] };
+export const BONUS = { id: 'danse', alt: ['Dessin : Sam danse sous une boule à facettes', 'Drawing: Sam dancing under a disco ball'], t: ['7 cerises sur 7 ! Sam te dédie cette danse. Rendez-vous sur la piste.', '7 cherries out of 7! Sam dedicates this dance to you. See you on the dance floor.'] };

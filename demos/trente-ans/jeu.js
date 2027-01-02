@@ -28,8 +28,8 @@ export function creerJeu(canvas, { onScore, onTime, onEnd }) {
     for (const [a, b] of [[-8, 7], [9, 9]]) { g.fillStyle = '#d9243f'; g.beginPath(); g.arc(a, b, 9, 0, 7); g.fill(); g.fillStyle = '#ffffffaa'; g.beginPath(); g.arc(a - 3, b - 3, 2.5, 0, 7); g.fill(); }
   };
   const bill = () => {
-    g.fillStyle = '#fff'; g.strokeStyle = '#3a1526'; g.lineWidth = 2; g.fillRect(-23, -16, 46, 32); g.strokeRect(-23, -16, 46, 32);
-    g.fillStyle = '#b8344f'; g.font = '800 15px Figtree,sans-serif'; g.textAlign = 'center'; g.fillText('110 €', 0, 6);
+    g.fillStyle = '#fff'; g.strokeStyle = '#3a1526'; g.lineWidth = 2; g.fillRect(-29, -17, 58, 34); g.strokeRect(-29, -17, 58, 34);
+    g.fillStyle = '#b8344f'; g.font = '800 15px Figtree,sans-serif'; g.textAlign = 'center'; g.fillText('−110 €', 0, 6);
   };
   const DRAW = { cacahuete: nut, tomate: tomato, cerise: cherry, facture: bill };
 

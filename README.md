@@ -14,7 +14,7 @@ The screens and code are those of the real apps. **All the data is fake**, excep
 | Third-Half | Groups rugby news by story |
 | MyMusic | Turns Spotify listening into rankings and cards to share, with a back room where the stats play techno |
 | Highlights | Plays the moments XV Vision found in a real match, from the official World Rugby video on YouTube |
-| Trente ans | A birthday invitation shaped like a house: notes, voice messages, candles, a quiz and a mini-game |
+| Trente ans | A birthday invitation shaped like a house: notes, photo memories, candles, a quiz, a mini-game, a cherry hunt and a hidden chest |
 | Websites | A roofer’s site and a beekeeper’s site, each in two versions |
 
 RuckLab, XV Vision, Third-Half and Highlights are parts of one app, Ovalyse, and share the Rugby folder (`rugby/`). Trente ans is in the Websites folder (`sites/`). The portfolio, MyMoney, MyYear, Highlights, Trente ans and the websites are in English and French. The other apps are in French.

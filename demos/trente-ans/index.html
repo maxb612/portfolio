@@ -18,9 +18,13 @@
   <button id="lang" type="button"></button>
 </nav>
 <main>
-  <header id="intro"><h1></h1><p id="lead"></p><button id="cta" type="button" class="go"></button><p id="count"></p><p id="chasse"></p></header>
-  <div id="scene"></div>
+  <header id="intro"><h1></h1><p id="lead"></p><div class="row"><button id="cta" type="button" class="go"></button><button id="passer" type="button" class="link" hidden></button></div><p id="count"></p><p id="chasse"></p></header>
+  <div id="vue">
+    <div id="scene"></div>
+    <div id="loupe"><button type="button" class="moins"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h12"/></svg></button><span></span><button type="button" class="plus"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h12M10 4v12"/></svg></button></div>
+  </div>
 </main>
+<button id="appel" type="button" tabindex="-1" aria-hidden="true"><b>!</b><b>!</b><b>!</b><i></i></button>
 <dialog id="panel" aria-labelledby="ptitle">
   <div id="phead"><h2 id="ptitle"></h2><button id="close" type="button"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 4l12 12M16 4L4 16"/></svg></button></div>
   <div id="pbody"></div>
